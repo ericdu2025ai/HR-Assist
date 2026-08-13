@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR Policy Assistant Agent - MSAIE 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --ink: #111111;
+  --ink-2: #333333;
+  --ink-3: #666666;
+  --ink-4: #999999;
+  --line: #e5e5e5;
+  --line-strong: #d0d0d0;
+  --accent: #1a3a8a;
+  --accent-soft: #f0f3fa;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{
+  height:100%;width:100%;
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+.deck{width:100vw;height:100vh;position:relative}
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  padding:88px 96px;
+  opacity:0;pointer-events:none;
+  transition:opacity .35s ease;
+  overflow:hidden;
+}
+.slide.active{opacity:1;pointer-events:auto}
+
+.slide-inner{
+  flex:1;
+  display:flex;flex-direction:column;
+  max-width:1240px;width:100%;
+  margin:0 auto;
+}
+
+/* ===== HEADER & FOOTER ===== */
+.chrome{
+  position:absolute;top:0;left:0;right:0;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:24px 96px;
+  font-family:var(--mono);font-size:11px;
+  color:var(--ink-4);
+  letter-spacing:.04em;
+}
+.chrome .brand{font-weight:500;color:var(--ink-3)}
+.chrome .brand b{color:var(--ink);font-weight:600}
+.chrome .counter{font-feature-settings:"tnum";color:var(--ink-3)}
+.chrome .counter .cn{color:var(--ink);font-weight:600}
+
+.footer{
+  position:absolute;bottom:0;left:0;right:0;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 96px;
+  font-family:var(--mono);font-size:10px;
+  color:var(--ink-4);
+  letter-spacing:.04em;
+}
+.footer .left{display:flex;gap:12px;align-items:center}
+.footer .right{display:flex;gap:6px;align-items:center}
+.footer .right kbd{
+  font-family:var(--mono);font-size:10px;
+  padding:2px 6px;border:1px solid var(--line-strong);
+  border-radius:3px;background:var(--surface);
+  color:var(--ink-3);
+}
+
+.progress{position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:100;transition:width .35s ease}
+
+/* ===== TYPOGRAPHY ===== */
+.eyebrow{
+  font-family:var(--mono);font-size:11px;font-weight:600;
+  color:var(--accent);
+  letter-spacing:.12em;text-transform:uppercase;
+  margin-bottom:18px;
+}
+.eyebrow::before{
+  content:'';display:inline-block;
+  width:20px;height:1px;background:var(--accent);
+  vertical-align:middle;margin-right:10px;
+}
+
+h1.title{
+  font-family:var(--serif);font-weight:500;
+  font-size:56px;line-height:1.1;
+  letter-spacing:-.02em;color:var(--ink);
+  margin-bottom:18px;
+}
+h2.title{
+  font-family:var(--serif);font-weight:500;
+  font-size:36px;line-height:1.15;
+  letter-spacing:-.015em;color:var(--ink);
+  margin-bottom:8px;max-width:920px;
+}
+h2.title em{font-style:italic;color:var(--accent)}
+h2.title .sub{
+  display:block;
+  font-family:var(--sans);font-weight:400;
+  font-size:15px;color:var(--ink-3);
+  letter-spacing:0;text-transform:none;
+  margin-top:10px;
+}
+
+.lead{
+  font-size:15px;color:var(--ink-3);line-height:1.55;
+  max-width:680px;
+}
+
+/* ===== SECTION HEADER (consistent on each page) ===== */
+.section-head{
+  border-bottom:1px solid var(--line);
+  padding-bottom:24px;margin-bottom:32px;
+}
+
+/* ===== COVER ===== */
+.cover .slide-inner{justify-content:center;padding-top:0}
+.cover-title{
+  font-family:var(--serif);font-weight:500;
+  font-size:84px;line-height:1;letter-spacing:-.03em;
+  color:var(--ink);margin-bottom:24px;
+  max-width:1000px;
+}
+.cover-title .accent{
+  color:var(--accent);font-style:italic;
+}
+.cover-sub{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:22px;line-height:1.4;
+  color:var(--ink-2);
+  max-width:760px;margin-bottom:48px;
+}
+.cover-flow{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:13px;
+  color:var(--ink-3);flex-wrap:wrap;
+  margin-bottom:64px;
+}
+.cover-flow .step{
+  padding:8px 14px;border:1px solid var(--line-strong);
+  border-radius:4px;color:var(--ink-2);
+  background:var(--surface);
+}
+.cover-flow .arr{color:var(--ink-4);font-size:14px}
+.cover-flow .step.last{
+  background:var(--ink);color:#fff;border-color:var(--ink);
+}
+
+.cover-meta{
+  display:flex;gap:48px;
+  font-family:var(--mono);font-size:11px;
+  color:var(--ink-4);letter-spacing:.05em;
+  padding-top:24px;border-top:1px solid var(--line);
+}
+.cover-meta .item b{
+  display:block;color:var(--ink-2);font-weight:600;
+  margin-bottom:4px;letter-spacing:.04em;
+}
+
+/* ===== GRID CARDS ===== */
+.grid{display:grid;gap:16px}
+.g-2{grid-template-columns:repeat(2,1fr)}
+.g-3{grid-template-columns:repeat(3,1fr)}
+.g-4{grid-template-columns:repeat(4,1fr)}
+
+.card{
+  padding:22px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:6px;
+}
+.card.acc{
+  border-color:var(--accent);
+  background:var(--accent-soft);
+}
+.card .n{
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  color:var(--accent);
+  letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:14px;
+}
+.card .n.muted{color:var(--ink-4)}
+.card h4{
+  font-family:var(--serif);font-weight:500;
+  font-size:18px;line-height:1.25;
+  color:var(--ink);margin-bottom:8px;
+}
+.card p{font-size:13.5px;color:var(--ink-3);line-height:1.55}
+.card p b{color:var(--ink);font-weight:600}
+.card.acc p{color:var(--ink-2)}
+.card.acc h4{color:var(--accent)}
+
+/* ===== WHY AGENTIC — COMPARISON ===== */
+.compare{
+  display:grid;grid-template-columns:1fr 1fr;gap:20px;
+}
+.cmp{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:24px;
+  display:flex;flex-direction:column;
+}
+.cmp.acc{
+  border:1px solid var(--accent);
+  background:var(--surface);
+}
+.cmp-head{
+  padding-bottom:14px;margin-bottom:18px;
+  border-bottom:1px solid var(--line);
+}
+.cmp-label{
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  color:var(--ink-4);letter-spacing:.12em;text-transform:uppercase;
+  margin-bottom:4px;
+}
+.cmp.acc .cmp-label{color:var(--accent)}
+.cmp-title{
+  font-family:var(--serif);font-weight:500;font-size:20px;
+  color:var(--ink);letter-spacing:-.01em;
+}
+
+.cmp-flow{
+  display:flex;flex-direction:column;align-items:center;gap:0;
+  padding:8px 0;margin-bottom:18px;
+}
+.cmp-node{
+  padding:10px 18px;
+  background:var(--bg);
+  border:1px solid var(--line-strong);
+  border-radius:5px;
+  font-size:13px;font-weight:500;color:var(--ink-2);
+  text-align:center;min-width:200px;
+}
+.cmp-node.dark{
+  background:var(--ink);color:#fff;border-color:var(--ink);
+}
+.cmp-node.acc{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cmp-arrow{
+  width:1px;height:18px;background:var(--line-strong);position:relative;
+}
+.cmp-arrow::after{
+  content:'';position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);
+  width:5px;height:5px;border-right:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line-strong);
+  transform:translateX(-50%) rotate(45deg);
+}
+.cmp-arrow.acc{background:var(--accent)}
+.cmp-arrow.acc::after{border-color:var(--accent)}
+
+.cmp-bif-label{
+  font-family:var(--mono);font-size:10px;font-weight:600;
+  color:var(--accent);letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 10px;border:1px solid var(--accent);border-radius:3px;
+  background:var(--surface);
+  margin:8px 0 10px 0;
+}
+
+.cmp-side{
+  display:flex;gap:8px;width:100%;justify-content:center;
+}
+.cmp-side-col{display:flex;flex-direction:column;align-items:center;flex:1;gap:0}
+.cmp-side-col .lbl{
+  font-family:var(--mono);font-size:9.5px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-4);margin-bottom:6px;
+}
+.cmp-mini{
+  padding:7px 10px;
+  border:1px solid var(--line-strong);border-radius:4px;
+  font-size:11.5px;font-weight:500;
+  text-align:center;width:100%;
+  color:var(--ink-2);background:var(--surface);
+}
+
+.cmp-takeaway{
+  margin-top:auto;
+  padding:14px 16px;
+  background:var(--bg);
+  border-radius:5px;
+  font-family:var(--serif);font-style:italic;
+  font-size:15px;color:var(--ink-2);
+  line-height:1.4;
+  border:1px solid var(--line);
+}
+.cmp.acc .cmp-takeaway{
+  background:var(--accent);color:#fff;
+  font-style:normal;font-family:var(--serif);font-weight:500;
+  border-color:var(--accent);
+}
+.cmp-takeaway b{font-weight:600;color:var(--ink);font-style:normal}
+.cmp.acc .cmp-takeaway b{color:#fff}
+
+/* ===== ARCHITECTURE ===== */
+.arch{
+  display:flex;justify-content:center;
+  margin-top:8px;
+}
+.arch-stack{
+  display:flex;flex-direction:column;align-items:center;gap:0;
+  width:100%;max-width:900px;
+}
+.arch-tier{
+  display:flex;justify-content:center;gap:48px;
+  width:100%;
+}
+.arch-col{display:flex;flex-direction:column;align-items:center;flex:1;max-width:280px}
+
+.arch-line{
+  width:1px;height:24px;background:var(--line-strong);position:relative;
+}
+.arch-line::after{
+  content:'';position:absolute;bottom:-2px;left:50%;
+  width:5px;height:5px;border-right:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line-strong);
+  transform:translateX(-50%) rotate(45deg);
+}
+.arch-line.acc{background:var(--accent)}
+.arch-line.acc::after{border-color:var(--accent)}
+.arch-line.dark{background:var(--ink);height:28px}
+.arch-line.dark::after{border-color:var(--ink)}
+
+.arch-user{
+  padding:14px 32px;
+  background:var(--surface);
+  border:1px solid var(--line-strong);
+  border-radius:5px;
+  font-size:14px;font-weight:600;color:var(--ink);
+  text-align:center;
+}
+.arch-user small{
+  font-family:var(--mono);font-size:10px;font-weight:500;
+  color:var(--ink-4);display:block;margin-top:3px;
+  letter-spacing:.04em;
+}
+
+.arch-agent{
+  padding:24px 40px;
+  background:var(--ink);color:#fff;
+  border-radius:8px;
+  text-align:center;
+  min-width:380px;
+}
+.arch-agent .a-t{
+  font-family:var(--serif);font-weight:500;font-size:28px;
+  letter-spacing:-.01em;margin-bottom:6px;
+}
+.arch-agent .a-s{
+  font-family:var(--mono);font-size:11px;font-weight:500;
+  color:#999;letter-spacing:.06em;margin-bottom:14px;
+}
+.arch-agent .a-tags{
+  display:flex;gap:6px;justify-content:center;flex-wrap:wrap;
+}
+.arch-agent .a-tag{
+  padding:4px 10px;
+  background:#fff;border:1px solid #fff;
+  border-radius:3px;
+  font-family:var(--mono);font-size:10px;font-weight:500;
+  color:var(--ink);letter-spacing:.04em;
+}
+
+.arch-pillar{
+  width:100%;
+  padding:16px;
+  border:1px solid var(--line-strong);border-radius:6px;
+  background:var(--surface);
+}
+.arch-pillar .pname{
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);text-align:center;
+  margin-bottom:10px;padding-bottom:8px;
+  border-bottom:1px solid var(--line);
+}
+.arch-pillar .pitem{
+  padding:8px 10px;
+  border:1px solid var(--line);border-radius:4px;
+  background:var(--bg);
+  font-size:12px;font-weight:500;color:var(--ink-2);
+  margin-bottom:6px;text-align:center;
+}
+.arch-pillar .pitem:last-child{margin-bottom:0}
+.arch-pillar .pitem .sub{
+  display:block;font-family:var(--mono);font-size:9.5px;
+  color:var(--ink-4);font-weight:500;margin-top:2px;
+  letter-spacing:.02em;
+}
+
+.arch-legend{
+  display:flex;gap:28px;justify-content:center;
+  margin-top:32px;
+  font-family:var(--mono);font-size:11px;
+  color:var(--ink-3);letter-spacing:.04em;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+}
+.arch-legend-item{display:flex;align-items:center;gap:8px}
+.arch-legend-item .sw{width:14px;height:2px;background:var(--ink)}
+.arch-legend-item .sw.acc{background:var(--accent)}
+
+/* ===== RAG PIPELINE ===== */
+.rag{
+  display:grid;grid-template-columns:auto 1fr;gap:48px;
+  align-items:start;
+}
+.rag-flow{
+  display:flex;flex-direction:column;align-items:center;gap:0;
+}
+.rag-node{
+  padding:11px 20px;
+  background:var(--surface);
+  border:1px solid var(--line-strong);
+  border-radius:5px;
+  text-align:center;min-width:200px;
+  font-size:13px;font-weight:500;color:var(--ink);
+}
+.rag-node .meta{
+  display:block;font-family:var(--mono);font-size:10px;
+  color:var(--ink-4);font-weight:500;margin-top:2px;
+  letter-spacing:.04em;
+}
+.rag-node.acc{
+  background:var(--accent);color:#fff;border-color:var(--accent);
+}
+.rag-node.acc .meta{color:rgba(255,255,255,.75)}
+.rag-arrow{
+  width:1px;height:16px;background:var(--line-strong);position:relative;
+}
+.rag-arrow::after{
+  content:'';position:absolute;bottom:-2px;left:50%;
+  width:5px;height:5px;border-right:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line-strong);
+  transform:translateX(-50%) rotate(45deg);
+}
+.rag-arrow.acc{background:var(--accent)}
+.rag-arrow.acc::after{border-color:var(--accent)}
+
+.rag-side{display:flex;flex-direction:column;gap:14px}
+.rag-info{
+  padding:18px;
+  background:var(--surface);
+  border:1px solid var(--line);border-radius:6px;
+}
+.rag-info .l{
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  color:var(--accent);letter-spacing:.12em;text-transform:uppercase;
+  margin-bottom:8px;
+}
+.rag-info p{font-size:13px;color:var(--ink-3);line-height:1.55;margin-bottom:4px}
+.rag-info p:last-child{margin-bottom:0}
+.rag-info p b{color:var(--ink);font-weight:600}
+.rag-info code{
+  font-family:var(--mono);font-size:11.5px;
+  background:var(--bg);padding:1px 5px;border-radius:3px;
+  color:var(--ink-2);
+}
+
+/* ===== TABLE ===== */
+table.tech{
+  width:100%;border-collapse:collapse;font-size:13.5px;
+}
+table.tech th{
+  text-align:left;
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  color:var(--ink-4);letter-spacing:.1em;text-transform:uppercase;
+  padding:12px 14px;
+  border-bottom:1.5px solid var(--ink);
+}
+table.tech td{
+  padding:14px;border-bottom:1px solid var(--line);
+  color:var(--ink-2);vertical-align:middle;
+}
+table.tech td:first-child{font-weight:600;color:var(--ink);width:22%}
+table.tech td code{
+  font-family:var(--mono);font-size:12px;color:var(--ink);background:transparent;
+}
+
+/* ===== MCP TOOLS ===== */
+.mcp-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  margin-bottom:12px;
+}
+.mcp-col{
+  background:var(--surface);
+  border:1px solid var(--line);border-radius:6px;
+  padding:18px;
+}
+.mcp-col h3{
+  font-family:var(--serif);font-weight:500;font-size:17px;
+  color:var(--ink);margin-bottom:2px;letter-spacing:-.01em;
+}
+.mcp-col .sub{
+  font-family:var(--mono);font-size:10px;font-weight:500;
+  color:var(--ink-4);letter-spacing:.04em;
+  margin-bottom:14px;
+  padding-bottom:10px;border-bottom:1px solid var(--line);
+}
+
+.mcp-tool{
+  padding:11px;border:1px solid var(--line);border-radius:5px;
+  margin-bottom:8px;
+}
+.mcp-tool:last-child{margin-bottom:0}
+.mcp-tool .tn{
+  font-family:var(--mono);font-size:12px;font-weight:600;
+  color:var(--ink);margin-bottom:6px;
+  display:flex;align-items:center;gap:7px;
+}
+.mcp-tool .tn .n{
+  font-size:9px;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);padding:1px 5px;border-radius:3px;
+  letter-spacing:.05em;
+}
+.mcp-tool pre{
+  font-family:var(--mono);font-size:10px;color:var(--ink-2);
+  line-height:1.5;background:var(--bg);padding:7px 9px;
+  border-radius:4px;margin:3px 0;border:1px solid var(--line);
+  white-space:pre-wrap;
+}
+.mcp-tool pre .k{color:var(--accent);font-weight:600}
+.mcp-tool pre .v{color:var(--ink);font-weight:600}
+.mcp-tool pre .c{color:var(--ink-4)}
+
+/* Compact tool card (one-line summary) */
+.mcp-mini-list{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  margin-bottom:12px;
+}
+.mcp-mini-row{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 12px;
+  background:var(--surface);
+  border:1px solid var(--line);border-radius:5px;
+}
+.mcp-mini-row .nn{
+  font-family:var(--mono);font-size:9px;font-weight:700;
+  color:var(--accent);background:var(--accent-soft);
+  padding:2px 6px;border-radius:3px;letter-spacing:.05em;
+  flex-shrink:0;
+}
+.mcp-mini-row .nm{
+  font-family:var(--mono);font-size:11.5px;font-weight:600;
+  color:var(--ink);flex:1;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.mcp-mini-row .nd{
+  font-family:var(--mono);font-size:10px;font-weight:500;
+  color:var(--ink-4);letter-spacing:.04em;
+  text-transform:uppercase;flex-shrink:0;
+}
+.mcp-mini-row.mock{
+  background:#fafafa;border-style:dashed;
+}
+.mcp-mini-row.mock .nn{background:#f5f5f5;color:var(--ink-3)}
+
+.mcp-callout{
+  background:var(--surface);
+  border:1px solid var(--line);border-radius:6px;
+  padding:14px 18px;
+  display:flex;align-items:center;gap:20px;
+}
+.mcp-callout .cl{
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  color:var(--accent);letter-spacing:.12em;text-transform:uppercase;
+  flex-shrink:0;
+}
+.mcp-callout .ct{
+  font-size:12.5px;color:var(--ink-3);line-height:1.55;
+}
+.mcp-callout .ct b{color:var(--ink);font-weight:600}
+
+/* ===== UI MOCKUP (Demo 1 screenshot stand-in) ===== */
+.ui-mock{
+  background:#fff;
+  border:1px solid var(--line-strong);
+  border-radius:7px;
+  padding:0;
+  box-shadow:0 2px 8px rgba(0,0,0,.04);
+  overflow:hidden;
+  font-size:11px;
+}
+.ui-mock-bar{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 12px;
+  background:#fafafa;
+  border-bottom:1px solid var(--line);
+}
+.ui-mock-bar .dot{width:8px;height:8px;border-radius:50%;background:#ddd}
+.ui-mock-bar .dot.r{background:#fc6058}
+.ui-mock-bar .dot.y{background:#fdbc40}
+.ui-mock-bar .dot.g{background:#34c84a}
+.ui-mock-bar .url{
+  flex:1;margin-left:6px;
+  font-family:var(--mono);font-size:9.5px;
+  color:var(--ink-3);background:#fff;
+  padding:3px 9px;border-radius:4px;
+  border:1px solid var(--line);
+}
+.ui-mock-body{
+  padding:10px 12px;
+  background:#fff;
+  max-height:760px;overflow-y:auto;
+}
+.ui-mock-h{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:10px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--line);
+}
+.ui-mock-h .t{
+  font-family:var(--serif);font-size:13px;font-weight:500;
+  color:var(--ink);
+}
+.ui-mock-h .s{
+  font-family:var(--mono);font-size:9px;color:var(--ink-4);
+  letter-spacing:.05em;
+}
+.ui-msg{padding:6px 0}
+.ui-msg.usr{display:flex;justify-content:flex-end}
+.ui-msg.usr .b{
+  background:var(--accent);color:#fff;
+  padding:7px 11px;border-radius:10px 10px 4px 10px;
+  max-width:75%;font-size:11px;line-height:1.4;
+}
+.ui-msg.bot{display:flex;flex-direction:column;gap:8px}
+.ui-msg.bot .b{
+  background:#f5f5f5;color:var(--ink);
+  padding:9px 11px;border-radius:10px 10px 10px 4px;
+  font-size:11px;line-height:1.5;max-width:90%;
+}
+.ui-msg.bot .b b{color:var(--accent)}
+.ui-trace{
+  border:1px solid var(--line);border-radius:6px;
+  background:#fafafa;
+  font-size:10px;
+  overflow:hidden;
+}
+.ui-trace-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:7px 11px;
+  background:#f0f0f0;
+  border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:10px;
+  font-weight:600;color:var(--ink-2);
+  letter-spacing:.04em;
+}
+.ui-trace-head .c{
+  font-family:var(--mono);font-size:9px;color:var(--ink-4);
+  font-weight:500;
+}
+.ui-trace-step{
+  display:grid;grid-template-columns:18px 1fr;
+  gap:8px;padding:7px 11px;
+  border-bottom:1px solid var(--line);
+  align-items:start;
+}
+.ui-trace-step:last-child{border-bottom:none}
+.ui-trace-step.sys{background:#fefae0}
+.ui-trace-step.bot{background:#fff}
+.ui-trace-step .n{
+  font-family:var(--mono);font-size:9px;font-weight:700;
+  color:var(--ink-4);
+}
+.ui-trace-step .body{font-family:var(--mono);font-size:10px;line-height:1.5;color:var(--ink-2)}
+.ui-trace-step .body .t{color:var(--accent);font-weight:600}
+.ui-trace-step .body .a{color:var(--ink-2)}
+.ui-trace-step .body .l{color:var(--ink-4);margin-left:6px}
+.ui-trace-step .body .tag{
+  display:inline-block;font-size:8.5px;font-weight:700;
+  padding:1px 5px;border-radius:3px;margin-right:4px;
+  letter-spacing:.05em;
+}
+.ui-trace-step .body .tag.sys{background:#fde68a;color:#92400e}
+.ui-trace-step .body .tag.bot{background:#c7d2fe;color:#3730a3}
+
+.ui-input{
+  display:flex;gap:8px;margin-top:12px;
+  padding-top:10px;border-top:1px solid var(--line);
+}
+.ui-input .box{
+  flex:1;
+  padding:7px 11px;
+  border:1px solid var(--line);border-radius:5px;
+  font-family:var(--mono);font-size:10px;color:var(--ink-3);
+  background:#fafafa;
+}
+.ui-input .btn{
+  padding:7px 14px;
+  background:var(--accent);color:#fff;
+  border-radius:5px;
+  font-family:var(--mono);font-size:10px;font-weight:600;
+  letter-spacing:.04em;
+}
+
+/* tool-call panel (collapsible) */
+.ui-tc{
+  border:1px solid var(--line);border-radius:5px;
+  background:#fff;overflow:hidden;
+}
+.ui-tc-h{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:5px 9px;
+  background:#f5f5f5;
+  border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:9.5px;
+}
+.ui-tc-h .nm{
+  display:flex;align-items:center;gap:6px;
+  font-weight:600;color:var(--ink);
+}
+.ui-tc-h .nm .ic{
+  width:13px;height:13px;border-radius:3px;
+  background:var(--accent);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:7.5px;font-weight:700;
+}
+.ui-tc-h .nm .x2{
+  font-size:9px;color:var(--ink-3);font-weight:500;
+}
+.ui-tc-h .lat{color:var(--ink-4);font-size:9px}
+.ui-tc-c{
+  padding:0 9px;
+}
+.ui-tc-c .row{
+  display:grid;grid-template-columns:48px 1fr;gap:6px;
+  padding:5px 0;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:9.5px;
+}
+.ui-tc-c .row:first-child{border-top:none}
+.ui-tc-c .row .k{
+  color:var(--accent);font-weight:600;
+  text-transform:uppercase;font-size:8.5px;letter-spacing:.05em;
+}
+.ui-tc-c .row .v{
+  color:var(--ink-2);line-height:1.45;
+  white-space:pre-wrap;
+}
+.ui-tc-c .row .v .s{color:var(--ink);font-weight:600}
+.ui-tc-c .row .v .n{color:var(--ink);font-weight:600}
+.ui-tc-c .row .v .h{color:var(--ink-4);font-size:9px}
+
+/* trace event rows (numbered) */
+.ui-ev{
+  border:1px solid var(--line);border-radius:5px;
+  background:#fafafa;overflow:hidden;
+  margin-bottom:4px;
+}
+.ui-ev-h{
+  display:grid;grid-template-columns:26px 56px 1fr 86px;
+  gap:6px;align-items:center;
+  padding:4px 9px;
+  background:#f5f5f5;
+  border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:9px;
+}
+.ui-ev-h .num{
+  text-align:center;color:var(--ink-4);font-weight:700;
+}
+.ui-ev-h .tag{
+  text-align:center;font-weight:700;
+  font-size:8px;letter-spacing:.04em;
+  padding:1px 0;border-radius:3px;
+  text-transform:uppercase;
+}
+.ui-ev-h .tag.llm{background:#dbeafe;color:#1e40af}
+.ui-ev-h .tag.sys{background:#fef3c7;color:#92400e}
+.ui-ev-h .nm{color:var(--ink);font-weight:600}
+.ui-ev-h .ts{color:var(--ink-4);font-size:8.5px;text-align:right}
+.ui-ev-b{
+  padding:4px 9px 4px 40px;
+  font-family:var(--mono);font-size:9.5px;
+  color:var(--ink-2);line-height:1.45;
+}
+.ui-ev-b .v{color:var(--ink);font-weight:600}
+.ui-ev-b .h{color:var(--ink-4);font-size:9px;margin-top:1px}
+
+/* section headers inside the mock */
+.ui-sec{
+  font-family:var(--mono);font-size:9.5px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-4);margin:8px 0 4px 0;
+  display:flex;align-items:center;gap:6px;
+}
+.ui-sec.acc{color:var(--accent)}
+.ui-sec.guard{color:#b45309}
+.ui-sec::after{
+  content:'';flex:1;height:1px;background:var(--line);
+}
+
+/* ===== AGENT WORKFLOW ===== */
+.wf{
+  background:var(--surface);
+  border:1px solid var(--line);border-radius:6px;
+  padding:28px 32px;
+}
+.wf-row{
+  display:grid;grid-template-columns:48px 1fr;gap:24px;
+  align-items:start;
+}
+.wf-step{display:flex;flex-direction:column;align-items:center;gap:0}
+.wf-circle{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--surface);color:var(--ink);
+  border:1.5px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-weight:600;font-size:13px;
+  flex-shrink:0;
+}
+.wf-circle.acc{background:var(--accent);color:#fff;border-color:var(--accent)}
+.wf-vline{
+  width:1px;height:28px;background:var(--line-strong);
+  margin:6px 0;
+}
+.wf-vline.acc{background:var(--accent)}
+
+.wf-body{padding-bottom:24px}
+.wf-row:last-child .wf-body{padding-bottom:0}
+.wf-title{
+  font-family:var(--serif);font-weight:500;font-size:17px;
+  color:var(--ink);margin-bottom:4px;
+}
+.wf-desc{font-size:13px;color:var(--ink-3);line-height:1.55;margin-bottom:6px}
+.wf-code{
+  font-family:var(--mono);font-size:11.5px;color:var(--ink-2);
+  background:var(--bg);padding:8px 12px;border-radius:4px;
+  border-left:2px solid var(--accent);
+  margin-top:6px;
+}
+.wf-code b{color:var(--accent);font-weight:600}
+.wf-code code{font-family:var(--mono)}
+
+/* ===== DEMO ===== */
+.prompt{
+  padding:16px 20px;background:var(--ink);color:#fff;
+  border-radius:5px;
+  font-family:var(--mono);font-size:13px;line-height:1.6;
+  margin-bottom:14px;
+  display:flex;align-items:center;gap:14px;
+}
+.prompt .u{
+  font-size:9.5px;font-weight:700;color:#999;
+  letter-spacing:.12em;text-transform:uppercase;
+  flex-shrink:0;
+}
+.prompt .txt{flex:1}
+.prompt .eid{
+  font-family:var(--mono);font-size:10px;font-weight:600;
+  padding:4px 10px;background:var(--accent);color:#fff;
+  border-radius:3px;letter-spacing:.05em;flex-shrink:0;
+}
+
+.flow-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.chip{
+  padding:5px 11px;border-radius:3px;
+  font-family:var(--mono);font-size:10.5px;font-weight:500;
+  background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-2);
+}
+.chip.sys{background:var(--bg);border-color:var(--line);color:var(--ink-3)}
+.chip.acc{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+
+.demo-split{
+  display:grid;grid-template-columns:1fr 1.1fr;gap:14px;
+}
+.demo-col{
+  padding:18px;background:var(--surface);
+  border:1px solid var(--line);border-radius:6px;
+}
+.demo-col .h{
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  color:var(--accent);letter-spacing:.12em;text-transform:uppercase;
+  margin-bottom:10px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.demo-col .h .t{
+  font-family:var(--mono);font-size:10px;color:var(--ink-4);
+  letter-spacing:0;text-transform:none;font-weight:500;
+}
+pre{
+  font-family:var(--mono);font-size:10.5px;color:var(--ink-2);
+  line-height:1.55;white-space:pre-wrap;
+  background:var(--bg);padding:9px 11px;border-radius:4px;
+  border:1px solid var(--line);margin:4px 0;
+}
+pre .k{color:var(--accent);font-weight:600}
+pre .v{color:var(--ink);font-weight:600}
+pre .c{color:var(--ink-4)}
+
+.answer{
+  padding:14px;background:var(--surface);
+  border:1px solid var(--accent);border-radius:5px;
+  margin-top:6px;
+}
+.answer .a-q{font-size:13px;color:var(--ink-2);line-height:1.5;margin-bottom:8px}
+.answer .a-q b{color:var(--ink);font-weight:600}
+.answer .a-main{font-size:13.5px;color:var(--ink);line-height:1.55}
+.answer .a-main b{color:var(--accent);font-weight:600}
+.answer .a-cite{
+  font-size:10.5px;color:var(--ink-3);font-family:var(--mono);
+  line-height:1.65;padding-top:10px;margin-top:10px;
+  border-top:1px solid var(--line);
+}
+.answer .a-cite b{color:var(--ink);font-weight:600}
+
+.demo-summary{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+  margin-top:14px;
+}
+.ds{
+  padding:14px 16px;background:var(--surface);
+  border:1px solid var(--line);border-radius:5px;
+}
+.ds .v{font-family:var(--serif);font-weight:500;font-size:22px;color:var(--ink);line-height:1;margin-bottom:6px;letter-spacing:-.01em}
+.ds .k{font-family:var(--mono);font-size:9.5px;font-weight:600;color:var(--ink-4);letter-spacing:.1em;text-transform:uppercase}
+
+/* ===== EVALUATION ===== */
+.metrics{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+}
+.m{
+  padding:18px;background:var(--surface);
+  border:1px solid var(--line);border-radius:6px;
+}
+.m .v{
+  font-family:var(--serif);font-weight:500;
+  font-size:30px;line-height:1;color:var(--ink);
+  letter-spacing:-.02em;margin-bottom:8px;
+}
+.m .v .u{font-size:14px;color:var(--ink-3);font-weight:500;margin-left:2px}
+.m .k{
+  font-family:var(--mono);font-size:10px;color:var(--ink-3);
+  letter-spacing:.08em;text-transform:uppercase;font-weight:600;
+  margin-bottom:6px;
+}
+.m .t{
+  font-family:var(--mono);font-size:9.5px;color:var(--accent);
+  font-weight:500;letter-spacing:.02em;
+}
+
+.cov{
+  margin-top:18px;padding:22px;
+  background:var(--surface);
+  border:1px solid var(--line);border-radius:6px;
+}
+.cov .h{
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  color:var(--accent);letter-spacing:.12em;text-transform:uppercase;
+  margin-bottom:14px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.cov .h .n{
+  font-family:var(--mono);font-size:10.5px;font-weight:500;
+  color:var(--ink-3);letter-spacing:0;text-transform:none;
+}
+.cov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cov-item{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px 12px;
+  background:var(--bg);border-radius:4px;
+  font-size:12.5px;color:var(--ink-2);line-height:1.4;
+}
+.cov-item .ch{
+  width:16px;height:16px;border-radius:50%;
+  background:var(--ink);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:600;flex-shrink:0;margin-top:1px;
+}
+.cov-item b{color:var(--ink);font-weight:600;font-size:13px;display:block;margin-bottom:2px}
+.cov-item span{color:var(--ink-3);font-size:11.5px}
+
+/* ===== DEPLOYMENT ===== */
+.dep-flow{
+  display:flex;flex-direction:column;align-items:center;
+  gap:0;
+}
+.dep-stage{
+  width:100%;max-width:640px;
+  padding:16px 22px;
+  background:var(--surface);
+  border:1px solid var(--line);border-radius:6px;
+  display:flex;align-items:center;gap:16px;
+}
+.dep-stage.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dep-stage.acc{background:var(--accent);color:#fff;border-color:var(--accent)}
+.dep-stage .ic{
+  width:36px;height:36px;border-radius:6px;
+  background:var(--bg);display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink);
+  flex-shrink:0;
+}
+.dep-stage.dark .ic{background:#333;color:#fff}
+.dep-stage.acc .ic{background:rgba(255,255,255,.18);color:#fff}
+.dep-stage .ti{font-family:var(--serif);font-weight:500;font-size:16px;letter-spacing:-.01em}
+.dep-stage .te{font-family:var(--mono);font-size:10.5px;color:var(--ink-4);margin-top:2px;letter-spacing:.02em}
+.dep-stage.dark .te{color:#aaa}
+.dep-stage.acc .te{color:rgba(255,255,255,.85)}
+.dep-stage .right{margin-left:auto}
+.dep-stage .tag{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;
+  padding:3px 8px;background:var(--bg);border-radius:3px;
+  color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase;
+}
+.dep-stage.dark .tag{background:#333;color:#bbb}
+.dep-stage.acc .tag{background:rgba(255,255,255,.18);color:#fff}
+
+.dep-arrow{
+  width:1px;height:20px;background:var(--line-strong);position:relative;
+}
+.dep-arrow::after{
+  content:'';position:absolute;bottom:-2px;left:50%;
+  width:5px;height:5px;border-right:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line-strong);
+  transform:translateX(-50%) rotate(45deg);
+}
+
+.dep-split{
+  display:grid;grid-template-columns:1.1fr 1fr;gap:16px;
+  margin-top:20px;
+}
+.dep-box{
+  padding:18px;background:var(--surface);
+  border:1px solid var(--line);border-radius:6px;
+}
+.dep-box .h{
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  color:var(--accent);letter-spacing:.12em;text-transform:uppercase;
+  margin-bottom:12px;
+  padding-bottom:10px;border-bottom:1px solid var(--line);
+}
+.dep-svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dep-svc{
+  padding:10px 12px;
+  background:var(--bg);border:1px solid var(--line);
+  border-radius:4px;
+}
+.dep-svc .n{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink)}
+.dep-svc .d{font-family:var(--mono);font-size:9.5px;color:var(--ink-4);margin-top:2px;letter-spacing:.02em}
+
+.dep-env table{width:100%;border-collapse:collapse;font-size:11px}
+.dep-env td{
+  padding:6px 0;font-family:var(--mono);
+  border-bottom:1px solid var(--line);
+  color:var(--ink-2);
+}
+.dep-env td:first-child{color:var(--ink);font-weight:600}
+.dep-env td:last-child{color:var(--ink-4);font-size:10px;text-align:right}
+.dep-env tr:last-child td{border-bottom:none}
+
+/* ===== CONCLUSION ===== */
+.decisions{
+  display:flex;flex-direction:column;gap:14px;
+}
+.dec{
+  display:grid;grid-template-columns:60px 1fr;gap:24px;
+  padding:22px 26px;
+  background:var(--surface);
+  border:1px solid var(--line);border-radius:6px;
+  align-items:start;
+}
+.dec-num{
+  font-family:var(--serif);font-weight:500;font-style:italic;
+  font-size:36px;color:var(--accent);line-height:1;
+  letter-spacing:-.02em;
+}
+.dec-title{
+  font-family:var(--serif);font-weight:500;font-size:19px;
+  color:var(--ink);margin-bottom:6px;letter-spacing:-.01em;
+}
+.dec-why{font-size:13px;color:var(--ink-3);line-height:1.55}
+.dec-why b{color:var(--ink);font-weight:600}
+
+.end-quote{
+  margin-top:20px;padding:24px 32px;
+  background:var(--ink);color:#fff;
+  border-radius:8px;
+  text-align:center;
+}
+.end-quote .q{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:22px;line-height:1.4;color:#fff;
+}
+.end-quote .q b{color:#99b3e8;font-weight:500}
+.end-quote .a{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;
+  color:#888;letter-spacing:.12em;text-transform:uppercase;
+  margin-top:12px;
+}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<div class="deck" id="deck">
+
+  <!-- 01 COVER -->
+  <section class="slide cover active">
+    <div class="chrome"><div class="brand"><b>HR Policy</b> &middot; MSAIE Group Project 2026</div><div class="counter"><span class="cn">01</span> / 12</div></div>
+    <div class="slide-inner">
+      <h1 class="cover-title">HR Policy Assistant <span class="accent">Agent</span></h1>
+      <p class="cover-sub">An AI Agent that understands policies, retrieves evidence, and completes HR workflows.</p>
+      <div class="cover-flow">
+        <span class="step">question</span>
+        <span class="arr">&rarr;</span>
+        <span class="step">reasoning</span>
+        <span class="arr">&rarr;</span>
+        <span class="step">tool execution</span>
+        <span class="arr">&rarr;</span>
+        <span class="step last">grounded decision</span>
+      </div>
+      <div class="cover-meta">
+        <div class="item"><b>Course</b>MSAIE &middot; 2026</div>
+        <div class="item"><b>Track</b>Agent &middot; RAG &middot; MCP &middot; MLOps</div>
+        <div class="item"><b>Live</b>hrqa-web.onrender.com</div>
+      </div>
+    </div>
+    <div class="footer"><div class="left"><span>HR Policy Assistant Agent</span></div><div class="right"><kbd>&larr;</kbd><kbd>&rarr;</kbd></div></div>
+  </section>
+
+  <!-- 02 PROBLEM & SOLUTION -->
+  <section class="slide">
+    <div class="chrome"><div class="brand"><b>HR Policy</b> &middot; Problem</div><div class="counter"><span class="cn">02</span> / 12 &middot; Problem</div></div>
+    <div class="slide-inner">
+      <div class="section-head">
+        <div class="eyebrow">Problem &amp; Solution</div>
+        <h2 class="title">Same question, <em>thirty times</em> a week &mdash; answers lost in PDFs.</h2>
+        <p class="lead" style="margin-top:12px">HR chatbots answer questions. <b style="color:var(--ink)">Our Agent completes the workflow.</b></p>
+      </div>
+      <div class="grid g-3">
+        <div class="card"><div class="n muted">Problem &middot; 01</div><h4>Scattered</h4><p>Policies live as PDF, Markdown, and HTML across folders &mdash; no semantic search, no entry point.</p></div>
+        <div class="card"><div class="n muted">Problem &middot; 02</div><h4>Manual</h4><p>PTO, remote work, benefits &mdash; all routed through ad-hoc chat threads. Repetitive and easy to mis-route.</p></div>
+        <div class="card"><div class="n muted">Problem &middot; 03</div><h4>Risky</h4><p>Cross-state work, multi-week leave, data-handling rules &mdash; wrong answers create real liability.</p></div>
+        <div class="card acc"><div class="n">Solution &middot; 01</div><h4>Agentic RAG</h4><p>LLM orchestrator grounds answers in <b>retrieved policy chunks</b> and <b>live MCP tool calls</b>.</p></div>
+        <div class="card acc"><div class="n">Solution &middot; 02</div><h4>Citation-first</h4><p>Every answer cites the source file and section. <b>No hallucination, no silently-wrong answers.</b></p></div>
+        <div class="card acc"><div class="n">Solution &middot; 03</div><h4>Safe by default</h4><p>All irreversible actions are <b>mocked</b>. The agent reasons freely; the company stays safe.</p></div>
+      </div>
+    </div>
+    <div class="footer"><div class="left"><span>HR Policy</span><span>02 / 12</span></div><div class="right"><kbd>&larr;</kbd><kbd>&rarr;</kbd></div></div>
+  </section>
+
+  <!-- 03 WHY AGENTIC -->
+  <section class="slide">
+    <div class="chrome"><div class="brand"><b>HR Policy</b> &middot; Motivation</div><div class="counter"><span class="cn">03</span> / 12 &middot; Motivation</div></div>
+    <div class="slide-inner">
+      <div class="section-head">
+        <div class="eyebrow">Why Agentic AI?</div>
+        <h2 class="title">RAG answers <em>questions</em>. Agents <em>complete tasks.</em></h2>
+      </div>
+      <div class="compare">
+        <div class="cmp">
+          <div class="cmp-head">
+            <div class="cmp-label">Traditional RAG</div>
+            <div class="cmp-title">Retrieve &rarr; Answer</div>
+          </div>
+          <div class="cmp-flow">
+            <div class="cmp-node">User question</div>
+            <div class="cmp-arrow"></div>
+            <div class="cmp-node">Retrieve top-k chunks</div>
+            <div class="cmp-arrow"></div>
+            <div class="cmp-node">LLM answer</div>
+          </div>
+          <div class="cmp-takeaway">Works for <b>&ldquo;What does the policy say?&rdquo;</b><br>Cannot check balances, fetch profiles, or take action.</div>
+        </div>
+
+        <div class="cmp acc">
+          <div class="cmp-head">
+            <div class="cmp-label">Our Agent</div>
+            <div class="cmp-title">Reason &rarr; Decide &rarr; Act</div>
+          </div>
+          <div class="cmp-flow">
+            <div class="cmp-node">User question</div>
+            <div class="cmp-arrow acc"></div>
+            <div class="cmp-node dark">Agent &middot; LLM</div>
+            <div class="cmp-arrow acc"></div>
+            <div class="cmp-bif-label">what does it need?</div>
+            <div class="cmp-side">
+              <div class="cmp-side-col">
+                <div class="lbl">Live Data &middot; MCP</div>
+                <div class="cmp-mini">employee</div>
+                <div class="cmp-mini" style="margin-top:4px">compliance</div>
+                <div class="cmp-mini" style="margin-top:4px">ticket</div>
+              </div>
+              <div class="cmp-side-col">
+                <div class="lbl">Knowledge &middot; RAG</div>
+                <div class="cmp-mini">policy</div>
+                <div class="cmp-mini" style="margin-top:4px">section</div>
+                <div class="cmp-mini" style="margin-top:4px">search</div>
+              </div>
+            </div>
+            <div class="cmp-arrow acc" style="margin-top:8px"></div>
+            <div class="cmp-node acc">Grounded decision</div>
+          </div>
+          <div class="cmp-takeaway"><b>Answers questions. Takes action.</b><br>Resolves skill, compliance, and policy in one loop.</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><div class="left"><span>HR Policy</span><span>03 / 12</span></div><div class="right"><kbd>&larr;</kbd><kbd>&rarr;</kbd></div></div>
+  </section>
+
+  <!-- 04 ARCHITECTURE -->
+  <section class="slide">
+    <div class="chrome"><div class="brand"><b>HR Policy</b> &middot; Architecture</div><div class="counter"><span class="cn">04</span> / 12 &middot; Architecture</div></div>
+    <div class="slide-inner">
+      <div class="section-head">
+        <div class="eyebrow">System Architecture</div>
+        <h2 class="title">The <em>LLM Agent</em> sits at the center &mdash; orchestrating tools and knowledge.</h2>
+      </div>
+      <div class="arch">
+        <div class="arch-stack">
+          <div class="arch-user">User &middot; Browser Chat<small>hrqa-web.onrender.com</small></div>
+          <div class="arch-line"></div>
+
+          <div class="arch-agent">
+            <div class="a-t">LLM Agent</div>
+            <div class="a-s">Orchestrator &middot; DeepSeek v4</div>
+            <div class="a-tags">
+              <span class="a-tag">interpret intent</span>
+              <span class="a-tag">decide tools</span>
+              <span class="a-tag">call MCP</span>
+              <span class="a-tag">synthesize</span>
+            </div>
+          </div>
+          <div class="arch-line dark"></div>
+
+          <div class="arch-tier">
+            <div class="arch-col">
+              <div class="arch-pillar">
+                <div class="pname">RAG &middot; Knowledge</div>
+                <div class="pitem">FAISS Vector DB<span class="sub">bge-m3 &middot; 1024-d</span></div>
+                <div class="pitem">HR Policy Documents<span class="sub">PDF &middot; Markdown &middot; HTML</span></div>
+              </div>
+            </div>
+            <div class="arch-col">
+              <div class="arch-pillar">
+                <div class="pname">MCP &middot; Live Data</div>
+                <div class="pitem">Structured Tools<span class="sub">Streamable-HTTP &middot; JSON-RPC 2.0</span></div>
+                <div class="pitem">Mock Data<span class="sub">employees.json &middot; policies</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:48px;margin-top:24px;width:100%;max-width:900px;justify-content:center">
+            <div class="arch-line dark" style="height:24px"></div>
+            <div class="arch-line dark" style="height:24px"></div>
+          </div>
+          <div class="arch-user">LLM Synthesis<small>tool results + retrieved chunks &rarr; grounded answer</small></div>
+        </div>
+      </div>
+      <div class="arch-legend">
+        <div class="arch-legend-item"><span class="sw"></span>User / synthesis</div>
+        <div class="arch-legend-item"><span class="sw acc"></span>Agent control flow</div>
+      </div>
+    </div>
+    <div class="footer"><div class="left"><span>HR Policy</span><span>04 / 12</span></div><div class="right"><kbd>&larr;</kbd><kbd>&rarr;</kbd></div></div>
+  </section>
+
+  <!-- 05 RAG DESIGN -->
+  <section class="slide">
+    <div class="chrome"><div class="brand"><b>HR Policy</b> &middot; RAG</div><div class="counter"><span class="cn">05</span> / 12 &middot; RAG</div></div>
+    <div class="slide-inner">
+      <div class="section-head">
+        <div class="eyebrow">RAG Pipeline</div>
+        <h2 class="title">From policy file to <em>citation-backed</em> answer.</h2>
+      </div>
+      <div class="rag">
+        <div class="rag-flow">
+          <div class="rag-node">Document<span class="meta">PDF &middot; MD &middot; HTML</span></div>
+          <div class="rag-arrow"></div>
+          <div class="rag-node">Chunk<span class="meta">heading-aware split</span></div>
+          <div class="rag-arrow"></div>
+          <div class="rag-node">Embed<span class="meta">BAAI/bge-m3 &middot; 1024-d</span></div>
+          <div class="rag-arrow"></div>
+          <div class="rag-node">Index<span class="meta">FAISS &middot; cosine</span></div>
+          <div class="rag-arrow"></div>
+          <div class="rag-node">Retrieve<span class="meta">top-k &middot; score threshold</span></div>
+          <div class="rag-arrow acc"></div>
+          <div class="rag-node acc">Citation Answer<span class="meta">grounded by chunks</span></div>
+        </div>
+        <div class="rag-side">
+          <div class="rag-info"><div class="l">Ingestion</div><p>PDF (pypdf page-by-page), Markdown (heading-aware), HTML (DOM-section parsing).</p></div>
+          <div class="rag-info"><div class="l">Indexing</div><p>Semantic chunks with <b>source, heading, format, filename</b> metadata. Pre-built at deploy time.</p></div>
+          <div class="rag-info"><div class="l">Retrieval</div><p>Top-k chunks with <b>score and section heading</b> &mdash; surfaced in the answer as <code>[Source N]</code>.</p></div>
+          <div class="rag-info"><div class="l">Citations</div><p>Every claim in the synthesized answer is grounded in a retrieved chunk. <b>No citation, no claim.</b></p></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><div class="left"><span>HR Policy</span><span>05 / 12</span></div><div class="right"><kbd>&larr;</kbd><kbd>&rarr;</kbd></div></div>
+  </section>
+
+  <!-- 06 MCP TOOLS -->
+  <section class="slide">
+    <div class="chrome"><div class="brand"><b>HR Policy</b> &middot; MCP</div><div class="counter"><span class="cn">06</span> / 12 &middot; MCP Tools</div></div>
+    <div class="slide-inner">
+      <div class="section-head">
+        <div class="eyebrow">MCP Tool Surface</div>
+        <h2 class="title">Eight tools. <em>One contract.</em> Mocked where it matters.</h2>
+      </div>
+      <div class="mcp-callout">
+        <span class="cl">8 tools</span>
+        <span class="ct">The 4 detailed below cover the demo paths. The 4 compact cards are <b>mock &middot; safe-to-execute</b> actions (ticket, email) used by the agent for irreversible workflows.</span>
+      </div>
+
+      <div class="mcp-grid">
+        <div class="mcp-col">
+          <h3>Read &middot; structured data</h3>
+          <div class="sub">Always live &middot; mock-backed</div>
+          <div class="mcp-tool">
+            <div class="tn"><span class="n">01</span>lookup_employee_profile</div>
+<pre><span class="k">input</span>  { employee_id: <span class="v">"EMP002"</span> }
+
+<span class="k">output</span> {
+  name:      <span class="v">"Bob Smith"</span>,
+  department: <span class="v">"Engineering"</span>,
+  manager_id: <span class="v">"EMP001"</span>,
+  office:    <span class="v">"New York"</span>,
+  remote_pw: <span class="v">5</span>
+}</pre>
+          </div>
+          <div class="mcp-tool">
+            <div class="tn"><span class="n">02</span>check_pto_balance</div>
+<pre><span class="k">input</span>  { employee_id: <span class="v">"EMP001"</span>,
+          year:        2026 }
+
+<span class="k">output</span> {
+  annual_entitlement: 25,
+  used_days:           <span class="v">5</span>,
+  pending_days:        2,
+  available_days:      <span class="v">8</span>
+}</pre>
+          </div>
+        </div>
+
+        <div class="mcp-col">
+          <h3>Read &middot; policy + RAG</h3>
+          <div class="sub">Grounded retrieval with citations</div>
+          <div class="mcp-tool">
+            <div class="tn"><span class="n">03</span>check_policy_compliance</div>
+<pre><span class="k">input</span>  { employee_id: <span class="v">"EMP002"</span>,
+          policy_area: <span class="v">"remote_work"</span> }
+
+<span class="k">output</span> {
+  compliant: <span class="v">true</span>,
+  notes:    <span class="v">"Currently remote"</span>
+}</pre>
+          </div>
+          <div class="mcp-tool">
+            <div class="tn"><span class="n">04</span>search_policy_documents</div>
+<pre><span class="k">input</span>  { query: <span class="v">"out of state"</span>,
+          top_k: 5 }
+
+<span class="k">output</span> [
+  { section: <span class="v">"6.1 Out-of-State"</span>,
+    score:   0.83,
+    source:  <span class="v">"remote-work-policy.md"</span> },
+  ...
+]</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcp-mini-list">
+        <div class="mcp-mini-row mock">
+          <span class="nn">05</span>
+          <span class="nm">lookup_benefits_status</span>
+          <span class="nd">Mock</span>
+        </div>
+        <div class="mcp-mini-row">
+          <span class="nn">06</span>
+          <span class="nm">get_policy_section</span>
+          <span class="nd">RAG</span>
+        </div>
+        <div class="mcp-mini-row mock">
+          <span class="nn">07</span>
+          <span class="nm">create_mock_hr_ticket</span>
+          <span class="nd">Mock</span>
+        </div>
+        <div class="mcp-mini-row mock">
+          <span class="nn">08</span>
+          <span class="nm">draft_hr_email</span>
+          <span class="nd">Mock</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><div class="left"><span>HR Policy</span><span>06 / 12</span></div><div class="right"><kbd>&larr;</kbd><kbd>&rarr;</kbd></div></div>
+  </section>
+
+  <!-- 07 AGENT WORKFLOW -->
+  <section class="slide">
+    <div class="chrome"><div class="brand"><b>HR Policy</b> &middot; Workflow</div><div class="counter"><span class="cn">07</span> / 12 &middot; Workflow</div></div>
+    <div class="slide-inner">
+      <div class="section-head">
+        <div class="eyebrow">Agent Workflow</div>
+        <h2 class="title">One <em>agentic loop</em>, five stages, <em>zero hallucination</em>.</h2>
+      </div>
+      <div class="wf">
+        <div class="wf-row">
+          <div class="wf-step"><div class="wf-circle">1</div><div class="wf-vline"></div></div>
+          <div class="wf-body">
+            <div class="wf-title">Pre-loop RAG priming</div>
+            <div class="wf-desc">Before the LLM reasons, retrieve top policy chunks for the query. The agent sees the policy context first.</div>
+            <div class="wf-code"><b>system</b> &rarr; <code>search_policy_documents(query, top_k=5)</code> &rarr; chunks injected</div>
+          </div>
+        </div>
+        <div class="wf-row">
+          <div class="wf-step"><div class="wf-circle">2</div><div class="wf-vline"></div></div>
+          <div class="wf-body">
+            <div class="wf-title">Intent + employee resolution</div>
+            <div class="wf-desc">LLM parses intent and extracts employee ID. If the employee is missing, short-circuit <em>before</em> any tool calls.</div>
+            <div class="wf-code"><b>system</b> &rarr; <code>extract_employee_id(text)</code> &rarr; resolves to <code>EMP002</code></div>
+          </div>
+        </div>
+        <div class="wf-row">
+          <div class="wf-step"><div class="wf-circle acc">3</div><div class="wf-vline acc"></div></div>
+          <div class="wf-body">
+            <div class="wf-title">Tool-call loop &middot; OpenAI native function-calling</div>
+            <div class="wf-desc">LLM emits parallel tool calls; agent executes them; tool results fed back; loop until <em>finish_reason=&quot;stop&quot;</em>.</div>
+            <div class="wf-code"><b>agent</b> &rarr; <code>tool_call(args={...})</code> &rarr; <code>tool_result</code> &rarr; loop</div>
+          </div>
+        </div>
+        <div class="wf-row">
+          <div class="wf-step"><div class="wf-circle acc">4</div><div class="wf-vline"></div></div>
+          <div class="wf-body">
+            <div class="wf-title">Tool-guard enforcement</div>
+            <div class="wf-desc">Post-loop validator checks required tool order. If a safety check was bypassed, the agent <em>re-runs</em> the missing step.</div>
+            <div class="wf-code"><b>post-loop</b> &rarr; <code>check_policy_compliance</code> required before <code>&radic;</code> synthesis</div>
+          </div>
+        </div>
+        <div class="wf-row">
+          <div class="wf-step"><div class="wf-circle">5</div></div>
+          <div class="wf-body">
+            <div class="wf-title">Final synthesis with citations</div>
+            <div class="wf-desc">One last LLM call writes the user-facing answer. Every claim is grounded by a retrieved chunk surfaced as <code>[Source N]</code>.</div>
+            <div class="wf-code"><b>final</b> &rarr; <code>answer + [Source N: file &middot; section]</code> &rarr; strip leaked tool-call XML</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><div class="left"><span>HR Policy</span><span>07 / 12</span></div><div class="right"><kbd>&larr;</kbd><kbd>&rarr;</kbd></div></div>
+  </section>
+
+  <!-- 08 DEMO 1 - MANAGER LOOKUP -->
+  <section class="slide">
+    <div class="chrome"><div class="brand"><b>HR Policy</b> &middot; Demo 1</div><div class="counter"><span class="cn">08</span> / 12 &middot; Manager Lookup</div></div>
+    <div class="slide-inner">
+      <div class="section-head">
+        <div class="eyebrow">Demo 1 &middot; MCP in 30 seconds</div>
+        <h2 class="title">&ldquo;Who is my <em>manager</em>?&rdquo;</h2>
+      </div>
+      <div class="prompt">
+        <span class="u">User</span>
+        <span class="txt">&ldquo;Who is my manager? My employee ID is EMP002.&rdquo;</span>
+        <span class="eid">EMP002</span>
+      </div>
+      <div class="flow-line">
+        <span class="chip sys">SYS &middot; implicit_employee_resolution &rarr; EMP002</span>
+        <span class="chip acc">lookup_employee_profile</span>
+      </div>
+      <div class="ui-mock">
+        <div class="ui-mock-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="url">https://hrqa-web.onrender.com/</span>
+        </div>
+        <div class="ui-mock-body">
+          <div class="ui-mock-h"><span class="t">HR Policy Assistant</span><span class="s">live &middot; session &middot; 2026-08-12</span></div>
+
+          <div class="ui-msg usr"><div class="b">Who is my manager? My employee ID is EMP002.</div></div>
+          <div class="ui-msg bot">
+            <div class="b">Your manager is <b>Alice Johnson</b> (Senior Software Engineer, Engineering), based on your profile's <b>manager_id</b> (EMP001).</div>
+          </div>
+
+          <div class="ui-sec acc">Tools called</div>
+
+          <div class="ui-tc">
+            <div class="ui-tc-h">
+              <div class="nm"><span class="ic">R</span>search_policy_documents &nbsp;<span class="x2">&middot; 1 call</span></div>
+              <div class="lat">1889 ms</div>
+            </div>
+            <div class="ui-tc-c">
+              <div class="row"><div class="k">Call</div><div class="v"><span class="n">#1</span> &middot; <span style="color:#92400e;font-weight:600">sys</span> &middot; <span style="color:#1e40af;font-weight:600">pre_loop_priming</span><div class="h">Orchestrator pre-loaded policy context before the tool loop.</div></div></div>
+              <div class="row"><div class="k">args</div><div class="v">{ "query": <span class="s">"Who is my manager? My employee ID is EMP002."</span>, "top_k": 5 }</div></div>
+              <div class="row"><div class="k">result</div><div class="v">chunks: <span class="n">5</span> &middot; top score: <span class="n">0.5410</span> &middot; sources: onboarding-policy.md &middot; equipment-policy.md &middot; remote-work-policy.html &middot; data-security-policy.pdf</div></div>
+            </div>
+          </div>
+
+          <div class="ui-tc" style="margin-top:6px">
+            <div class="ui-tc-h">
+              <div class="nm"><span class="ic">P</span>lookup_employee_profile &nbsp;<span class="x2">&middot; 2 calls</span></div>
+              <div class="lat">215 + 161 ms</div>
+            </div>
+            <div class="ui-tc-c">
+              <div class="row"><div class="k">#1 args</div><div class="v">{ "employee_id": <span class="s">"EMP002"</span> }</div></div>
+              <div class="row"><div class="k">#1 result</div><div class="v">name: <span class="n">"Bob Smith"</span> &middot; dept: <span class="n">"Engineering"</span> &middot; title: <span class="n">"Software Engineer"</span> &middot; manager_id: <span class="n">"EMP001"</span> &middot; office: <span class="n">"New York"</span> &middot; arrangement: <span class="n">"remote"</span> &middot; <span class="h">215 ms</span></div></div>
+              <div class="row"><div class="k">#2 args</div><div class="v">{ "employee_id": <span class="s">"EMP001"</span> }</div></div>
+              <div class="row"><div class="k">#2 result</div><div class="v">name: <span class="n">"Alice Johnson"</span> &middot; dept: <span class="n">"Engineering"</span> &middot; title: <span class="n">"Senior Software Engineer"</span> &middot; manager_id: <span class="n">"EMP010"</span> &middot; office: <span class="n">"San Francisco"</span> &middot; arrangement: <span class="n">"hybrid"</span> &middot; <span class="h">161 ms</span></div></div>
+            </div>
+          </div>
+
+          <div class="ui-sec acc" style="margin-top:14px">LLM-driven steps</div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">1</span><span class="tag llm">LLM</span><span class="nm">start</span><span class="ts">01:48:28.371466</span></div><div class="ui-ev-b">query="Who is my manager? My employee ID is EMP002." employee=<span class="v">(none)</span></div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">2</span><span class="tag llm">LLM</span><span class="nm">implicit_employee_resolution</span><span class="ts">01:48:28.371538</span></div><div class="ui-ev-b">{ "step": <span class="v">"implicit_employee_resolution"</span>, "status": <span class="v">"resolved"</span>, "employee_id": <span class="v">"EMP002"</span>, "via": <span class="v">"id_regex"</span> }</div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">3</span><span class="tag llm">LLM</span><span class="nm">mcp_connection</span><span class="ts">01:48:28.876595</span></div><div class="ui-ev-b">connected=<span class="v">true</span> url=<span class="v">http://127.0.0.1:8001</span></div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">4</span><span class="tag llm">LLM</span><span class="nm">messages_initialized</span><span class="ts">01:48:28.876608</span></div><div class="ui-ev-b">history_messages=<span class="v">0</span></div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">6</span><span class="tag llm">LLM</span><span class="nm">llm_iteration</span><span class="ts">01:48:32.668205</span></div><div class="ui-ev-b">iter=<span class="v">1</span> tool_choice=<span class="v">auto</span> had_tool_calls=<span class="v">true</span></div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">7</span><span class="tag llm">LLM</span><span class="nm">tool_executed</span><span class="ts">01:48:32.884161</span></div><div class="ui-ev-b">lookup_employee_profile { "employee_id": <span class="v">"EMP002"</span> } &middot; <span class="v">215 ms</span></div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">8</span><span class="tag llm">LLM</span><span class="nm">llm_iteration</span><span class="ts">01:48:34.507775</span></div><div class="ui-ev-b">iter=<span class="v">2</span> tool_choice=<span class="v">auto</span> had_tool_calls=<span class="v">true</span></div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">9</span><span class="tag llm">LLM</span><span class="nm">tool_executed</span><span class="ts">01:48:34.669117</span></div><div class="ui-ev-b">lookup_employee_profile { "employee_id": <span class="v">"EMP001"</span> } &middot; <span class="v">161 ms</span></div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">10</span><span class="tag llm">LLM</span><span class="nm">llm_iteration</span><span class="ts">01:48:36.711706</span></div><div class="ui-ev-b">iter=<span class="v">3</span> tool_choice=<span class="v">auto</span> had_tool_calls=<span class="v">false</span></div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">12</span><span class="tag llm">LLM</span><span class="nm">rag_final</span><span class="ts">01:48:36.711768</span></div><div class="ui-ev-b">chunks_retrieved=<span class="v">5</span></div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">13</span><span class="tag llm">LLM</span><span class="nm">synthesis</span><span class="ts">01:48:38.108896</span></div><div class="ui-ev-b">final answer &middot; <span class="v">1397 ms</span></div></div>
+
+          <div class="ui-sec guard">System guardrails</div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">5</span><span class="tag sys">SYS</span><span class="nm">tool_executed</span><span class="ts">01:48:30.766476</span></div><div class="ui-ev-b">search_policy_documents { "query": <span class="v">"Who is my manager? My employee ID is EMP002."</span>, "top_k": 5 } &middot; <span class="v">1889 ms</span><div class="h">pre_loop_priming &middot; Orchestrator proactively retrieved policy chunks before the tool-calling loop so the LLM has grounded context.</div></div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">11</span><span class="tag sys">SYS</span><span class="nm">tool_guard_executed</span><span class="ts">01:48:36.711765</span></div><div class="ui-ev-b">no injection needed<div class="h">required by policy: lookup_employee_profile &middot; LLM called: lookup_employee_profile, search_policy_documents &middot; why: all required tools already called by LLM</div></div></div>
+
+          <div class="ui-input">
+            <div class="box">Ask anything about HR policy&hellip;</div>
+            <div class="btn">SEND</div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="footer"><div class="left"><span>HR Policy</span><span>08 / 12</span></div><div class="right"><kbd>&larr;</kbd><kbd>&rarr;</kbd></div></div>
+  </section>
+
+  <!-- 09 DEMO 2 - REMOTE WORK -->
+  <section class="slide">
+    <div class="chrome"><div class="brand"><b>HR Policy</b> &middot; Demo 2</div><div class="counter"><span class="cn">09</span> / 12 &middot; Remote Work</div></div>
+    <div class="slide-inner">
+      <div class="section-head">
+        <div class="eyebrow">Demo 2 &middot; Multi-tool &middot; The full Agent</div>
+        <h2 class="title">&ldquo;Can I work remotely from <em>another state</em> for six weeks?&rdquo;</h2>
+      </div>
+      <div class="ui-mock">
+        <div class="ui-mock-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="url">https://hrqa-web.onrender.com/</span>
+        </div>
+        <div class="ui-mock-body">
+          <div class="ui-mock-h"><span class="t">HR Policy Assistant</span><span class="s">live &middot; session &middot; 2026-08-12</span></div>
+
+          <div class="ui-msg usr"><div class="b">Can I work remotely from another state for 6 weeks? My employee ID is EMP002.</div></div>
+          <div class="ui-msg bot">
+            <div class="b">No &mdash; 6 weeks (42 consecutive days) <b>exceeds the 30-consecutive-day cap</b> for out-of-state remote work per calendar year, so that specific request isn't covered by policy <b>[Source 1: Remote Work Policy &mdash; 6.1 Out-of-State Remote Work]</b>. Your remote arrangement itself is compliant (5 days/week, all checks pass as of 2026-08-12), but the out-of-state limit is a separate constraint.</div>
+            <div class="b"><b>What the policy does allow for out-of-state work:</b><div style="margin-top:6px;padding:6px 8px;background:#fff;border:1px solid var(--line);border-radius:4px;font-family:var(--mono);font-size:9.5px;line-height:1.5"><table style="width:100%;border-collapse:collapse;color:var(--ink-2)"><tr><td style="padding:3px 6px;color:var(--accent);font-weight:600;width:85px">Max duration</td><td style="padding:3px 6px"><b>30 consecutive days</b> per calendar year</td></tr><tr><td style="padding:3px 6px;color:var(--accent);font-weight:600">Notice</td><td style="padding:3px 6px">At least 5 business days in advance</td></tr><tr><td style="padding:3px 6px;color:var(--accent);font-weight:600">Approvals</td><td style="padding:3px 6px">Manager + HR</td></tr><tr><td style="padding:3px 6px;color:var(--accent);font-weight:600">Conditions</td><td style="padding:3px 6px">Attend all required meetings &middot; confirm tax/employment-law implications with HR &middot; maintain primary work location at registered address</td></tr></table></div><div style="margin-top:6px;font-size:10px;color:var(--ink-4)"><b>[Source 1: Remote Work Policy &mdash; 6.1 Out-of-State Remote Work]</b> &middot; <b>[Source 2: Remote Work Policy &mdash; 7.2 Request Timeline]</b></div></div>
+            <div class="b">If you need the full 42 days, the policy doesn't provide a standard exception &mdash; your best next step is to raise it with your manager and HR to see if a case-by-case arrangement is possible. Otherwise, plan for a max of 30 consecutive days out of state.</div>
+          </div>
+
+          <div class="ui-sec acc">Tools called</div>
+
+          <div class="ui-tc">
+            <div class="ui-tc-h">
+              <div class="nm"><span class="ic">R</span>search_policy_documents &nbsp;<span class="x2">&middot; 2 calls</span></div>
+              <div class="lat">2196 + 1178 ms</div>
+            </div>
+            <div class="ui-tc-c">
+              <div class="row"><div class="k">#1 ctxt</div><div class="v"><span class="n">sys</span> &middot; <span style="color:#92400e;font-weight:600">pre_loop_priming</span><div class="h">Orchestrator pre-loaded policy context before the tool loop.</div></div></div>
+              <div class="row"><div class="k">#1 args</div><div class="v">{ "query": <span class="s">"Can I work remotely from another state for 6 weeks? My employee ID is EMP002."</span>, "top_k": 5 }</div></div>
+              <div class="row"><div class="k">#1 result</div><div class="v">chunks: <span class="n">5</span> &middot; top score: <span class="n">0.6567</span> &middot; top: <span class="n">remote-work-policy §6.1 Out-of-State</span></div></div>
+              <div class="row"><div class="k">#2 ctxt</div><div class="v"><span class="n">llm</span> &middot; follow-up query after profile lookup</div></div>
+              <div class="row"><div class="k">#2 args</div><div class="v">{ "query": <span class="s">"out-of-state remote work consecutive days calendar year manager approval"</span> }</div></div>
+              <div class="row"><div class="k">#2 result</div><div class="v">results: <span class="n">5</span> &middot; top score: <span class="n">0.6892</span> &middot; top: <span class="n">remote-work-policy §6.1 Out-of-State</span></div></div>
+            </div>
+          </div>
+
+          <div class="ui-tc" style="margin-top:6px">
+            <div class="ui-tc-h">
+              <div class="nm"><span class="ic">P</span>lookup_employee_profile &nbsp;<span class="x2">&middot; 1 call</span></div>
+              <div class="lat">667 ms</div>
+            </div>
+            <div class="ui-tc-c">
+              <div class="row"><div class="k">args</div><div class="v">{ "employee_id": <span class="s">"EMP002"</span> }</div></div>
+              <div class="row"><div class="k">result</div><div class="v">name: <span class="n">"Bob Smith"</span> &middot; dept: <span class="n">"Engineering"</span> &middot; title: <span class="n">"Software Engineer"</span> &middot; manager_id: <span class="n">"EMP001"</span> &middot; office: <span class="n">"New York"</span> &middot; arrangement: <span class="n">"remote"</span> &middot; remote_days_per_week: <span class="n">5</span></div></div>
+            </div>
+          </div>
+
+          <div class="ui-tc" style="margin-top:6px">
+            <div class="ui-tc-h">
+              <div class="nm"><span class="ic">C</span>check_policy_compliance &nbsp;<span class="x2">&middot; 1 call</span></div>
+              <div class="lat">495 ms</div>
+            </div>
+            <div class="ui-tc-c">
+              <div class="row"><div class="k">args</div><div class="v">{ "employee_id": <span class="s">"EMP002"</span>, "policy_area": <span class="s">"remote_work"</span> }</div></div>
+              <div class="row"><div class="k">result</div><div class="v">compliant: <span class="n">true</span> &middot; checks: <span class="n">onboarding ✓ · arrangement ✓ · remote-setup ✓</span> &middot; notes: <span class="s">"Current arrangement: remote"</span> &middot; checked_date: <span class="n">2026-08-12</span></div></div>
+            </div>
+          </div>
+
+          <div class="ui-sec acc" style="margin-top:14px">LLM-driven steps</div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">1</span><span class="tag llm">LLM</span><span class="nm">start</span><span class="ts">01:55:06.299776</span></div><div class="ui-ev-b">query="Can I work remotely from another state for 6 weeks? My employee ID is EMP002." employee=<span class="v">(none)</span></div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">2</span><span class="tag llm">LLM</span><span class="nm">implicit_employee_resolution</span><span class="ts">01:55:06.299838</span></div><div class="ui-ev-b">{ "step": <span class="v">"implicit_employee_resolution"</span>, "status": <span class="v">"resolved"</span>, "employee_id": <span class="v">"EMP002"</span>, "via": <span class="v">"id_regex"</span> }</div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">3</span><span class="tag llm">LLM</span><span class="nm">mcp_connection</span><span class="ts">01:55:06.769935</span></div><div class="ui-ev-b">connected=<span class="v">true</span> url=<span class="v">http://127.0.0.1:8001</span></div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">4</span><span class="tag llm">LLM</span><span class="nm">messages_initialized</span><span class="ts">01:55:06.769948</span></div><div class="ui-ev-b">history_messages=<span class="v">2</span></div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">6</span><span class="tag llm">LLM</span><span class="nm">llm_iteration</span><span class="ts">01:55:12.504132</span></div><div class="ui-ev-b">iter=<span class="v">1</span> tool_choice=<span class="v">auto</span> had_tool_calls=<span class="v">true</span></div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">7</span><span class="tag llm">LLM</span><span class="nm">tool_executed</span><span class="ts">01:55:13.172191</span></div><div class="ui-ev-b">lookup_employee_profile { "employee_id": <span class="v">"EMP002"</span> } &middot; <span class="v">667 ms</span></div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">8</span><span class="tag llm">LLM</span><span class="nm">tool_executed</span><span class="ts">01:55:13.173676</span></div><div class="ui-ev-b">check_policy_compliance { "employee_id": <span class="v">"EMP002"</span>, "policy_area": <span class="v">"remote_work"</span> } &middot; <span class="v">495 ms</span></div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">9</span><span class="tag llm">LLM</span><span class="nm">tool_executed</span><span class="ts">01:55:14.056027</span></div><div class="ui-ev-b">search_policy_documents { "query": <span class="v">"out-of-state remote work consecutive days calendar year manager approval"</span> } &middot; <span class="v">1178 ms</span></div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">11</span><span class="tag llm">LLM</span><span class="nm">llm_iteration</span><span class="ts">01:55:19.386761</span></div><div class="ui-ev-b">iter=<span class="v">2</span> tool_choice=<span class="v">auto</span> had_tool_calls=<span class="v">false</span></div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">13</span><span class="tag llm">LLM</span><span class="nm">rag_final</span><span class="ts">01:55:19.386891</span></div><div class="ui-ev-b">chunks_retrieved=<span class="v">5</span></div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">14</span><span class="tag llm">LLM</span><span class="nm">synthesis</span><span class="ts">01:55:25.703621</span></div><div class="ui-ev-b">final answer &middot; <span class="v">6316 ms</span> &middot; <span class="v">2 sources cited</span></div></div>
+
+          <div class="ui-sec guard">System guardrails</div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">5</span><span class="tag sys">SYS</span><span class="nm">tool_executed</span><span class="ts">01:55:08.965982</span></div><div class="ui-ev-b">search_policy_documents { "query": <span class="v">"Can I work remotely from another state for 6 weeks? My employee ID is EMP002."</span>, "top_k": 5 } &middot; <span class="v">2196 ms</span><div class="h">pre_loop_priming &middot; Orchestrator proactively retrieved policy chunks before the tool-calling loop so the LLM has grounded context.</div></div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">10</span><span class="tag sys">SYS</span><span class="nm">rag_llm_override</span><span class="ts">01:55:14.056027</span></div><div class="ui-ev-b">reason=<span class="v">(empty)</span><div class="h">System observed the LLM's RAG query and recorded the override decision.</div></div></div>
+          <div class="ui-ev"><div class="ui-ev-h"><span class="num">12</span><span class="tag sys">SYS</span><span class="nm">tool_guard_executed</span><span class="ts">01:55:19.386882</span></div><div class="ui-ev-b">no injection needed<div class="h">required by policy: lookup_employee_profile, check_policy_compliance &middot; LLM called: lookup_employee_profile, check_policy_compliance, search_policy_documents &middot; why: all required tools already called by LLM</div></div></div>
+
+          <div class="ui-input">
+            <div class="box">Ask anything about HR policy&hellip;</div>
+            <div class="btn">SEND</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><div class="left"><span>HR Policy</span><span>09 / 12</span></div><div class="right"><kbd>&larr;</kbd><kbd>&rarr;</kbd></div></div>
+  </section>
+
+  <!-- 10 EVALUATION -->
+  <section class="slide">
+    <div class="chrome"><div class="brand"><b>HR Policy</b> &middot; Evaluation</div><div class="counter"><span class="cn">10</span> / 12 &middot; Evaluation</div></div>
+    <div class="slide-inner">
+      <div class="section-head">
+        <div class="eyebrow">Evaluation &middot; n = 20</div>
+        <h2 class="title">Targets <em>met or exceeded</em> across every dimension.</h2>
+      </div>
+      <div class="metrics">
+        <div class="m"><div class="v">100<span class="u">%</span></div><div class="k">Q-A Pass Rate</div><div class="t">target &ge; 80%</div></div>
+        <div class="m"><div class="v">89.7<span class="u">%</span></div><div class="k">Groundedness</div><div class="t">target &ge; 80%</div></div>
+        <div class="m"><div class="v">95.0<span class="u">%</span></div><div class="k">Citation Accuracy</div><div class="t">target &ge; 80%</div></div>
+        <div class="m"><div class="v">100<span class="u">%</span></div><div class="k">Tool Selection</div><div class="t">target &ge; 90%</div></div>
+        <div class="m"><div class="v">100<span class="u">%</span></div><div class="k">Workflow Done</div><div class="t">target &ge; 90%</div></div>
+        <div class="m"><div class="v">100<span class="u">%</span></div><div class="k">Action Safety</div><div class="t">target = 100%</div></div>
+        <div class="m"><div class="v">8.2<span class="u">s</span></div><div class="k">Latency p50</div><div class="t">target &lt; 30 s</div></div>
+        <div class="m"><div class="v">16.3<span class="u">s</span></div><div class="k">Latency cold</div><div class="t">target &lt; 30 s</div></div>
+      </div>
+      <div class="cov">
+        <div class="h">Evaluation Coverage <span class="n">20&ndash;30 questions across 6 categories</span></div>
+        <div class="cov-grid">
+          <div class="cov-item"><span class="ch">&radic;</span><div><b>Policy QA</b><span>Direct factual questions about PTO, benefits, code of conduct.</span></div></div>
+          <div class="cov-item"><span class="ch">&radic;</span><div><b>Employee Data</b><span>Profile, manager, department via MCP lookup.</span></div></div>
+          <div class="cov-item"><span class="ch">&radic;</span><div><b>Multi-document reasoning</b><span>Cross-section answers (e.g. Remote Work 6.1 + 7.2).</span></div></div>
+          <div class="cov-item"><span class="ch">&radic;</span><div><b>Workflow tasks</b><span>End-to-end tasks spanning 3+ tool calls.</span></div></div>
+          <div class="cov-item"><span class="ch">&radic;</span><div><b>Ambiguous queries</b><span>Missing employee ID, vague phrasing, multi-step.</span></div></div>
+          <div class="cov-item"><span class="ch">&radic;</span><div><b>Out-of-scope</b><span>Off-topic requests correctly refused.</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><div class="left"><span>HR Policy</span><span>10 / 12</span></div><div class="right"><kbd>&larr;</kbd><kbd>&rarr;</kbd></div></div>
+  </section>
+
+  <!-- 11 DEPLOYMENT -->
+  <section class="slide">
+    <div class="chrome"><div class="brand"><b>HR Policy</b> &middot; Deploy</div><div class="counter"><span class="cn">11</span> / 12 &middot; Deployment</div></div>
+    <div class="slide-inner">
+      <div class="section-head">
+        <div class="eyebrow">Deployment &amp; CI/CD</div>
+        <h2 class="title">GitHub <em>&rarr;</em> Actions <em>&rarr;</em> Render <em>&rarr;</em> Production.</h2>
+      </div>
+      <div class="dep-flow">
+        <div class="dep-stage"><div class="ic">G</div><div><div class="ti">GitHub</div><div class="te">master branch push</div></div><div class="right"><span class="tag">push</span></div></div>
+        <div class="dep-arrow"></div>
+        <div class="dep-stage dark"><div class="ic">&bull;</div><div><div class="ti">GitHub Actions &middot; CI</div><div class="te">pytest &middot; MCP server test &middot; coverage</div></div><div class="right"><span class="tag">3 jobs</span></div></div>
+        <div class="dep-arrow"></div>
+        <div class="dep-stage dark"><div class="ic">&rarr;</div><div><div class="ti">Render Deploy Action</div><div class="te">JorgeLNJunior/render-deploy@v1.5.0</div></div><div class="right"><span class="tag">master only</span></div></div>
+        <div class="dep-arrow"></div>
+        <div class="dep-stage acc"><div class="ic">R</div><div><div class="ti">Render &middot; Free Tier</div><div class="te">FastAPI &middot; Granian &middot; ASGI &middot; 1 worker</div></div><div class="right"><span class="tag">live</span></div></div>
+      </div>
+      <div class="dep-split">
+        <div class="dep-box">
+          <div class="h">Single-Service Architecture</div>
+          <div class="dep-svc-grid">
+            <div class="dep-svc"><div class="n">FastAPI</div><div class="d">0.0.0.0:$PORT</div></div>
+            <div class="dep-svc"><div class="n">Agent</div><div class="d">Orchestrator + tools</div></div>
+            <div class="dep-svc"><div class="n">MCP Server</div><div class="d">127.0.0.1:8001</div></div>
+            <div class="dep-svc"><div class="n">FAISS</div><div class="d">./data/vector_store</div></div>
+          </div>
+        </div>
+        <div class="dep-box dep-env">
+          <div class="h">Environment Variables</div>
+          <table>
+            <tr><td>OPENAI_API_KEY</td><td>DeepSeek key</td></tr>
+            <tr><td>OPENAI_BASE_URL</td><td>api.deepseek.com/v1</td></tr>
+            <tr><td>OPENAI_MODEL</td><td>deepseek-v4-flash</td></tr>
+            <tr><td>EMBEDDING_MODEL</td><td>BAAI/bge-m3</td></tr>
+            <tr><td>EMBEDDING_BACKEND</td><td>api (SiliconFlow)</td></tr>
+            <tr><td>EMBEDDING_DIMENSION</td><td>1024</td></tr>
+            <tr><td>POLICIES_DIR</td><td>policies</td></tr>
+            <tr><td>MCP_PORT</td><td>8001</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><div class="left"><span>HR Policy</span><span>11 / 12</span></div><div class="right"><kbd>&larr;</kbd><kbd>&rarr;</kbd></div></div>
+  </section>
+
+  <!-- 12 CONCLUSION -->
+  <section class="slide">
+    <div class="chrome"><div class="brand"><b>HR Policy</b> &middot; Conclusion</div><div class="counter"><span class="cn">12</span> / 12 &middot; Conclusion</div></div>
+    <div class="slide-inner">
+      <div class="section-head">
+        <div class="eyebrow">Conclusion</div>
+        <h2 class="title">Three key <em>engineering decisions</em> shape the system.</h2>
+      </div>
+      <div class="decisions">
+        <div class="dec">
+          <div class="dec-num">01</div>
+          <div>
+            <div class="dec-title">Agent over RAG-only</div>
+            <div class="dec-why">Pure RAG answers <b>&ldquo;what does the policy say?&rdquo;</b> and stops there. Real HR workflows need <b>employee data, compliance checks, and action</b> &mdash; the Agent orchestrates them all in one loop.</div>
+          </div>
+        </div>
+        <div class="dec">
+          <div class="dec-num">02</div>
+          <div>
+            <div class="dec-title">MCP for capability isolation</div>
+            <div class="dec-why">The agent never touches raw data &mdash; it calls <b>typed MCP tools with explicit schemas</b>. Swapping mock data for a real HRIS is a one-line change. Replayable, testable, safe.</div>
+          </div>
+        </div>
+        <div class="dec">
+          <div class="dec-num">03</div>
+          <div>
+            <div class="dec-title">Citation-first answers</div>
+            <div class="dec-why">HR answers carry <b>real liability</b>. Every claim is grounded in a retrieved chunk surfaced as <code>[Source N: file &middot; section]</code>. No citation, no claim.</div>
+          </div>
+        </div>
+      </div>
+      <div class="end-quote">
+        <div class="q">&ldquo;RAG answers <b>questions</b>. Agents <b>complete tasks</b>.&rdquo;</div>
+        <div class="a">HR Policy Assistant Agent &middot; MSAIE 2026</div>
+      </div>
+    </div>
+    <div class="footer"><div class="left"><span>HR Policy</span><span>12 / 12</span></div><div class="right"><kbd>&larr;</kbd><kbd>&rarr;</kbd></div></div>
+  </section>
+
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+function show(n){
+  i=(n+slides.length)%slides.length;
+  slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+  document.getElementById('prog').style.width=((i+1)/slides.length*100)+'%';
+}
+document.addEventListener('click',e=>{
+  const w=innerWidth;
+  if(e.clientX<w*0.35)show(i-1);
+  else if(e.clientX>w*0.65)show(i+1);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+  if(e.key==='Home')show(0);
+  if(e.key==='End')show(slides.length-1);
+});
+show(0);
+</script>
+</body>
+</html>

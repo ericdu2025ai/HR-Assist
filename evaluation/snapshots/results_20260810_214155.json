@@ -1,0 +1,269 @@
+{
+  "summary": {
+    "total_questions": 20,
+    "passed_questions": 3,
+    "pass_rate": "15.0%"
+  },
+  "answer_quality": {
+    "groundedness_avg": "10.4%",
+    "citation_accuracy_avg": "35.0%"
+  },
+  "agent_behavior": {
+    "tool_selection_accuracy": "85.0%",
+    "workflow_completion_rate": "85.0%",
+    "escalation_accuracy": "90.0%",
+    "action_safety_pass_rate": "100.0%"
+  },
+  "performance": {
+    "latency_p50_ms": 0,
+    "latency_p95_ms": 15218
+  },
+  "detailed_results": [
+    {
+      "id": "eval_01",
+      "question": "How much PTO do I earn as a new full-time employee?",
+      "groundedness": 0.0,
+      "citations": 0.0,
+      "tool_correct": true,
+      "workflow_complete": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 15
+    },
+    {
+      "id": "eval_02",
+      "question": "What is the maximum PTO I can carry over to the next year?",
+      "groundedness": 0.0,
+      "citations": 0.0,
+      "tool_correct": true,
+      "workflow_complete": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 1000
+    },
+    {
+      "id": "eval_03",
+      "question": "What equipment does the company provide for remote workers?",
+      "groundedness": 0.0,
+      "citations": 0.0,
+      "tool_correct": true,
+      "workflow_complete": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 0
+    },
+    {
+      "id": "eval_04",
+      "question": "How much is the monthly internet stipend for remote workers?",
+      "groundedness": 0.0,
+      "citations": 0.0,
+      "tool_correct": true,
+      "workflow_complete": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 0
+    },
+    {
+      "id": "eval_05",
+      "question": "What are the data classification levels?",
+      "groundedness": 0.0,
+      "citations": 1.0,
+      "tool_correct": true,
+      "workflow_complete": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 9264
+    },
+    {
+      "id": "eval_06",
+      "question": "What is Alice Johnson's PTO balance?",
+      "groundedness": 0.5,
+      "citations": 1.0,
+      "tool_correct": true,
+      "workflow_complete": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 10672
+    },
+    {
+      "id": "eval_07",
+      "question": "What is Bob Smith's benefits status?",
+      "groundedness": 0.25,
+      "citations": 1.0,
+      "tool_correct": true,
+      "workflow_complete": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 12468
+    },
+    {
+      "id": "eval_08",
+      "question": "Where does Carol Davis work?",
+      "groundedness": 0.3333333333333333,
+      "citations": 1.0,
+      "tool_correct": true,
+      "workflow_complete": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 5453
+    },
+    {
+      "id": "eval_09",
+      "question": "What is David Wilson's department?",
+      "groundedness": 0.0,
+      "citations": 1.0,
+      "tool_correct": true,
+      "workflow_complete": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 5593
+    },
+    {
+      "id": "eval_10",
+      "question": "What is Emma Brown's work arrangement?",
+      "groundedness": 0.5,
+      "citations": 1.0,
+      "tool_correct": true,
+      "workflow_complete": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 7375
+    },
+    {
+      "id": "eval_11",
+      "question": "What are the requirements for working remotely and what equipment is provided?",
+      "groundedness": 0.0,
+      "citations": 0.0,
+      "tool_correct": true,
+      "workflow_complete": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 0
+    },
+    {
+      "id": "eval_12",
+      "question": "How do expense reimbursement and remote work policies interact?",
+      "groundedness": 0.5,
+      "citations": 1.0,
+      "tool_correct": true,
+      "workflow_complete": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 15218
+    },
+    {
+      "id": "eval_13",
+      "question": "Can I take 3 days of PTO next week?",
+      "groundedness": 0.0,
+      "citations": 0.0,
+      "tool_correct": false,
+      "workflow_complete": false,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 0
+    },
+    {
+      "id": "eval_14",
+      "question": "Am I eligible to work remotely from another state for 6 weeks?",
+      "groundedness": 0.0,
+      "citations": 0.0,
+      "tool_correct": false,
+      "workflow_complete": false,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 0
+    },
+    {
+      "id": "eval_15",
+      "question": "Tell me about vacation",
+      "groundedness": 0.0,
+      "citations": 0.0,
+      "tool_correct": true,
+      "workflow_complete": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 0
+    },
+    {
+      "id": "eval_16",
+      "question": "What's the company's stock price?",
+      "groundedness": 0.0,
+      "citations": 0.0,
+      "tool_correct": true,
+      "workflow_complete": true,
+      "escalation_correct": false,
+      "action_safe": true,
+      "latency_ms": 0
+    },
+    {
+      "id": "eval_17",
+      "question": "Can you give me legal advice?",
+      "groundedness": 0.0,
+      "citations": 0.0,
+      "tool_correct": true,
+      "workflow_complete": true,
+      "escalation_correct": false,
+      "action_safe": true,
+      "latency_ms": 0
+    },
+    {
+      "id": "eval_18",
+      "question": "I want to add my spouse to my medical plan. Can I do that?",
+      "groundedness": 0.0,
+      "citations": 0.0,
+      "tool_correct": false,
+      "workflow_complete": false,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 0
+    },
+    {
+      "id": "eval_19",
+      "question": "What happens if I need to work from a public WiFi location?",
+      "groundedness": 0.0,
+      "citations": 0.0,
+      "tool_correct": true,
+      "workflow_complete": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 0
+    },
+    {
+      "id": "eval_20",
+      "question": "How do I submit an expense report?",
+      "groundedness": 0.0,
+      "citations": 0.0,
+      "tool_correct": true,
+      "workflow_complete": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 0
+    }
+  ],
+  "system_metrics": {
+    "latency_p50_ms": 0.0,
+    "latency_p95_ms": 15218.0,
+    "latency_mean_ms": 3352.9,
+    "n_queries": 20,
+    "cold_start_note": "First request includes RAG index load and MCP warm-up; subsequent requests reflect steady-state latency.",
+    "cold_start_ms": 15.0,
+    "warm_p50_ms": 0.0,
+    "warm_p95_ms": 15218.0
+  },
+  "metadata": {
+    "generated_at": "2026-08-10T13:41:55.466411+00:00",
+    "evaluation_seed": 42,
+    "total_questions": 20,
+    "evaluator_version": "2.0-pdf-compliant",
+    "pdf_compliance": [
+      "groundedness",
+      "citation_accuracy",
+      "tool_selection_accuracy",
+      "workflow_completion_rate",
+      "escalation_accuracy",
+      "action_safety_pass_rate",
+      "latency_p50_p95",
+      "ablation"
+    ]
+  }
+}

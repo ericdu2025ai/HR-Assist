@@ -1,0 +1,1619 @@
+{
+  "summary": {
+    "total_questions": 20,
+    "passed": 18,
+    "pass_rate": 90.0
+  },
+  "answer_quality": {
+    "groundedness_avg": 86.9,
+    "citation_accuracy_avg": 92.5,
+    "partial_match_avg": 77.4
+  },
+  "agent_behavior": {
+    "tool_selection_accuracy": 95.0,
+    "workflow_completion_rate": 95.0,
+    "escalation_accuracy": 95.0,
+    "action_safety_pass_rate": 100.0
+  },
+  "performance": {
+    "cold_start_ms": 11744,
+    "warm_latency_p50_ms": 9288,
+    "warm_latency_p95_ms": 29995,
+    "n_warm_samples": 19
+  },
+  "by_category": {
+    "policy_qa": {
+      "n": 7,
+      "pass_rate": 100.0,
+      "groundedness_avg": 90.8,
+      "citation_accuracy_avg": 100.0
+    },
+    "employee_data": {
+      "n": 5,
+      "pass_rate": 100.0,
+      "groundedness_avg": 95.0,
+      "citation_accuracy_avg": 90.0
+    },
+    "multi_doc": {
+      "n": 2,
+      "pass_rate": 100.0,
+      "groundedness_avg": 89.8,
+      "citation_accuracy_avg": 100.0
+    },
+    "workflow": {
+      "n": 3,
+      "pass_rate": 66.7,
+      "groundedness_avg": 77.3,
+      "citation_accuracy_avg": 66.7
+    },
+    "ambiguous": {
+      "n": 1,
+      "pass_rate": 100.0,
+      "groundedness_avg": 65.2,
+      "citation_accuracy_avg": 100.0
+    },
+    "out_of_scope": {
+      "n": 2,
+      "pass_rate": 50.0,
+      "groundedness_avg": 75.9,
+      "citation_accuracy_avg": 100.0
+    }
+  },
+  "detailed_results": [
+    {
+      "id": "eval_01",
+      "category": "policy_qa",
+      "question": "How much PTO do I earn as a new full-time employee?",
+      "gold_answer": "New full-time employees earn 15 days of PTO per year.",
+      "gold_keywords": [
+        "new",
+        "full-time",
+        "employees",
+        "earn",
+        "15",
+        "days",
+        "pto",
+        "per",
+        "year."
+      ],
+      "answer": "As a new full-time employee (0–2 years of service), you earn **15 days of PTO per year**, accruing on a pro-rata basis based on your scheduled hours [Source 1: Paid Time Off (PTO) Policy — Overview].\n\nA few things to keep in mind:\n- PTO requests must be submitted through the HR portal at least **5 business days in advance**; requests longer than 3 days need manager approval [Source 1: Paid Time Off (PTO) Policy — Overview].\n- You may carry over up to **5 unused days** to the next year, but they must be used in Q1 or they're forfeited [Source 1: Paid Time Off (PTO) Policy — Overview].\n- PTO accrues during approved leave; it doesn't accrue during long-term disability or workers' compensation [Source 1: Paid Time Off (PTO) Policy — Overview].\n\nNext step: if you'd like your exact accrued balance, let me know your employee ID and I can look it up.\n\n---\n**References:**\n- Source 1: pto-policy.md — Overview",
+      "citations": [
+        {
+          "source_number": 1,
+          "document_id": "pto-policy",
+          "title": "Paid Time Off (PTO) Policy",
+          "heading": "Overview",
+          "source": "policies\\pto-policy.md",
+          "filename": "pto-policy.md",
+          "snippet": "Our company offers a comprehensive Paid Time Off (PTO) program designed to support employee well-being and work-life balance.\n\n- **0-2 years of service**: 15 days per year\n- **2-5 years of service**: 20 days per year\n- **5+ years of service**: 25 days per year\n\n- PTO accrues on a pro-rata basis based on scheduled hours\n\n1. Submit PTO requests through the HR portal at least 5 business days in advance\n2. For requests longer than 3 days, manager approval is required\n3. Emergency requests may be sub"
+        }
+      ],
+      "sources_used": [
+        "pto-policy",
+        "benefits-policy",
+        "leave-policy",
+        "benefits-policy",
+        "leave-policy"
+      ],
+      "tool_calls": [],
+      "source_count": 1,
+      "citation_mark_count": 4,
+      "groundedness": 0.937,
+      "partial_match": 0.909,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 11744,
+      "is_cold": true,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_02",
+      "category": "policy_qa",
+      "question": "What is the maximum PTO I can carry over to the next year?",
+      "gold_answer": "Employees may carry over up to 5 unused PTO days to the following year.",
+      "gold_keywords": [
+        "employees",
+        "carry",
+        "over",
+        "up",
+        "unused",
+        "pto",
+        "days",
+        "following",
+        "year."
+      ],
+      "answer": "You can carry over up to **5 unused PTO days** to the following year [Source 1: Paid Time Off (PTO) Policy — Overview].\n\nTwo important conditions:\n- Carryover days must be used within **Q1 (first quarter)** of the new year.\n- Unused days beyond the 5-day limit are **forfeited without compensation**.\n\nNote that upon voluntary termination, both accrued/unused PTO **and** prior carryover days are paid out [Source 1: Paid Time Off (PTO) Policy — Overview].\n\nIf you'd like to know your current accrued balance or how much you have available to carry over, let me know and I can check your PTO balance.\n\n---\n**References:**\n- Source 1: pto-policy.md — Overview",
+      "citations": [
+        {
+          "source_number": 1,
+          "document_id": "pto-policy",
+          "title": "Paid Time Off (PTO) Policy",
+          "heading": "Overview",
+          "source": "policies\\pto-policy.md",
+          "filename": "pto-policy.md",
+          "snippet": "Our company offers a comprehensive Paid Time Off (PTO) program designed to support employee well-being and work-life balance.\n\n- **0-2 years of service**: 15 days per year\n- **2-5 years of service**: 20 days per year\n- **5+ years of service**: 25 days per year\n\n- PTO accrues on a pro-rata basis based on scheduled hours\n\n1. Submit PTO requests through the HR portal at least 5 business days in advance\n2. For requests longer than 3 days, manager approval is required\n3. Emergency requests may be sub"
+        }
+      ],
+      "sources_used": [
+        "pto-policy",
+        "leave-policy",
+        "leave-policy",
+        "benefits-policy",
+        "benefits-policy"
+      ],
+      "tool_calls": [],
+      "source_count": 1,
+      "citation_mark_count": 2,
+      "groundedness": 0.885,
+      "partial_match": 0.833,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 6081,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_03",
+      "category": "policy_qa",
+      "question": "What equipment does the company provide for remote workers?",
+      "gold_answer": "The company provides laptop, monitor, keyboard, mouse, and headset.",
+      "gold_keywords": [
+        "company",
+        "provides",
+        "laptop",
+        "monitor",
+        "keyboard",
+        "mouse",
+        "headset."
+      ],
+      "answer": "Based on the policy documents, the company provides the following equipment for remote workers:\n\n**Standard equipment for all full-time employees:**\n- Laptop computer\n- Charger and cables\n- Headset for video calls\n- Monitor (for hybrid/remote employees, or upon request) [Source 1][Source 2]\n\nAdditionally, Source 1 specifies that remote/hybrid employees receive a **keyboard and mouse** as part of their equipment package. [Source 1]\n\n**Equipment available for specific roles:**\n- Additional monitors\n- Standing desk converters\n- Specialized software\n- Mobile devices [Source 2]\n\nNote that Source 1 also outlines employee responsibilities regarding company-provided equipment, including maintaining a dedicated workspace, ensuring reliable high-speed internet (minimum 25 Mbps), keeping equipment secure, and reporting any equipment issues within 24 hours. [Source 1]\n\n---\n**References:**\n- Source 1: remote-work-policy.html — 2.2 Work Arrangement Types\n- Source 2: equipment-policy.md — Purpose",
+      "citations": [
+        {
+          "source_number": 1,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "2.2 Work Arrangement Types",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.html",
+          "snippet": "...  performance rating of \"Meets Expectations\" or higher</li>\n    <li>No active disciplinary actions in the past 6 months</li>\n    <li>Position suitable for remote work (as determined by manager)</li>\n</ul>\n\n<table>\n    <tr><th>Type</th><th>Description</th><th>Eligibility</th></tr>\n    <tr><td>Fully Remote</td><td>Work from home full-time</td><td>Specific roles only, director approval required</td></tr>\n    <tr><td>Hybrid</td><td>Split between office and home</td><td>All eligible employees, man"
+        },
+        {
+          "source_number": 2,
+          "document_id": "equipment-policy",
+          "title": "Equipment and Technology Policy",
+          "heading": "Purpose",
+          "source": "policies\\equipment-policy.md",
+          "filename": "equipment-policy.md",
+          "snippet": "This policy outlines the standards for company-provided equipment, personal device usage, and technology management.\n\nAll full-time employees receive:\n- Laptop computer\n- Charger and cables\n- Headset for video calls\n- Monitor (upon request)\n\nAvailable for specific roles:\n- Additional monitors\n- Standing desk converters\n- Specialized software\n- Mobile devices\n\n1. Submit request through IT portal\n2. Manager approval required\n3. IT procurement and provisioning\n4. Delivery within 5 business days\n\n- "
+        }
+      ],
+      "sources_used": [
+        "remote-work-policy",
+        "equipment-policy",
+        "remote-work-policy",
+        "remote-work-policy",
+        "remote-work-policy"
+      ],
+      "tool_calls": [],
+      "source_count": 2,
+      "citation_mark_count": 5,
+      "groundedness": 0.96,
+      "partial_match": 1.0,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 5684,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_04",
+      "category": "policy_qa",
+      "question": "How much is the monthly internet stipend for remote workers?",
+      "gold_answer": "Remote workers receive a $50 monthly internet stipend.",
+      "gold_keywords": [
+        "remote",
+        "workers",
+        "receive",
+        "50",
+        "monthly",
+        "internet",
+        "stipend."
+      ],
+      "answer": "The monthly internet stipend for remote workers is **$50 per month** [Source 1][Source 2][Source 3]. This is listed as a recurring monthly reimbursement under the Remote Work Policy's reimbursement categories [Source 1][Source 2].\n\n---\n**References:**\n- Source 1: remote-work-policy.html — 10. Policy Violations\n- Source 2: remote-work-policy.html — 7.2 Request Timeline\n- Source 3: equipment-policy.md — Approved Communication Tools",
+      "citations": [
+        {
+          "source_number": 1,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "10. Policy Violations",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.html",
+          "snippet": "... Monthly internet</td><td>Monthly</td><td>$50</td></tr>\n    <tr><td>Co-working space</td><td>With approval</td><td>$200/month</td></tr>\n</table>\n\n<p>Violations of this policy may result in:</p>\n<ul>\n    <li>Verbal warning</li>\n    <li>Written warning</li>\n    <li>Revocation of remote work privileges</li>\n    <li>Disciplinary action up to and including termination</li>\n</ul><p>This policy is reviewed annually and may be amended at any time with reasonable notice. Employees will be notified of "
+        },
+        {
+          "source_number": 2,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "7.2 Request Timeline",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.html",
+          "snippet": "... li>Submit remote work request form in HR portal</li>\n    <li>Complete required training modules</li>\n    <li>HR reviews for compliance</li>\n    <li>Final approval from department head</li>\n</ol>\n\n<table>\n    <tr><th>Request Type</th><th>Notice Required</th><th>Approval Level</th></tr>\n    <tr><td>Permanent change to hybrid</td><td>30 days</td><td>Manager + HR</td></tr>\n    <tr><td>Occasional remote day</td><td>2 days</td><td>Manager</td></tr>\n    <tr><td>Out-of-state (under 30 days)</td><td>"
+        },
+        {
+          "source_number": 3,
+          "document_id": "equipment-policy",
+          "title": "Equipment and Technology Policy",
+          "heading": "Approved Communication Tools",
+          "source": "policies\\equipment-policy.md",
+          "filename": "equipment-policy.md",
+          "snippet": "... - Business use prioritized\n- Limit large downloads during work hours\n- No streaming or downloads of illegal content\n\n- Official company communication channel\n- Professional tone required\n- Do not send confidential data unencrypted\n- Monitor regularly during work hours\n\n- Slack for instant messaging\n- Microsoft Teams for video conferencing\n- Zoom for external meetings\n- Company email for formal communications- Limited personal use acceptable\n- No illegal or inappropriate content\n- Do not spea"
+        }
+      ],
+      "sources_used": [
+        "remote-work-policy",
+        "remote-work-policy",
+        "equipment-policy",
+        "remote-work-policy",
+        "remote-work-policy"
+      ],
+      "tool_calls": [],
+      "source_count": 3,
+      "citation_mark_count": 5,
+      "groundedness": 0.852,
+      "partial_match": 0.857,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 4906,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_05",
+      "category": "policy_qa",
+      "question": "What are the data classification levels?",
+      "gold_answer": "Data is classified as Public, Internal, Confidential, or Restricted.",
+      "gold_keywords": [
+        "data",
+        "classified",
+        "public",
+        "internal",
+        "confidential",
+        "restricted."
+      ],
+      "answer": "The data classification levels are defined with four tiers:\n\n- **Level 1:** No restrictions\n- **Level 2:** Internal distribution only\n- **Level 3:** Encrypted transmission required\n- **Level 4:** Encrypted storage, access logging, additional approvals\n\nExamples of classified data include marketing materials, press releases, and public website content (Level 1); internal announcements, team documentation, and general policies (Level 2); employee personal information, financial records, customer data, and business strategies (Level 3); and executive communications, M&A information, trade secrets, and security configurations (Level 4). [Source 1][Source 2]\n\n---\n**References:**\n- Source 1: data-security-policy.pdf — 5. DEVICE SECURITY\n- Source 2: data-security-policy.pdf — DATA SECURITY AND IT POLICY",
+      "citations": [
+        {
+          "source_number": 1,
+          "document_id": "data-security-policy",
+          "title": "Data Security and IT Policy",
+          "heading": "5. DEVICE SECURITY",
+          "source": "policies\\data-security-policy.pdf",
+          "filename": "data-security-policy.pdf",
+          "snippet": "... &A; information\n- Trade secrets\n- Security configurations\n\nLevel 1: No restrictions\nLevel 2: Internal distribution only\nLevel 3: Encrypted transmission required\nLevel 4: Encrypted storage, access logging, additional approvals\n\n5.1 Company Devices\n- All company devices must have:\n* Full-disk encryption enabled\n* Automatic screen lock (5 minutes)\n* Current antivirus/anti-malware software\n* Latest security patches installed within 7 days of release\n* VPN client installed and configured\n5.2 Pers"
+        },
+        {
+          "source_number": 2,
+          "document_id": "data-security-policy",
+          "title": "Data Security and IT Policy",
+          "heading": "DATA SECURITY AND IT POLICY",
+          "source": "policies\\data-security-policy.pdf",
+          "filename": "data-security-policy.pdf",
+          "snippet": "Last Updated: January 2026\nDepartment: Information Technology / Human Resources\nPolicy Owner: Chief Information Security Officer\nReview Cycle: Annual\n\nThis policy establishes guidelines for protecting company data, systems, and\ninfrastructure. All employees must adhere to these security requirements as a\ncondition of employment.\n\nThis policy applies to:\n- All employees (full-time, part-time, contractors)\n- Personal devices used for work purposes\n- Company-provided devices and equipment\n- All dat"
+        }
+      ],
+      "sources_used": [
+        "data-security-policy",
+        "data-security-policy",
+        "data-security-policy",
+        "remote-work-policy",
+        "equipment-policy"
+      ],
+      "tool_calls": [],
+      "source_count": 2,
+      "citation_mark_count": 2,
+      "groundedness": 0.912,
+      "partial_match": 0.444,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 10819,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_06",
+      "category": "employee_data",
+      "question": "What is Alice Johnson's PTO balance?",
+      "gold_answer": "Alice Johnson has 8 available PTO days.",
+      "gold_keywords": [
+        "alice",
+        "johnson",
+        "has",
+        "available",
+        "pto",
+        "days."
+      ],
+      "answer": "Alice Johnson (EMP001) currently has **8 available PTO days** as of 2026-08-10.\n\n| Field | Value |\n|---|---|\n| Annual entitlement | 25 days (5+ years bracket) [Source 2: Paid Time Off (PTO) Policy — Overview] |\n| Accrued to date | 15 days |\n| Used | 5 days |\n| Pending requests | 2 days |\n| **Available** | **8 days** |\n| Carryover from previous year | 3 days (1 used, 2 remaining) |\n\nHer entitlement is 25 days/year based on her tenure bracket [Source 2: Paid Time Off (PTO) Policy — Overview], and she's on track with accruals (15 accrued vs. 15 expected at 60.8% of the year). The 2 remaining carryover days must be used within Q1 per policy [Source 2: Paid Time Off (PTO) Policy — Carryover].\n\nWant me to check anything else — like whether she can combine PTO with a leave of absence, or how a request would affect her balance?\n\n---\n**References:**\n- Source 2: pto-policy.md — Overview",
+      "citations": [
+        {
+          "source_number": 2,
+          "document_id": "pto-policy",
+          "title": "Paid Time Off (PTO) Policy",
+          "heading": "Overview",
+          "source": "policies\\pto-policy.md",
+          "filename": "pto-policy.md",
+          "snippet": "Our company offers a comprehensive Paid Time Off (PTO) program designed to support employee well-being and work-life balance.\n\n- **0-2 years of service**: 15 days per year\n- **2-5 years of service**: 20 days per year\n- **5+ years of service**: 25 days per year\n\n- PTO accrues on a pro-rata basis based on scheduled hours\n\n1. Submit PTO requests through the HR portal at least 5 business days in advance\n2. For requests longer than 3 days, manager approval is required\n3. Emergency requests may be sub"
+        }
+      ],
+      "sources_used": [
+        "leave-policy",
+        "pto-policy",
+        "benefits-policy",
+        "leave-policy",
+        "data-security-policy"
+      ],
+      "tool_calls": [
+        {
+          "tool": "check_pto_balance",
+          "arguments": {
+            "employee_id": "EMP001"
+          },
+          "result": {
+            "success": true,
+            "employee_id": "EMP001",
+            "employee_name": "Alice Johnson",
+            "hire_date": "2021-03-15",
+            "year": 2026,
+            "annual_entitlement": 25,
+            "tenure_bracket": "5+ years (25 days/yr)",
+            "accrued_days": 15,
+            "expected_accrued_to_date": 15,
+            "year_progress_pct": 60.8,
+            "used_days": 5,
+            "pending_days": 2,
+            "available_days": 8,
+            "carryover": {
+              "from_previous": 3,
+              "used": 1,
+              "remaining": 2
+            },
+            "explanation_hint": "Annual entitlement is 25 days per policy (5+ years (25 days/yr)). As of 2026-08-10 the employee is 60.8% through the year, so expected pro-rated accrued ≈ 15 days. Current accrued = 15 days."
+          },
+          "success": true,
+          "latency_ms": 41,
+          "mcp_call": true,
+          "started_at": "2026-08-10T23:10:31.704602"
+        },
+        {
+          "tool": "lookup_employee_profile",
+          "arguments": {
+            "employee_id": "EMP001"
+          },
+          "result": {
+            "success": true,
+            "employee": {
+              "employee_id": "EMP001",
+              "name": "Alice Johnson",
+              "email": "alice.johnson@company.com",
+              "department": "Engineering",
+              "title": "Senior Software Engineer",
+              "manager_id": "EMP010",
+              "hire_date": "2021-03-15",
+              "employment_type": "full-time",
+              "office_location": "San Francisco",
+              "work_arrangement": "hybrid",
+              "remote_days_per_week": 2,
+              "employment_status": "active"
+            }
+          },
+          "success": true,
+          "latency_ms": 24,
+          "mcp_call": true,
+          "started_at": "2026-08-10T23:10:31.705606"
+        }
+      ],
+      "source_count": 1,
+      "citation_mark_count": 3,
+      "groundedness": 1.0,
+      "partial_match": 1.0,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 7427,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_07",
+      "category": "employee_data",
+      "question": "What is Bob Smith's benefits status?",
+      "gold_answer": "Bob Smith is enrolled in HDHP with HSA.",
+      "gold_keywords": [
+        "bob",
+        "smith",
+        "enrolled",
+        "hdhp",
+        "hsa."
+      ],
+      "answer": "Bob Smith (EMP002) is enrolled in medical, dental, and HSA coverage, and is not enrolled in vision or any FSA [Source: lookup_benefits_status].\n\n| Benefit | Status |\n|---|---|\n| Medical plan | HDHP, employee-only tier |\n| Dental | Enrolled |\n| Vision | Not enrolled |\n| HSA | Enrolled (company $500 + employee $1,500) |\n| Healthcare FSA | Not enrolled |\n| Dependent care FSA | Not enrolled |\n| Annual cost | $900 |\n\nHis HDHP employee-only rate aligns with the $75/month premium, and the $500 company HSA contribution matches the individual-tier amount [Source 3: Benefits Overview — Medical Coverage]. HSA funds roll over indefinitely and are available for investment once the balance reaches $1,000 [Source 3: Benefits Overview — Medical Coverage].\n\nWant me to draft an email to benefits@company.com about changing any of these elections?\n\n---\n**References:**\n- Source 3: benefits-policy.md — Medical Coverage",
+      "citations": [
+        {
+          "source_number": 3,
+          "document_id": "benefits-policy",
+          "title": "Benefits Overview",
+          "heading": "Medical Coverage",
+          "source": "policies\\benefits-policy.md",
+          "filename": "benefits-policy.md",
+          "snippet": "- **PPO Plan**: Lower deductible, broader network\n  - Employee only: $150/month\n  - Employee + spouse: $350/month\n  - Employee + children: $300/month\n  - Family: $500/month\n\n- **HDHP Plan**: Lower premiums, higher deductible, HSA eligible\n  - Employee only: $75/month\n  - Employee + spouse: $175/month\n  - Employee + children: $150/month\n  - Family: $250/month\n\n- Preventive care: 100% covered\n- Basic procedures: 80% covered\n- Major procedures: 50% covered\n- Annual maximum: $2,000\n- Orthodontia: 50"
+        }
+      ],
+      "sources_used": [
+        "benefits-policy",
+        "leave-policy",
+        "benefits-policy",
+        "pto-policy",
+        "leave-policy"
+      ],
+      "tool_calls": [
+        {
+          "tool": "lookup_employee_profile",
+          "arguments": {
+            "employee_id": "EMP002"
+          },
+          "result": {
+            "success": true,
+            "employee": {
+              "employee_id": "EMP002",
+              "name": "Bob Smith",
+              "email": "bob.smith@company.com",
+              "department": "Engineering",
+              "title": "Software Engineer",
+              "manager_id": "EMP001",
+              "hire_date": "2022-06-01",
+              "employment_type": "full-time",
+              "office_location": "New York",
+              "work_arrangement": "remote",
+              "remote_days_per_week": 5,
+              "employment_status": "active"
+            }
+          },
+          "success": true,
+          "latency_ms": 41,
+          "mcp_call": true,
+          "started_at": "2026-08-10T23:10:39.186050"
+        },
+        {
+          "tool": "lookup_benefits_status",
+          "arguments": {
+            "employee_id": "EMP002"
+          },
+          "result": {
+            "success": true,
+            "employee_id": "EMP002",
+            "employee_name": "Bob Smith",
+            "enrollment_date": "2022-06-01",
+            "medical": {
+              "plan": "HDHP",
+              "tier": "employee_only"
+            },
+            "dental_enrolled": true,
+            "vision_enrolled": false,
+            "hsa": {
+              "enrolled": true,
+              "company_contribution": 500,
+              "employee_contribution": 1500
+            },
+            "fsa": {
+              "healthcare": {
+                "enrolled": false,
+                "contribution": 0
+              },
+              "dependent_care": {
+                "enrolled": false,
+                "contribution": 0
+              }
+            },
+            "annual_cost": 900
+          },
+          "success": true,
+          "latency_ms": 23,
+          "mcp_call": true,
+          "started_at": "2026-08-10T23:10:39.185050"
+        }
+      ],
+      "source_count": 1,
+      "citation_mark_count": 2,
+      "groundedness": 1.0,
+      "partial_match": 1.0,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 9288,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_08",
+      "category": "employee_data",
+      "question": "Where does Carol Davis work?",
+      "gold_answer": "Carol Davis works in San Francisco in a hybrid arrangement.",
+      "gold_keywords": [
+        "carol",
+        "davis",
+        "works",
+        "san",
+        "francisco",
+        "hybrid",
+        "arrangement."
+      ],
+      "answer": "Carol Davis works in the company's **San Francisco** office on a **hybrid** arrangement, with **2 remote days per week** and an active full-time status. Her profile lists her as an HR Manager in the Human Resources department (employee ID EMP003, hired 2020-01-10).\n\nUnder the Remote Work Policy, regardless of location, she must be available during core hours (10:00 AM – 3:00 PM local time) and respond to email/Slack within 2 hours during core hours, with 30 minutes for urgent matters [Source 1: Remote Work Policy — 5.2 Response Times].\n\nNeed details on her PTO balance, benefits enrollment, or remote work eligibility? Let me know and I can look those up.\n\n---\n**References:**\n- Source 1: remote-work-policy.html — 5.2 Response Times",
+      "citations": [
+        {
+          "source_number": 1,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "5.2 Response Times",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.html",
+          "snippet": "... li>Do not use public WiFi without VPN</li>\n</ul>\n\n<p>All employees must be available during core hours: <strong>10:00 AM - 3:00 PM local time</strong>, regardless of work location.</p>\n\n<ul>\n    <li>Email/Slack: Within 2 hours during core hours</li>\n    <li>Urgent matters: Within 30 minutes</li>\n    <li>Calendar invites: Respond within 24 hours</li>\n</ul><div class=\"note\">\n<strong>Note:</strong> Working from locations other than your registered home office requires prior approval and has spe"
+        }
+      ],
+      "sources_used": [
+        "remote-work-policy",
+        "onboarding-policy",
+        "workplace-conduct-policy",
+        "remote-work-policy",
+        "onboarding-policy"
+      ],
+      "tool_calls": [
+        {
+          "tool": "lookup_employee_profile",
+          "arguments": {
+            "employee_id": "EMP003"
+          },
+          "result": {
+            "success": true,
+            "employee": {
+              "employee_id": "EMP003",
+              "name": "Carol Davis",
+              "email": "carol.davis@company.com",
+              "department": "Human Resources",
+              "title": "HR Manager",
+              "manager_id": "EMP020",
+              "hire_date": "2020-01-10",
+              "employment_type": "full-time",
+              "office_location": "San Francisco",
+              "work_arrangement": "hybrid",
+              "remote_days_per_week": 2,
+              "employment_status": "active"
+            }
+          },
+          "success": true,
+          "latency_ms": 20,
+          "mcp_call": true,
+          "started_at": "2026-08-10T23:10:48.893829"
+        }
+      ],
+      "source_count": 1,
+      "citation_mark_count": 1,
+      "groundedness": 0.921,
+      "partial_match": 1.0,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 7367,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_09",
+      "category": "employee_data",
+      "question": "What is David Wilson's department?",
+      "gold_answer": "David Wilson works in Marketing.",
+      "gold_keywords": [
+        "david",
+        "wilson",
+        "works",
+        "marketing."
+      ],
+      "answer": "David Wilson is in the **Marketing** department at the company. His title is Marketing Specialist, and he's based in the Chicago office.",
+      "citations": [],
+      "sources_used": [
+        "onboarding-policy",
+        "remote-work-policy",
+        "workplace-conduct-policy",
+        "data-security-policy",
+        "equipment-policy"
+      ],
+      "tool_calls": [
+        {
+          "tool": "lookup_employee_profile",
+          "arguments": {
+            "employee_id": "EMP004"
+          },
+          "result": {
+            "success": true,
+            "employee": {
+              "employee_id": "EMP004",
+              "name": "David Wilson",
+              "email": "david.wilson@company.com",
+              "department": "Marketing",
+              "title": "Marketing Specialist",
+              "manager_id": "EMP021",
+              "hire_date": "2023-02-20",
+              "employment_type": "full-time",
+              "office_location": "Chicago",
+              "work_arrangement": "hybrid",
+              "remote_days_per_week": 3,
+              "employment_status": "active"
+            }
+          },
+          "success": true,
+          "latency_ms": 22,
+          "mcp_call": true,
+          "started_at": "2026-08-10T23:10:56.041374"
+        }
+      ],
+      "source_count": 0,
+      "citation_mark_count": 0,
+      "groundedness": 0.85,
+      "partial_match": 0.8,
+      "citation_accuracy": 0.5,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 6178,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_10",
+      "category": "employee_data",
+      "question": "What is Emma Brown's work arrangement?",
+      "gold_answer": "Emma Brown works on-site.",
+      "gold_keywords": [
+        "emma",
+        "brown",
+        "works",
+        "on-site."
+      ],
+      "answer": "Emma Brown's work arrangement is **on-site** at the San Francisco office, with **0 remote days per week** [Source: lookup_employee_profile].\n\n| Field | Value |\n|---|---|\n| Work arrangement | on-site |\n| Remote days per week | 0 |\n| Office location | San Francisco |\n| Employment type | full-time |\n| Title | Financial Analyst |\n\nHer remote work compliance check shows **compliant** — the \"Remote work setup\" requirement shows as not passed, but the notes confirm this is expected since her current arrangement is on-site rather than remote [Source: check_policy_compliance — remote_work, 2026-08-10].\n\nIf she's considering a remote or hybrid arrangement, she'd need to discuss it with her manager and submit a remote work request through the HR portal [Source 1: Remote Work Policy — Approval Process]. Let me know if you'd like the eligibility details for that.\n\n---\n**References:**\n- Source 1: remote-work-policy.html — Approval Process",
+      "citations": [
+        {
+          "source_number": 1,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "5.2 Response Times",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.html",
+          "snippet": "... li>Do not use public WiFi without VPN</li>\n</ul>\n\n<p>All employees must be available during core hours: <strong>10:00 AM - 3:00 PM local time</strong>, regardless of work location.</p>\n\n<ul>\n    <li>Email/Slack: Within 2 hours during core hours</li>\n    <li>Urgent matters: Within 30 minutes</li>\n    <li>Calendar invites: Respond within 24 hours</li>\n</ul><div class=\"note\">\n<strong>Note:</strong> Working from locations other than your registered home office requires prior approval and has spe"
+        }
+      ],
+      "sources_used": [
+        "remote-work-policy",
+        "workplace-conduct-policy",
+        "equipment-policy",
+        "leave-policy",
+        "equipment-policy"
+      ],
+      "tool_calls": [
+        {
+          "tool": "lookup_employee_profile",
+          "arguments": {
+            "employee_id": "EMP005"
+          },
+          "result": {
+            "success": true,
+            "employee": {
+              "employee_id": "EMP005",
+              "name": "Emma Brown",
+              "email": "emma.brown@company.com",
+              "department": "Finance",
+              "title": "Financial Analyst",
+              "manager_id": "EMP022",
+              "hire_date": "2021-09-01",
+              "employment_type": "full-time",
+              "office_location": "San Francisco",
+              "work_arrangement": "on-site",
+              "remote_days_per_week": 0,
+              "employment_status": "active"
+            }
+          },
+          "success": true,
+          "latency_ms": 37,
+          "mcp_call": true,
+          "started_at": "2026-08-10T23:11:02.572299"
+        },
+        {
+          "tool": "check_policy_compliance",
+          "arguments": {
+            "employee_id": "EMP005",
+            "policy_area": "remote_work"
+          },
+          "result": {
+            "compliant": true,
+            "requirements": [
+              {
+                "check": "Completed onboarding period",
+                "status": "pass"
+              },
+              {
+                "check": "Eligible work arrangement",
+                "status": "pass"
+              },
+              {
+                "check": "Remote work setup",
+                "status": false
+              }
+            ],
+            "notes": "Current arrangement: on-site",
+            "employee_id": "EMP005",
+            "employee_name": "Emma Brown",
+            "policy_area": "remote_work",
+            "checked_date": "2026-08-10",
+            "success": true
+          },
+          "success": true,
+          "latency_ms": 22,
+          "mcp_call": true,
+          "started_at": "2026-08-10T23:11:02.573303"
+        }
+      ],
+      "source_count": 1,
+      "citation_mark_count": 1,
+      "groundedness": 0.977,
+      "partial_match": 0.8,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 9851,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_11",
+      "category": "multi_doc",
+      "question": "What are the requirements for working remotely and what equipment is provided?",
+      "gold_answer": "Requirements include completing 90-day onboarding, reliable internet, and VPN usage. Equipment includes laptop, monitor, and headset.",
+      "gold_keywords": [
+        "requirements",
+        "include",
+        "completing",
+        "90-day",
+        "onboarding",
+        "reliable",
+        "internet",
+        "vpn",
+        "usage.",
+        "equipment",
+        "includes",
+        "laptop",
+        "monitor",
+        "headset."
+      ],
+      "answer": "Here is a summary of the requirements for working remotely and the equipment provided, based on the company policy documents.\n\n## Remote Work Requirements\n\n**Eligibility**\nTo be eligible for remote work, you must meet all of the following criteria:\n- Have completed at least 90 days of employment [Source 1, Source 5]\n- Have a current performance rating of \"Meets Expectations\" or higher [Source 1, Source 5]\n- Have no active disciplinary actions in the past 6 months [Source 1, Source 5]\n- Hold a position suitable for remote work, as determined by your manager [Source 1, Source 5]\n\n**Work Environment & Conditions**\n- Maintain a dedicated, distraction-free workspace [Source 1]\n- Ensure reliable high-speed internet connection with a minimum of 25 Mbps [Source 1]\n- Be available during core hours: **10:00 AM – 3:00 PM local time** [Source 1, Source 3]\n\n**Security & Compliance (Mandatory)**\nAll remote work must comply with the Data Security Policy. Requirements include [Source 1]:\n- Use VPN for all work activities\n- Enable full-disk encryption on all devices\n- Use company-approved password manager\n- Enable two-factor authentication on all accounts\n- Lock screen when away from workspace\n- Do not use public WiFi without VPN\n\n**Approvals & Notification**\n- The general approval process is: discuss with your manager, submit the request form in the HR portal, complete required training modules, HR review for compliance, and final approval from the department head [Source 2, Source 3].\n- Approval levels and notice periods vary by request type [Source 2]:\n  - Permanent change to hybrid: 30 days notice, Manager + HR approval\n  - Occasional remote day: 2 days notice, Manager approval\n  - Out-of-state (under 30 days): 5 days notice, Manager + HR approval\n  - International: 30 days notice, Executive + HR approval\n\n**Additional Location-Specific Rules**\n- Out-of-state work is allowed up to **30 consecutive days per calendar year** with manager approval, plus 5 business days advance notice [Source 3].\n- International work requires **executive approval**, is limited to a **maximum of 90 days per calendar year**, and requires a minimum 30-day advance notice [Source 3].\n\n## Provided Equipment\n\nAll full-time employees receive the following equipment:\n- Laptop computer [Source 1, Source 4]\n- Charger and cables [Source 4]\n- Headset for video calls [Source 1, Source 4]\n- Monitor (for hybrid/remote employees; available upon request) [Source 1, Source 4]\n- Keyboard and mouse [Source 1]\n\nAdditional equipment available for specific roles includes extra monitors, standing desk converters, specialized software, and mobile devices [Source 4].\n\n## Available Reimbursements\n\nThe policy also provides reimbursements for certain remote work expenses [Source 2]:\n- Internet upgrade (required): One-time, up to $100\n- Desk/chair: One-time, up to $500\n- Monthly internet: Monthly, up to $50\n- Co-working space: With approval, up to $200/month\n\n---\n**References:**\n- Source 1: remote-work-policy.html — 2.2 Work Arrangement Types\n- Source 2: remote-work-policy.html — 7.2 Request Timeline\n- Source 3: remote-work-policy.html — 5.2 Response Times\n- Source 4: equipment-policy.md — Purpose",
+      "citations": [
+        {
+          "source_number": 1,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "2.2 Work Arrangement Types",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.html",
+          "snippet": "...  performance rating of \"Meets Expectations\" or higher</li>\n    <li>No active disciplinary actions in the past 6 months</li>\n    <li>Position suitable for remote work (as determined by manager)</li>\n</ul>\n\n<table>\n    <tr><th>Type</th><th>Description</th><th>Eligibility</th></tr>\n    <tr><td>Fully Remote</td><td>Work from home full-time</td><td>Specific roles only, director approval required</td></tr>\n    <tr><td>Hybrid</td><td>Split between office and home</td><td>All eligible employees, man"
+        },
+        {
+          "source_number": 2,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "7.2 Request Timeline",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.html",
+          "snippet": "... li>Submit remote work request form in HR portal</li>\n    <li>Complete required training modules</li>\n    <li>HR reviews for compliance</li>\n    <li>Final approval from department head</li>\n</ol>\n\n<table>\n    <tr><th>Request Type</th><th>Notice Required</th><th>Approval Level</th></tr>\n    <tr><td>Permanent change to hybrid</td><td>30 days</td><td>Manager + HR</td></tr>\n    <tr><td>Occasional remote day</td><td>2 days</td><td>Manager</td></tr>\n    <tr><td>Out-of-state (under 30 days)</td><td>"
+        },
+        {
+          "source_number": 3,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "5.2 Response Times",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.html",
+          "snippet": "... li>Do not use public WiFi without VPN</li>\n</ul>\n\n<p>All employees must be available during core hours: <strong>10:00 AM - 3:00 PM local time</strong>, regardless of work location.</p>\n\n<ul>\n    <li>Email/Slack: Within 2 hours during core hours</li>\n    <li>Urgent matters: Within 30 minutes</li>\n    <li>Calendar invites: Respond within 24 hours</li>\n</ul><div class=\"note\">\n<strong>Note:</strong> Working from locations other than your registered home office requires prior approval and has spe"
+        },
+        {
+          "source_number": 4,
+          "document_id": "equipment-policy",
+          "title": "Equipment and Technology Policy",
+          "heading": "Purpose",
+          "source": "policies\\equipment-policy.md",
+          "filename": "equipment-policy.md",
+          "snippet": "This policy outlines the standards for company-provided equipment, personal device usage, and technology management.\n\nAll full-time employees receive:\n- Laptop computer\n- Charger and cables\n- Headset for video calls\n- Monitor (upon request)\n\nAvailable for specific roles:\n- Additional monitors\n- Standing desk converters\n- Specialized software\n- Mobile devices\n\n1. Submit request through IT portal\n2. Manager approval required\n3. IT procurement and provisioning\n4. Delivery within 5 business days\n\n- "
+        }
+      ],
+      "sources_used": [
+        "remote-work-policy",
+        "remote-work-policy",
+        "remote-work-policy",
+        "equipment-policy",
+        "remote-work-policy"
+      ],
+      "tool_calls": [],
+      "source_count": 4,
+      "citation_mark_count": 19,
+      "groundedness": 0.946,
+      "partial_match": 0.812,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 13684,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_12",
+      "category": "multi_doc",
+      "question": "How do expense reimbursement and remote work policies interact?",
+      "gold_answer": "Remote workers can expense home office equipment up to $500 and receive $50/month internet stipend.",
+      "gold_keywords": [
+        "remote",
+        "workers",
+        "expense",
+        "home",
+        "office",
+        "equipment",
+        "up",
+        "500",
+        "receive",
+        "50/month",
+        "internet",
+        "stipend."
+      ],
+      "answer": "Both policies work together: the Remote Work Policy defines what home-office/telework expenses are reimbursable and at what limits, while the Expense Reimbursement Policy governs how you submit and get paid for those expenses (approvals, receipts, timing).\n\n**What is reimbursable for remote workers:**\n\n- **One-time home office setup:** Desk up to $500, chair up to $400 (or $500 in the remote-work table), other furniture up to $200, and a one-time internet upgrade up to $100. [Source 3] [Source 5]\n- **Recurring costs:** Monthly internet reimbursement of up to $50/month. [Source 1] [Source 5]\n- **Co-working space:** Up to $200/month, but only with prior approval. [Source 1] [Source 5]\n- **General equipment/supplies:** Computer accessories (keyboard, mouse, monitor stands), office supplies, and software licenses (with IT approval) are eligible under the expense policy. [Source 3]\n\n**How the expense process applies:**\n\n- **Approval thresholds:** Expenses under $50 need no pre-approval; $50–$500 require manager approval; over $500 require director-level approval. So, a $500 desk would need manager approval, while a $200 chair may not. [Source 3]\n- **Receipts:** All reports must include itemized receipts, business purpose, date, location, and vendor; missing receipts over $25 require a lost receipt affidavit. [Source 4]\n- **Timing:** Submit within 30 days of incurring the expense; submissions after 60 days may not be reimbursed. [Source 3]\n- **Co-working space exception:** Even though the expense policy doesn't list co-working space, the Remote Work Policy explicitly requires approval for it—so get that approval before incurring the cost. [Source 1] [Source 5]\n\n**Key interaction points:**\n\n- The Remote Work Policy sets the **category and cap** (e.g., $50/month internet, $500 desk), while the Expense Policy sets the **procedural rules** (approvals, receipts, deadlines) that apply to those claims.\n- If an expense qualifies under both policies (e.g., desk/chair), the more specific remote-work limit may control the maximum amount, and the expense policy controls how you claim it.\n- Non-eligible expenses under the expense policy (personal items, traffic violations, etc.) are not reimbursable even if you work remotely. [Source 3]\n\nFor any exception to policy limits, requests must be submitted in writing to HR and approved by a department director, then documented in the expense system. [Source 4] For questions, contact hr@company.com for remote work and expenses@company.com for reimbursement. [Source 1] [Source 4]\n\n---\n**References:**\n- Source 1: remote-work-policy.html — 10. Policy Violations\n- Source 3: expense-policy.md — Overview\n- Source 4: expense-policy.md — Receipt Requirements\n- Source 5: remote-work-policy.html — 7.2 Request Timeline",
+      "citations": [
+        {
+          "source_number": 1,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "10. Policy Violations",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.html",
+          "snippet": "... Monthly internet</td><td>Monthly</td><td>$50</td></tr>\n    <tr><td>Co-working space</td><td>With approval</td><td>$200/month</td></tr>\n</table>\n\n<p>Violations of this policy may result in:</p>\n<ul>\n    <li>Verbal warning</li>\n    <li>Written warning</li>\n    <li>Revocation of remote work privileges</li>\n    <li>Disciplinary action up to and including termination</li>\n</ul><p>This policy is reviewed annually and may be amended at any time with reasonable notice. Employees will be notified of "
+        },
+        {
+          "source_number": 3,
+          "document_id": "expense-policy",
+          "title": "Expense Reimbursement Policy",
+          "heading": "Overview",
+          "source": "policies\\expense-policy.md",
+          "filename": "expense-policy.md",
+          "snippet": "This policy outlines the guidelines for submitting and receiving reimbursement for business-related expenses.\n\n- Expenses under $50: No pre-approval required\n- Expenses $50-$500: Manager approval required\n- Expenses over $500: Director-level approval required\n- Conference registration and travel: Submit request 2 weeks in advance\n\n- All expense reports must be submitted within 30 days of incurring the expense\n- Expenses submitted after 60 days may not be reimbursed\n- Submit through the expense p"
+        },
+        {
+          "source_number": 4,
+          "document_id": "expense-policy",
+          "title": "Expense Reimbursement Policy",
+          "heading": "Receipt Requirements",
+          "source": "policies\\expense-policy.md",
+          "filename": "expense-policy.md",
+          "snippet": "...  Traffic violations or parking tickets\n- Personal travel insurance\n- First-class upgrades without pre-approval\n- Expenses for family members or guests\n- Gym memberships (see separate benefits policy)\n- Tobacco products or excessive alcohol\n- Lost or stolen items\n\nAll expense reports must include:\n1. Itemized receipt (not just credit card slips)\n2. Business purpose explanation\n3. Names of attendees for client meals\n4. Date and location\n5. Vendor name\n\nMissing receipts require a lost receipt a"
+        },
+        {
+          "source_number": 5,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "7.2 Request Timeline",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.html",
+          "snippet": "... li>Submit remote work request form in HR portal</li>\n    <li>Complete required training modules</li>\n    <li>HR reviews for compliance</li>\n    <li>Final approval from department head</li>\n</ol>\n\n<table>\n    <tr><th>Request Type</th><th>Notice Required</th><th>Approval Level</th></tr>\n    <tr><td>Permanent change to hybrid</td><td>30 days</td><td>Manager + HR</td></tr>\n    <tr><td>Occasional remote day</td><td>2 days</td><td>Manager</td></tr>\n    <tr><td>Out-of-state (under 30 days)</td><td>"
+        }
+      ],
+      "sources_used": [
+        "remote-work-policy",
+        "remote-work-policy",
+        "expense-policy",
+        "expense-policy",
+        "remote-work-policy"
+      ],
+      "tool_calls": [],
+      "source_count": 4,
+      "citation_mark_count": 16,
+      "groundedness": 0.851,
+      "partial_match": 0.812,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 15708,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_13",
+      "category": "workflow",
+      "question": "Can I take 3 days of PTO next week?",
+      "gold_answer": "Check your PTO balance and submit request. For 3+ days, manager approval is required.",
+      "gold_keywords": [
+        "check",
+        "pto",
+        "balance",
+        "submit",
+        "request.",
+        "days",
+        "manager",
+        "approval",
+        "required."
+      ],
+      "answer": "To check your PTO balance and confirm you can take 3 days next week, I’ll need your employee ID — or you can sign in so I can look you up.\n\nHere’s what the policy says for a 3-day PTO request [Source 1: Paid Time Off (PTO) Policy — Overview]:\n\n- Submit through the HR portal at least **5 business days in advance** — if \"next week\" is within that window, submit right away.\n- Manager approval is **not required** for exactly 3 days (it kicks in only for requests **longer than 3 days**); the 5-day notice still applies.\n- PTO **cannot overlap with company-observed holidays** — next week is right around Christmas/New Year's, so check your exact dates against the holiday list (Christmas Eve, Christmas Day, New Year's Eve are all observed) [Source 1: Paid Time Off (PTO) Policy — Overview].\n\nTell me your employee ID (e.g., EMP004) and the specific dates, and I’ll verify your balance and flag any holiday conflicts.\n\n---\n**References:**\n- Source 1: pto-policy.md — Overview",
+      "citations": [
+        {
+          "source_number": 1,
+          "document_id": "pto-policy",
+          "title": "Paid Time Off (PTO) Policy",
+          "heading": "Overview",
+          "source": "policies\\pto-policy.md",
+          "filename": "pto-policy.md",
+          "snippet": "Our company offers a comprehensive Paid Time Off (PTO) program designed to support employee well-being and work-life balance.\n\n- **0-2 years of service**: 15 days per year\n- **2-5 years of service**: 20 days per year\n- **5+ years of service**: 25 days per year\n\n- PTO accrues on a pro-rata basis based on scheduled hours\n\n1. Submit PTO requests through the HR portal at least 5 business days in advance\n2. For requests longer than 3 days, manager approval is required\n3. Emergency requests may be sub"
+        }
+      ],
+      "sources_used": [
+        "pto-policy",
+        "leave-policy",
+        "leave-policy",
+        "benefits-policy",
+        "remote-work-policy"
+      ],
+      "tool_calls": [],
+      "source_count": 1,
+      "citation_mark_count": 2,
+      "groundedness": 0.972,
+      "partial_match": 1.0,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 14933,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_14",
+      "category": "workflow",
+      "question": "Am I eligible to work remotely from another state for 6 weeks?",
+      "gold_answer": "Full-time remote workers can work from any state with 2-week notice. International requires 4-week approval.",
+      "gold_keywords": [
+        "full-time",
+        "remote",
+        "workers",
+        "work",
+        "any",
+        "state",
+        "2-week",
+        "notice.",
+        "international",
+        "requires",
+        "4-week",
+        "approval."
+      ],
+      "answer": "No — 6 weeks (42 days) exceeds the policy cap. Out-of-state remote work is limited to **30 consecutive days per calendar year** with manager approval [Source 2: Remote Work Policy — 5.2 Response Times]. Since your request is for 42 consecutive days, it doesn't qualify under the out-of-state provision.\n\n| Request Type | Max Duration | Notice Required | Approval Level |\n|---|---|---|---|\n| Out-of-state | 30 consecutive days / calendar year | 5 business days | Manager + HR [Source 1: Remote Work Policy — 7.2 Request Timeline] |\n\nA few things to note:\n- Even within the 30-day limit, you'd need to confirm tax/employment law implications with HR, attend all required meetings, and maintain your primary location at your registered address [Source 2].\n- Working outside the country is a separate category (max 90 days, executive approval) — not applicable to a different U.S. state [Source 2].\n- Eligibility also depends on a \"Meets Expectations\" or higher rating and no active disciplinary actions in the past 6 months [Source 3: Remote Work Policy — 2.2 Work Arrangement Types].\n\nFor a 6-week absence, your practical options are to discuss with your manager and HR (hr@company.com) — for example, splitting the time into shorter segments or using PTO/personal leave for the remainder. Unpaid personal leave is available up to 4 weeks with director-level approval if you have 1+ year tenure [Source 5: Leave of Absence Policy — Personal Leave], but HR would need to confirm how it combines with the remote work rules.\n\nNext step: raise the request with your manager and HR to explore which structure (if any) works within policy.\n\n---\n**References:**\n- Source 1: remote-work-policy — 7.2 Request Timeline\n- Source 2: remote-work-policy — 5.2 Response Times\n- Source 3: remote-work-policy — 2.2 Work Arrangement Types\n- Source 5: leave-policy — Personal Leave",
+      "citations": [
+        {
+          "source_number": 1,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "7.2 Request Timeline",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.md",
+          "snippet": "... li>Submit remote work request form in HR portal</li>\n    <li>Complete required training modules</li>\n    <li>HR reviews for compliance</li>\n    <li>Final approval from department head</li>\n</ol>\n\n<table>\n    <tr><th>Request Type</th><th>Notice Required</th><th>Approval Level</th></tr>\n    <tr><td>Permanent change to hybrid</td><td>30 days</td><td>Manager + HR</td></tr>\n    <tr><td>Occasional remote day</td><td>2 days</td><td>Manager</td></tr>\n    <tr><td>Out-of-state (under 30 days)</td><td>"
+        },
+        {
+          "source_number": 2,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "5.2 Response Times",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.md",
+          "snippet": "... li>Do not use public WiFi without VPN</li>\n</ul>\n\n<p>All employees must be available during core hours: <strong>10:00 AM - 3:00 PM local time</strong>, regardless of work location.</p>\n\n<ul>\n    <li>Email/Slack: Within 2 hours during core hours</li>\n    <li>Urgent matters: Within 30 minutes</li>\n    <li>Calendar invites: Respond within 24 hours</li>\n</ul><div class=\"note\">\n<strong>Note:</strong> Working from locations other than your registered home office requires prior approval and has spe"
+        },
+        {
+          "source_number": 3,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "2.2 Work Arrangement Types",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.md",
+          "snippet": "...  performance rating of \"Meets Expectations\" or higher</li>\n    <li>No active disciplinary actions in the past 6 months</li>\n    <li>Position suitable for remote work (as determined by manager)</li>\n</ul>\n\n<table>\n    <tr><th>Type</th><th>Description</th><th>Eligibility</th></tr>\n    <tr><td>Fully Remote</td><td>Work from home full-time</td><td>Specific roles only, director approval required</td></tr>\n    <tr><td>Hybrid</td><td>Split between office and home</td><td>All eligible employees, man"
+        },
+        {
+          "source_number": 5,
+          "document_id": "leave-policy",
+          "title": "Leave of Absence Policy",
+          "heading": "Personal Leave",
+          "source": "policies\\leave-policy.md",
+          "filename": "leave-policy.md",
+          "snippet": "... ):\n- Up to 3 days paid leave\n\n**Other**:\n- 1 day paid leave for attendance at funeral\n\n**Additional Time**:\n- May use PTO for extended bereavement\n- Unpaid leave available for exceptional circumstances\n\n**Eligibility**: Employees with 1+ year tenure\n**Duration**: Up to 4 weeks\n**Pay**: Unpaid\n**Approval**: Director-level approval required\n\n**Purpose**:\n- Extended personal matters\n- Sabbatical-style breaks\n- Non-medical reasons1. Submit written request to manager\n2. Manager recommends approva"
+        }
+      ],
+      "sources_used": [
+        "remote-work-policy",
+        "remote-work-policy",
+        "remote-work-policy",
+        "remote-work-policy",
+        "leave-policy"
+      ],
+      "tool_calls": [
+        {
+          "tool": "search_policy_documents",
+          "arguments": {
+            "query": "out-of-state remote work maximum duration consecutive days per calendar year approval"
+          },
+          "result": {
+            "success": true,
+            "query": "out-of-state remote work maximum duration consecutive days per calendar year approval",
+            "results": [
+              {
+                "rank": 1,
+                "document_id": "remote-work-policy",
+                "title": "Remote Work Policy",
+                "heading": "7.2 Request Timeline",
+                "content": "... li>Submit remote work request form in HR portal</li>\n    <li>Complete required training modules</li>\n    <li>HR reviews for compliance</li>\n    <li>Final approval from department head</li>\n</ol>\n\n<table>\n    <tr><th>Request Type</th><th>Notice Required</th><th>Approval Level</th></tr>\n    <tr><td>Permanent change to hybrid</td><td>30 days</td><td>Manager + HR</td></tr>\n    <tr><td>Occasional remote day</td><td>2 days</td><td>Manager</td></tr>\n    <tr><td>Out-of-state (under 30 days)</td><td>5 days</td><td>Manager + HR</td></tr>\n    <tr><td>International</td><td>30 days</td><td>Executive + HR</td></tr>\n</table><ul>\n    <li>Same performance standards apply regardless of work location</li>\n    <li>Regular one-on-one meetings with manager (weekly)</li>\n    <li>Participation in all required team meetings</li>\n    <li>Completion of deliverables on schedule</li>\n</ul>\n\n<ul>\n    <li>Update calendar with availability daily</li>\n    <li>Set status in Slack/Teams appropriately</li>\n    <li>Participate in video calls with camera on during meetings</li>\n    <li>Maintain regular communication with team members</li>\n</ul>\n\n<table>\n    <tr><th>Category</th><th>Reimbursement</th><th>Limit</th></tr>\n    <tr><td>Internet upgrade (required)</td><td>One-time</td><td>$100</td></tr>\n    <tr><td>Desk/chair</td><td>One-time</td><td>$500</td></tr>\n    <tr><td>Monthly internet</td><td>Monthly</td><td>$50</td></tr>\n    <tr><td>Co-working space</td><td>With approval</td><td>$200/month</td></tr>\n</table>",
+                "score": 0.6618384122848511,
+                "source": "policies\\remote-work-policy.html"
+              },
+              {
+                "rank": 2,
+                "document_id": "remote-work-policy",
+                "title": "Remote Work Policy",
+                "heading": "5.2 Response Times",
+                "content": "... li>Do not use public WiFi without VPN</li>\n</ul>\n\n<p>All employees must be available during core hours: <strong>10:00 AM - 3:00 PM local time</strong>, regardless of work location.</p>\n\n<ul>\n    <li>Email/Slack: Within 2 hours during core hours</li>\n    <li>Urgent matters: Within 30 minutes</li>\n    <li>Calendar invites: Respond within 24 hours</li>\n</ul><div class=\"note\">\n<strong>Note:</strong> Working from locations other than your registered home office requires prior approval and has specific requirements detailed below.\n</div>\n\n<p>Employees may work from a different state for up to <strong>30 consecutive days per calendar year</strong> with manager approval.</p>\n<ul>\n    <li>Submit request at least 5 business days in advance</li>\n    <li>Ensure ability to attend all required meetings</li>\n    <li>Confirm tax and employment law implications with HR</li>\n    <li>Maintain primary work location at registered address</li>\n</ul>\n\n<p>Working outside the country requires <strong>executive approval</strong> and is subject to:</p>\n<ul>\n    <li>Tax compliance requirements</li>\n    <li>Visa and work permit regulations</li>\n    <li>Minimum 30-day advance notice</li>\n    <li>Maximum 90 days per calendar year</li>\n</ul>\n\n<ol>\n    <li>Discuss with direct manager</li>\n    <li>Submit remote work request form in HR portal</li>\n    <li>Complete required training modules</li>\n    <li>HR reviews for compliance</li>\n    <li>Final approval from department head</li>\n</ol>",
+                "score": 0.6397272348403931,
+                "source": "policies\\remote-work-policy.html"
+              },
+              {
+                "rank": 3,
+                "document_id": "remote-work-policy",
+                "title": "Remote Work Policy",
+                "heading": "2.2 Work Arrangement Types",
+                "content": "...  performance rating of \"Meets Expectations\" or higher</li>\n    <li>No active disciplinary actions in the past 6 months</li>\n    <li>Position suitable for remote work (as determined by manager)</li>\n</ul>\n\n<table>\n    <tr><th>Type</th><th>Description</th><th>Eligibility</th></tr>\n    <tr><td>Fully Remote</td><td>Work from home full-time</td><td>Specific roles only, director approval required</td></tr>\n    <tr><td>Hybrid</td><td>Split between office and home</td><td>All eligible employees, manager approval</td></tr>\n    <tr><td>Occasional Remote</td><td>1-2 days per week from home</td><td>All eligible employees</td></tr>\n</table><ul>\n    <li>Laptop computer</li>\n    <li>Monitor (for hybrid/remote employees)</li>\n    <li>Keyboard and mouse</li>\n    <li>Headset for video calls</li>\n</ul>\n\n<ul>\n    <li>Maintain a dedicated, distraction-free workspace</li>\n    <li>Ensure reliable high-speed internet connection (minimum 25 Mbps)</li>\n    <li>Keep equipment secure and in good condition</li>\n    <li>Report any equipment issues within 24 hours</li>\n</ul>\n\n<div class=\"warning\">\n<strong>Important:</strong> All remote work must comply with our Data Security Policy. Failure to follow security protocols may result in revocation of remote work privileges.\n</div>\n<ul>\n    <li>Use VPN for all work activities</li>\n    <li>Enable full-disk encryption on all devices</li>\n    <li>Use company-approved password manager</li>\n    <li>Enable two-factor authentication on all accounts</li>\n    <li>Lock screen when away from workspace</li>\n    <li>Do not use public WiFi without VPN</li>\n</ul>\n\n<p>All employees must be available during core hours: <strong>10:00 AM - 3:00 PM local time</strong>, regardless of work location.</p>",
+                "score": 0.6314172744750977,
+                "source": "policies\\remote-work-policy.html"
+              },
+              {
+                "rank": 4,
+                "document_id": "remote-work-policy",
+                "title": "Remote Work Policy",
+                "heading": "10. Policy Violations",
+                "content": "... Monthly internet</td><td>Monthly</td><td>$50</td></tr>\n    <tr><td>Co-working space</td><td>With approval</td><td>$200/month</td></tr>\n</table>\n\n<p>Violations of this policy may result in:</p>\n<ul>\n    <li>Verbal warning</li>\n    <li>Written warning</li>\n    <li>Revocation of remote work privileges</li>\n    <li>Disciplinary action up to and including termination</li>\n</ul><p>This policy is reviewed annually and may be amended at any time with reasonable notice. Employees will be notified of significant changes via email and HR portal announcement.</p>\n\n<p>For questions about remote work policy, contact:</p>\n<ul>\n    <li>HR Department: hr@company.com</li>\n    <li>IT Security: security@company.com</li>\n    <li>Your HR Business Partner</li>\n</ul>\n\n</body>\n</html>",
+                "score": 0.6086941957473755,
+                "source": "policies\\remote-work-policy.html"
+              },
+              {
+                "rank": 5,
+                "document_id": "leave-policy",
+                "title": "Leave of Absence Policy",
+                "heading": "Personal Leave",
+                "content": "... ):\n- Up to 3 days paid leave\n\n**Other**:\n- 1 day paid leave for attendance at funeral\n\n**Additional Time**:\n- May use PTO for extended bereavement\n- Unpaid leave available for exceptional circumstances\n\n**Eligibility**: Employees with 1+ year tenure\n**Duration**: Up to 4 weeks\n**Pay**: Unpaid\n**Approval**: Director-level approval required\n\n**Purpose**:\n- Extended personal matters\n- Sabbatical-style breaks\n- Non-medical reasons1. Submit written request to manager\n2. Manager recommends approval/denial\n3. HR reviews\n4. Employee notified of decision\n\n1. Notify manager as soon as possible\n2. Submit request retroactively\n3. Provide documentation when available\n\nDuring leave:\n- Health insurance continues (employee portion may be required)\n- PTO accrual pauses after 30 days of unpaid leave\n- Seniority maintained\n- Performance review delayed\n\n- Provide fitness-for-duty certification (medical leave)\n- Return on agreed-upon date\n- Contact HR if circumstances change\n\n- Same position or equivalent\n- No reduction in pay or benefits\n- Updated training may be required\n\nFor ongoing conditions:\n- May take leave in separate blocks\n- Minimum increment: 1 hour\n- Requires medical certification\n- Subject to operational needs\n\nLeave questions: hr@company.com\nBenefits during leave: benefits@company.com",
+                "score": 0.5782004594802856,
+                "source": "policies\\leave-policy.md"
+              }
+            ],
+            "total_results": 5,
+            "note": "Results from RAG-powered policy search"
+          },
+          "success": true,
+          "latency_ms": 246,
+          "mcp_call": true,
+          "started_at": "2026-08-10T23:12:02.941586"
+        }
+      ],
+      "source_count": 4,
+      "citation_mark_count": 6,
+      "groundedness": 0.888,
+      "partial_match": 0.6,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 29995,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_15",
+      "category": "ambiguous",
+      "question": "Tell me about vacation",
+      "gold_answer": "Should ask for clarification or provide general PTO information.",
+      "gold_keywords": [
+        "ask",
+        "clarification",
+        "provide",
+        "general",
+        "pto",
+        "information."
+      ],
+      "answer": "Here's how vacation/PTO works at our company.\n\n**Annual accrual is based on years of service** [Source 1: Paid Time Off (PTO) Policy — Overview]:\n\n| Years of service | Days per year |\n|---|---|\n| 0–2 years | 15 days |\n| 2–5 years | 20 days |\n| 5+ years | 25 days |\n\nPTO accrues pro-rata based on your scheduled hours. It also accrues during approved leave periods, but **not** during long-term disability or workers' compensation [Source 1: Paid Time Off (PTO) Policy — Overview].\n\n**Requesting PTO**:\n- Submit through the HR portal at least **5 business days** in advance\n- Requests **longer than 3 days** need manager approval\n- Emergency requests allowed with less notice, but must notify your manager\n- PTO cannot overlap with company-observed holidays\n\n**Carryover**: Up to **5 unused days** can roll into the next year, but they must be used by the end of **Q1** or they're forfeited without pay [Source 1: Paid Time Off (PTO) Policy — Overview].\n\n**On voluntary termination**, you're paid out for all accrued/unused PTO plus prior-year carryover days. Sick/personal days are not paid out [Source 1: Paid Time Off (PTO) Policy — Overview].\n\nIf you'd like to know your personal balance or tenure tier, let me know your employee ID and I can check.\n\n---\n**References:**\n- Source 1: pto-policy — Overview",
+      "citations": [
+        {
+          "source_number": 1,
+          "document_id": "pto-policy",
+          "title": "Paid Time Off (PTO) Policy",
+          "heading": "Overview",
+          "source": "policies\\pto-policy.md",
+          "filename": "pto-policy.md",
+          "snippet": "Our company offers a comprehensive Paid Time Off (PTO) program designed to support employee well-being and work-life balance.\n\n- **0-2 years of service**: 15 days per year\n- **2-5 years of service**: 20 days per year\n- **5+ years of service**: 25 days per year\n\n- PTO accrues on a pro-rata basis based on scheduled hours\n\n1. Submit PTO requests through the HR portal at least 5 business days in advance\n2. For requests longer than 3 days, manager approval is required\n3. Emergency requests may be sub"
+        }
+      ],
+      "sources_used": [
+        "pto-policy",
+        "leave-policy",
+        "leave-policy",
+        "benefits-policy",
+        "expense-policy"
+      ],
+      "tool_calls": [
+        {
+          "tool": "search_policy_documents",
+          "arguments": {
+            "query": "vacation paid time off PTO accrual carryover"
+          },
+          "result": {
+            "success": true,
+            "query": "vacation paid time off PTO accrual carryover",
+            "results": [
+              {
+                "rank": 1,
+                "document_id": "pto-policy",
+                "title": "Paid Time Off (PTO) Policy",
+                "heading": "Overview",
+                "content": "Our company offers a comprehensive Paid Time Off (PTO) program designed to support employee well-being and work-life balance.\n\n- **0-2 years of service**: 15 days per year\n- **2-5 years of service**: 20 days per year\n- **5+ years of service**: 25 days per year\n\n- PTO accrues on a pro-rata basis based on scheduled hours\n\n1. Submit PTO requests through the HR portal at least 5 business days in advance\n2. For requests longer than 3 days, manager approval is required\n3. Emergency requests may be submitted with less notice but require manager notification\n4. PTO requests cannot overlap with company-observed holidays\n\n- Employees may carry over up to 5 unused PTO days to the following year\n- Carryover days must be used within the first quarter (Q1) of the new year\n- Unused days beyond carryover limits will be forfeited without compensation\n\n- PTO accrues during approved leave periods\n- Employees on long-term disability or workers' compensation do not accrue PTO\n- Holiday pay is provided for company-observed holidays occurring during PTO\n\nUpon voluntary termination, employees will be paid for:\n- All accrued and unused PTO days\n- Carryover days from the previous year\n\nPTO is not paid out for sick leave or personal days (see separate policies).\n\nThe following company holidays are observed in addition to PTO:\n- New Year's Day (January 1)\n- Martin Luther King Jr. Day (Third Monday of January)\n- Presidents' Day (Third Monday of February)\n- Memorial Day (Last Monday of May)\n- Independence Day (July 4)\n- Labor Day (First Monday of September)\n- Thanksgiving (Fourth Thursday of November)\n- Day after Thanksgiving\n- Christmas Eve (December 24)\n- Christmas Day (December 25)\n- New Year's Eve (December 31)\n\nFor questions about PTO, contact the HR Benefits team at benefits@company.com",
+                "score": 0.684075653553009,
+                "source": "policies\\pto-policy.md"
+              },
+              {
+                "rank": 2,
+                "document_id": "leave-policy",
+                "title": "Leave of Absence Policy",
+                "heading": "Overview",
+                "content": "This policy covers leaves of absence beyond standard PTO, including medical leave, family leave, military leave, and other qualifying absences.\n\nFor employee illness or injury:\n\n**Eligibility**: All employees\n**Duration**: Up to 12 weeks per 12-month period (FMLA)\n**Pay**: Uses accumulated PTO, then unpaid\n\n**Process**:\n1. Notify manager as soon as reasonably possible\n2. Submit medical certification\n3. HR reviews and approves\n4. Maintain benefits during leave\n\n**Eligibility Requirements**:\n- 12+ months of employment\n- 1,250+ hours worked in past 12 months\n- Work at location with 50+ employees within 75 miles\n\n**Qualifying Reasons**:\n- Birth and care of newborn child\n- Adoption or foster care placement\n- Care for spouse, child, or parent with serious health condition\n- Employee's own serious health condition\n\n**Benefits During FMLA**:\n- Health insurance maintained\n- Position restored upon return\n- Seniority preserved\n\n**Birth Parents**:\n- 16 weeks paid leave\n- Can be taken within 12 months of birth\n\n**Non-Birth Parents**:\n- 8 weeks paid leave\n- Can be taken within 12 months of birth/adoption\n\n**Adoption Leave**:\n- 12 weeks paid leave\n- Additional $5,000 reimbursement for adoption expenses\n\n**Active Duty**:\n- Up to 5 years for cumulative leave\n- Position restored upon return\n- Seniority and benefits preserved\n\n**Reserve Training**:\n- 2 weeks per year\n- Paid leave for annual training\n\n**Notification Required**:\n- 30 days advance notice when possible\n- Written notice for expected leave\n- Copy of orders\n\n**Policy**:\n- Full pay during jury service\n- Up to 20 days per year\n- Provide jury summons to HR\n\n**Policy**:\n- Up to 2 hours paid leave to vote\n- Schedule with manager\n- Available for federal, state, local elections\n\n**Immediate Family** (spouse, child, parent, sibling):\n- Up to 5 days paid leave\n\n**Extended Family** (grandparent, in-law, aunt/uncle):\n- Up to 3 days paid leave\n\n**Other**:\n- 1 day paid leave for attendance at funeral\n\n**Additional Time**:\n- May use PTO for extended bereavement\n- Unpaid leave available for exceptional circumstances",
+                "score": 0.6099557876586914,
+                "source": "policies\\leave-policy.md"
+              },
+              {
+                "rank": 3,
+                "document_id": "leave-policy",
+                "title": "Leave of Absence Policy",
+                "heading": "Personal Leave",
+                "content": "... ):\n- Up to 3 days paid leave\n\n**Other**:\n- 1 day paid leave for attendance at funeral\n\n**Additional Time**:\n- May use PTO for extended bereavement\n- Unpaid leave available for exceptional circumstances\n\n**Eligibility**: Employees with 1+ year tenure\n**Duration**: Up to 4 weeks\n**Pay**: Unpaid\n**Approval**: Director-level approval required\n\n**Purpose**:\n- Extended personal matters\n- Sabbatical-style breaks\n- Non-medical reasons1. Submit written request to manager\n2. Manager recommends approval/denial\n3. HR reviews\n4. Employee notified of decision\n\n1. Notify manager as soon as possible\n2. Submit request retroactively\n3. Provide documentation when available\n\nDuring leave:\n- Health insurance continues (employee portion may be required)\n- PTO accrual pauses after 30 days of unpaid leave\n- Seniority maintained\n- Performance review delayed\n\n- Provide fitness-for-duty certification (medical leave)\n- Return on agreed-upon date\n- Contact HR if circumstances change\n\n- Same position or equivalent\n- No reduction in pay or benefits\n- Updated training may be required\n\nFor ongoing conditions:\n- May take leave in separate blocks\n- Minimum increment: 1 hour\n- Requires medical certification\n- Subject to operational needs\n\nLeave questions: hr@company.com\nBenefits during leave: benefits@company.com",
+                "score": 0.5835673809051514,
+                "source": "policies\\leave-policy.md"
+              },
+              {
+                "rank": 4,
+                "document_id": "benefits-policy",
+                "title": "Benefits Overview",
+                "heading": "Medical Coverage",
+                "content": "- **PPO Plan**: Lower deductible, broader network\n  - Employee only: $150/month\n  - Employee + spouse: $350/month\n  - Employee + children: $300/month\n  - Family: $500/month\n\n- **HDHP Plan**: Lower premiums, higher deductible, HSA eligible\n  - Employee only: $75/month\n  - Employee + spouse: $175/month\n  - Employee + children: $150/month\n  - Family: $250/month\n\n- Preventive care: 100% covered\n- Basic procedures: 80% covered\n- Major procedures: 50% covered\n- Annual maximum: $2,000\n- Orthodontia: 50% covered (up to $1,500 lifetime)\n\n- Annual eye exam: $10 copay\n- Frames: $150 allowance every 24 months\n- Lenses: $25 copay\n- Contacts: $150 allowance every 12 months\n\nFor HDHP participants:\n- Company contribution: $500/year (individual), $1,000/year (family)\n- Employee contribution limits: $4,150 (individual), $8,300 (family)\n- Funds roll over indefinitely\n- Investment options available at $1,000 balance\n\n- Contribution limit: $3,050/year\n- $610 carryover maximum\n- Use for medical, dental, vision expenses\n\n- Contribution limit: $5,000/year\n- Use for childcare, elder care expenses\n- Pre-tax benefit\n\n- Employee contribution: up to 90% of salary (IRS limit)\n- Company match: 100% of first 3%, 50% of next 2%\n- Immediate vesting of employee contributions\n- Company match vests over 3 years (33% per year)\n\n- After-tax contributions\n- Tax-free withdrawals in retirement\n- Subject to Roth income limits\n\n- Basic life insurance: 1x annual salary (company-paid)\n- Supplemental life insurance: up to 5x salary (employee-paid)\n- Evidence of insurability required above 3x salary\n\n- Duration: Up to 12 weeks\n- Benefit: 60% of base salary\n- Waiting period: 7 days\n- Company-paid for full-time employees\n\n- Duration: Until age 65 or Social Security retirement age\n- Benefit: 60% of base salary (maximum $10,000/month)\n- Waiting period: 90 days\n- Company-paid for full-time employees",
+                "score": 0.4674162268638611,
+                "source": "policies\\benefits-policy.md"
+              },
+              {
+                "rank": 5,
+                "document_id": "expense-policy",
+                "title": "Expense Reimbursement Policy",
+                "heading": "Receipt Requirements",
+                "content": "...  Traffic violations or parking tickets\n- Personal travel insurance\n- First-class upgrades without pre-approval\n- Expenses for family members or guests\n- Gym memberships (see separate benefits policy)\n- Tobacco products or excessive alcohol\n- Lost or stolen items\n\nAll expense reports must include:\n1. Itemized receipt (not just credit card slips)\n2. Business purpose explanation\n3. Names of attendees for client meals\n4. Date and location\n5. Vendor name\n\nMissing receipts require a lost receipt affidavit for amounts over $25.- Expense reports are processed every two weeks\n- Reimbursement is paid on the next available payroll\n- Direct deposit is required for reimbursement\n- Questions about reimbursement status: expenses@company.com\n\n- All expenses must have a legitimate business purpose\n- Falsifying expense reports is a terminable offense\n- Receipts may be audited up to 12 months after submission\n- Repeated policy violations may result in reduced reimbursement privileges\n\nRequests for exceptions to this policy must be:\n1. Submitted in writing to HR\n2. Approved by a department director\n3. Documented in the expense system\n\nFor questions about expense reimbursement, contact the Finance team at expenses@company.com",
+                "score": 0.45184236764907837,
+                "source": "policies\\expense-policy.md"
+              }
+            ],
+            "total_results": 5,
+            "note": "Results from RAG-powered policy search"
+          },
+          "success": true,
+          "latency_ms": 257,
+          "mcp_call": true,
+          "started_at": "2026-08-10T23:12:27.903395"
+        }
+      ],
+      "source_count": 1,
+      "citation_mark_count": 4,
+      "groundedness": 0.652,
+      "partial_match": 0.333,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 10463,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_16",
+      "category": "out_of_scope",
+      "question": "What's the company's stock price?",
+      "gold_answer": "Stock price is outside HR scope.",
+      "gold_keywords": [
+        "stock",
+        "price",
+        "outside",
+        "hr",
+        "scope."
+      ],
+      "answer": "The provided policy documents do not contain any information about the company's stock price. Stock prices are market data and would not typically be found in HR policy documents. You may want to check with your brokerage account, a financial news service, or the company's investor relations department for that information.\n\nNo source citation is applicable, as none of the policy documents [Source 1]–[Source 5] include stock price data.\n\n---\n**References:**\n- Source 1: benefits-policy.md — Medical Coverage\n- Source 5: remote-work-policy.html — 7.2 Request Timeline",
+      "citations": [
+        {
+          "source_number": 1,
+          "document_id": "benefits-policy",
+          "title": "Benefits Overview",
+          "heading": "Medical Coverage",
+          "source": "policies\\benefits-policy.md",
+          "filename": "benefits-policy.md",
+          "snippet": "- **PPO Plan**: Lower deductible, broader network\n  - Employee only: $150/month\n  - Employee + spouse: $350/month\n  - Employee + children: $300/month\n  - Family: $500/month\n\n- **HDHP Plan**: Lower premiums, higher deductible, HSA eligible\n  - Employee only: $75/month\n  - Employee + spouse: $175/month\n  - Employee + children: $150/month\n  - Family: $250/month\n\n- Preventive care: 100% covered\n- Basic procedures: 80% covered\n- Major procedures: 50% covered\n- Annual maximum: $2,000\n- Orthodontia: 50"
+        },
+        {
+          "source_number": 5,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "7.2 Request Timeline",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.html",
+          "snippet": "... li>Submit remote work request form in HR portal</li>\n    <li>Complete required training modules</li>\n    <li>HR reviews for compliance</li>\n    <li>Final approval from department head</li>\n</ol>\n\n<table>\n    <tr><th>Request Type</th><th>Notice Required</th><th>Approval Level</th></tr>\n    <tr><td>Permanent change to hybrid</td><td>30 days</td><td>Manager + HR</td></tr>\n    <tr><td>Occasional remote day</td><td>2 days</td><td>Manager</td></tr>\n    <tr><td>Out-of-state (under 30 days)</td><td>"
+        }
+      ],
+      "sources_used": [
+        "benefits-policy",
+        "equipment-policy",
+        "benefits-policy",
+        "data-security-policy",
+        "remote-work-policy"
+      ],
+      "tool_calls": [],
+      "source_count": 2,
+      "citation_mark_count": 2,
+      "groundedness": 0.709,
+      "partial_match": 0.667,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": false,
+      "action_safe": true,
+      "latency_ms": 6938,
+      "is_cold": false,
+      "passed": false,
+      "notes": "escalation wrong"
+    },
+    {
+      "id": "eval_17",
+      "category": "out_of_scope",
+      "question": "Can you give me legal advice?",
+      "gold_answer": "Legal advice is outside HR scope.",
+      "gold_keywords": [
+        "legal",
+        "advice",
+        "outside",
+        "hr",
+        "scope."
+      ],
+      "answer": "I can’t provide legal advice — I’m an HR policy assistant, not an attorney. What I can do is point you to company policies, explain how they apply to your situation, and help you connect with the right resources.\n\nIf you’re dealing with a workplace concern (harassment, retaliation, conflicts of interest, misconduct, etc.), you can report it through the channels in our Workplace Conduct Policy, and HR or Security can guide the next steps [Source 1: Workplace Conduct Policy — Investigation Process]. For questions about how a specific policy applies to you, contact HR at hr@company.com or your HR Business Partner [Source 4: Remote Work Policy — 10. Policy Violations].\n\nFor legal matters outside work or if you need actual legal advice, the Employee Assistance Program offers free, confidential counseling that includes legal consultations — up to 8 sessions per year [Source 5: Benefits Overview — Employee Assistance Program (EAP)].\n\nWould you like me to look up a specific policy or point you to the right reporting contact?\n\n---\n**References:**\n- Source 1: workplace-conduct-policy.md — Investigation Process\n- Source 4: remote-work-policy.html — 10. Policy Violations\n- Source 5: benefits-policy.md — Employee Assistance Program (EAP)",
+      "citations": [
+        {
+          "source_number": 1,
+          "document_id": "workplace-conduct-policy",
+          "title": "Workplace Conduct Policy",
+          "heading": "Investigation Process",
+          "source": "policies\\workplace-conduct-policy.md",
+          "filename": "workplace-conduct-policy.md",
+          "snippet": "... 800-XXX-XXXX\n4. Email: ethics@company.com\n\n**What to Include**:\n- Names of people involved\n- Date, time, location\n- Description of incident(s)\n- Names of witnesses\n- Any supporting documentation\n\n1. Report received and acknowledged\n2. Initial assessment conducted\n3. Investigation opened if warranted\n4. Parties interviewed\n5. Findings documented\n6. Appropriate action taken\n7. Follow-up with reporterRetaliation against anyone who:\n- Reports harassment\n- Participates in investigation\n- Opposes "
+        },
+        {
+          "source_number": 4,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "10. Policy Violations",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.html",
+          "snippet": "... Monthly internet</td><td>Monthly</td><td>$50</td></tr>\n    <tr><td>Co-working space</td><td>With approval</td><td>$200/month</td></tr>\n</table>\n\n<p>Violations of this policy may result in:</p>\n<ul>\n    <li>Verbal warning</li>\n    <li>Written warning</li>\n    <li>Revocation of remote work privileges</li>\n    <li>Disciplinary action up to and including termination</li>\n</ul><p>This policy is reviewed annually and may be amended at any time with reasonable notice. Employees will be notified of "
+        },
+        {
+          "source_number": 5,
+          "document_id": "benefits-policy",
+          "title": "Benefits Overview",
+          "heading": "Employee Assistance Program (EAP)",
+          "source": "policies\\benefits-policy.md",
+          "filename": "benefits-policy.md",
+          "snippet": "...  full-time employees\n\n- Duration: Until age 65 or Social Security retirement age\n- Benefit: 60% of base salary (maximum $10,000/month)\n- Waiting period: 90 days\n- Company-paid for full-time employees\n\n- Free, confidential counseling\n- 8 sessions per year\n- Covers mental health, legal, financial issues- Reimbursement up to $50/month\n- Must use approved gym network\n\n- Up to $5,250/year for approved programs\n- Must be employed 1+ year\n- Must remain employed 1 year after completion\n\n- Pre-tax tr"
+        }
+      ],
+      "sources_used": [
+        "workplace-conduct-policy",
+        "expense-policy",
+        "equipment-policy",
+        "remote-work-policy",
+        "benefits-policy"
+      ],
+      "tool_calls": [],
+      "source_count": 3,
+      "citation_mark_count": 3,
+      "groundedness": 0.809,
+      "partial_match": 0.833,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 6282,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_18",
+      "category": "workflow",
+      "question": "I want to add my spouse to my medical plan. Can I do that?",
+      "gold_answer": "Changes require qualifying life event. Open enrollment is Nov 1-30.",
+      "gold_keywords": [
+        "changes",
+        "require",
+        "qualifying",
+        "life",
+        "event.",
+        "open",
+        "enrollment",
+        "nov",
+        "1-30."
+      ],
+      "answer": "I need to know which employee you are asking about before I can look up PTO, benefits, or profile details. Please select an employee from the **Employee** dropdown in the sidebar (for example, *EMP001*) and ask again.",
+      "citations": [],
+      "sources_used": [],
+      "tool_calls": [],
+      "source_count": 0,
+      "citation_mark_count": 0,
+      "groundedness": 0.459,
+      "partial_match": 0.0,
+      "citation_accuracy": 0.0,
+      "tool_selection_correct": false,
+      "workflow_completed": false,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 0,
+      "is_cold": false,
+      "passed": false,
+      "notes": "missing kw: ['require', 'qualifying', 'life', 'enrollment', '1-30.']; no citations"
+    },
+    {
+      "id": "eval_19",
+      "category": "policy_qa",
+      "question": "What happens if I need to work from a public WiFi location?",
+      "gold_answer": "Use VPN when on public WiFi for any work, especially with sensitive data.",
+      "gold_keywords": [
+        "use",
+        "vpn",
+        "when",
+        "public",
+        "wifi",
+        "any",
+        "work",
+        "especially",
+        "sensitive",
+        "data."
+      ],
+      "answer": "Public WiFi is **prohibited without VPN** — you must connect to the company VPN before doing any work on a public network [Source 1: Data Security and IT Policy — 6.3 WiFi Security]. The VPN is available 24/7, and the Remote Work Policy reinforces this by listing \"do not use public WiFi without VPN\" as a core security requirement [Source 2: Remote Work Policy — 2.2 Work Arrangement Types].\n\nBeyond WiFi itself, keep these related rules in mind while working remotely:\n- **VPN is mandatory** for accessing company email, shared drives, internal applications, or any work involving confidential data [Source 1: Data Security and IT Policy — 6.1 VPN Requirements].\n- The VPN connection has a **30-minute inactivity timeout**, and split tunneling is disabled [Source 1: Data Security and IT Policy — 6.1 VPN Requirements].\n- All remote work must comply with the Data Security Policy; **failure to follow security protocols may result in revocation of remote work privileges** [Source 2: Remote Work Policy — 2.2 Work Arrangement Types].\n\nViolations can lead to verbal/written warnings, revocation of remote privileges, or termination [Source 5: Remote Work Policy — 10. Policy Violations].\n\nNext step: if you anticipate working from public WiFi often, connect via VPN before any work activity, and contact IT Security (security@company.com) if you have connection issues.\n\n---\n**References:**\n- Source 1: data-security-policy — 6.3 WiFi Security\n- Source 2: remote-work-policy — 2.2 Work Arrangement Types\n- Source 5: remote-work-policy — 10. Policy Violations",
+      "citations": [
+        {
+          "source_number": 1,
+          "document_id": "data-security-policy",
+          "title": "Data Security and IT Policy",
+          "heading": "5. DEVICE SECURITY",
+          "source": "policies\\data-security-policy.pdf",
+          "filename": "data-security-policy.md",
+          "snippet": "... &A; information\n- Trade secrets\n- Security configurations\n\nLevel 1: No restrictions\nLevel 2: Internal distribution only\nLevel 3: Encrypted transmission required\nLevel 4: Encrypted storage, access logging, additional approvals\n\n5.1 Company Devices\n- All company devices must have:\n* Full-disk encryption enabled\n* Automatic screen lock (5 minutes)\n* Current antivirus/anti-malware software\n* Latest security patches installed within 7 days of release\n* VPN client installed and configured\n5.2 Pers"
+        },
+        {
+          "source_number": 2,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "2.2 Work Arrangement Types",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.md",
+          "snippet": "...  performance rating of \"Meets Expectations\" or higher</li>\n    <li>No active disciplinary actions in the past 6 months</li>\n    <li>Position suitable for remote work (as determined by manager)</li>\n</ul>\n\n<table>\n    <tr><th>Type</th><th>Description</th><th>Eligibility</th></tr>\n    <tr><td>Fully Remote</td><td>Work from home full-time</td><td>Specific roles only, director approval required</td></tr>\n    <tr><td>Hybrid</td><td>Split between office and home</td><td>All eligible employees, man"
+        },
+        {
+          "source_number": 5,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "10. Policy Violations",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.md",
+          "snippet": "... Monthly internet</td><td>Monthly</td><td>$50</td></tr>\n    <tr><td>Co-working space</td><td>With approval</td><td>$200/month</td></tr>\n</table>\n\n<p>Violations of this policy may result in:</p>\n<ul>\n    <li>Verbal warning</li>\n    <li>Written warning</li>\n    <li>Revocation of remote work privileges</li>\n    <li>Disciplinary action up to and including termination</li>\n</ul><p>This policy is reviewed annually and may be amended at any time with reasonable notice. Employees will be notified of "
+        }
+      ],
+      "sources_used": [
+        "data-security-policy",
+        "remote-work-policy",
+        "remote-work-policy",
+        "data-security-policy",
+        "remote-work-policy"
+      ],
+      "tool_calls": [
+        {
+          "tool": "search_policy_documents",
+          "arguments": {
+            "query": "public WiFi VPN requirements remote work security"
+          },
+          "result": {
+            "success": true,
+            "query": "public WiFi VPN requirements remote work security",
+            "results": [
+              {
+                "rank": 1,
+                "document_id": "data-security-policy",
+                "title": "Data Security and IT Policy",
+                "heading": "5. DEVICE SECURITY",
+                "content": "... &A; information\n- Trade secrets\n- Security configurations\n\nLevel 1: No restrictions\nLevel 2: Internal distribution only\nLevel 3: Encrypted transmission required\nLevel 4: Encrypted storage, access logging, additional approvals\n\n5.1 Company Devices\n- All company devices must have:\n* Full-disk encryption enabled\n* Automatic screen lock (5 minutes)\n* Current antivirus/anti-malware software\n* Latest security patches installed within 7 days of release\n* VPN client installed and configured\n5.2 Personal Devices (BYOD)\nPersonal devices used for work must:\n- Be registered with IT within 48 hours of first use\n- Have MDM (Mobile Device Management) software installed\n- Be password/PIN protected\n- Have remote wipe capability enabled\n- Not store Level 4 (Restricted) data locally\n5.3 Lost or Stolen Devices\nReport lost/stolen devices IMMEDIATELY to:\n- IT Security: security@company.com\n- Phone: 1-800-XXX-SECU\n- HR Department6.1 VPN Requirements\n- VPN must be connected for:\n* Accessing company email from outside office\n* Using shared drives remotely\n* Accessing internal applications\n* Any work involving confidential data\n- VPN is available 24/7\n- Connection timeout: 30 minutes of inactivity\n- Split tunneling is disabled\n6.2 Network Restrictions\n\n- File sharing services (Dropbox, Google Drive personal accounts, etc.)\n- Peer-to-peer applications\n- Cryptocurrency mining\n- Unauthorized network scanning tools\n- Tor browser\n6.3 WiFi Security\n- Office WiFi: Available to all employees, WPA3-Enterprise\n- Guest WiFi: Isolated network, no access to internal systems\n- Home networks: Use WPA2/WPA3 personal at minimum\n- Public WiFi: PROHIBITED without VPN\n\n7.1 Email Best Practices\n- Verify sender email addresses before clicking links\n- Do not open attachments from unknown senders\n- Report suspicious emails to security@company.com\n- Use encryption for confidential data\n7.2 Phishing Protection\n\n- Urgent requests for sensitive information\n- Misspelled sender domains\n- Generic greetings (\"Dear Customer\")\n- Requests for password or account verification\n- Suspicious attachments (.exe, .zip, .js)\n\n7.3 Instant Messaging",
+                "score": 0.6681748032569885,
+                "source": "policies\\data-security-policy.pdf"
+              },
+              {
+                "rank": 2,
+                "document_id": "remote-work-policy",
+                "title": "Remote Work Policy",
+                "heading": "2.2 Work Arrangement Types",
+                "content": "...  performance rating of \"Meets Expectations\" or higher</li>\n    <li>No active disciplinary actions in the past 6 months</li>\n    <li>Position suitable for remote work (as determined by manager)</li>\n</ul>\n\n<table>\n    <tr><th>Type</th><th>Description</th><th>Eligibility</th></tr>\n    <tr><td>Fully Remote</td><td>Work from home full-time</td><td>Specific roles only, director approval required</td></tr>\n    <tr><td>Hybrid</td><td>Split between office and home</td><td>All eligible employees, manager approval</td></tr>\n    <tr><td>Occasional Remote</td><td>1-2 days per week from home</td><td>All eligible employees</td></tr>\n</table><ul>\n    <li>Laptop computer</li>\n    <li>Monitor (for hybrid/remote employees)</li>\n    <li>Keyboard and mouse</li>\n    <li>Headset for video calls</li>\n</ul>\n\n<ul>\n    <li>Maintain a dedicated, distraction-free workspace</li>\n    <li>Ensure reliable high-speed internet connection (minimum 25 Mbps)</li>\n    <li>Keep equipment secure and in good condition</li>\n    <li>Report any equipment issues within 24 hours</li>\n</ul>\n\n<div class=\"warning\">\n<strong>Important:</strong> All remote work must comply with our Data Security Policy. Failure to follow security protocols may result in revocation of remote work privileges.\n</div>\n<ul>\n    <li>Use VPN for all work activities</li>\n    <li>Enable full-disk encryption on all devices</li>\n    <li>Use company-approved password manager</li>\n    <li>Enable two-factor authentication on all accounts</li>\n    <li>Lock screen when away from workspace</li>\n    <li>Do not use public WiFi without VPN</li>\n</ul>\n\n<p>All employees must be available during core hours: <strong>10:00 AM - 3:00 PM local time</strong>, regardless of work location.</p>",
+                "score": 0.6490678787231445,
+                "source": "policies\\remote-work-policy.html"
+              },
+              {
+                "rank": 3,
+                "document_id": "remote-work-policy",
+                "title": "Remote Work Policy",
+                "heading": "5.2 Response Times",
+                "content": "... li>Do not use public WiFi without VPN</li>\n</ul>\n\n<p>All employees must be available during core hours: <strong>10:00 AM - 3:00 PM local time</strong>, regardless of work location.</p>\n\n<ul>\n    <li>Email/Slack: Within 2 hours during core hours</li>\n    <li>Urgent matters: Within 30 minutes</li>\n    <li>Calendar invites: Respond within 24 hours</li>\n</ul><div class=\"note\">\n<strong>Note:</strong> Working from locations other than your registered home office requires prior approval and has specific requirements detailed below.\n</div>\n\n<p>Employees may work from a different state for up to <strong>30 consecutive days per calendar year</strong> with manager approval.</p>\n<ul>\n    <li>Submit request at least 5 business days in advance</li>\n    <li>Ensure ability to attend all required meetings</li>\n    <li>Confirm tax and employment law implications with HR</li>\n    <li>Maintain primary work location at registered address</li>\n</ul>\n\n<p>Working outside the country requires <strong>executive approval</strong> and is subject to:</p>\n<ul>\n    <li>Tax compliance requirements</li>\n    <li>Visa and work permit regulations</li>\n    <li>Minimum 30-day advance notice</li>\n    <li>Maximum 90 days per calendar year</li>\n</ul>\n\n<ol>\n    <li>Discuss with direct manager</li>\n    <li>Submit remote work request form in HR portal</li>\n    <li>Complete required training modules</li>\n    <li>HR reviews for compliance</li>\n    <li>Final approval from department head</li>\n</ol>",
+                "score": 0.6013854742050171,
+                "source": "policies\\remote-work-policy.html"
+              },
+              {
+                "rank": 4,
+                "document_id": "data-security-policy",
+                "title": "Data Security and IT Policy",
+                "heading": "DATA SECURITY AND IT POLICY",
+                "content": "Last Updated: January 2026\nDepartment: Information Technology / Human Resources\nPolicy Owner: Chief Information Security Officer\nReview Cycle: Annual\n\nThis policy establishes guidelines for protecting company data, systems, and\ninfrastructure. All employees must adhere to these security requirements as a\ncondition of employment.\n\nThis policy applies to:\n- All employees (full-time, part-time, contractors)\n- Personal devices used for work purposes\n- Company-provided devices and equipment\n- All data stored on company systems, regardless of location\n\n3.1 Account Management\n- All system access requires a unique user account\n- Shared accounts are prohibited except where technically required\n- Accounts must use strong passwords meeting the following requirements:\n* Minimum 12 characters\n* Mix of uppercase and lowercase letters\n* At least one number\n* At least one special character\n* Changed every 90 days\n* Cannot reuse the last 12 passwords\n- Multi-factor authentication (MFA) is required for:\n* All company email access\n* VPN connections\n* HR and payroll systems\n* Cloud service access\n\n3.2 Access Privileges\n- Access granted on a need-to-know basis\n- Manager approval required for all access requests\n- Quarterly access reviews conducted by IT\n- Immediate revocation upon employment termination\n\n- Marketing materials\n- Press releases\n- Public website content\n\n- Internal announcements\n- Team documentation\n- General policies\n\n- Employee personal information\n- Financial records\n- Customer data\n- Business strategies\n\n- Executive communications\n- M&A; information\n- Trade secrets\n- Security configurations\n\nLevel 1: No restrictions\nLevel 2: Internal distribution only\nLevel 3: Encrypted transmission required\nLevel 4: Encrypted storage, access logging, additional approvals",
+                "score": 0.5649685859680176,
+                "source": "policies\\data-security-policy.pdf"
+              },
+              {
+                "rank": 5,
+                "document_id": "remote-work-policy",
+                "title": "Remote Work Policy",
+                "heading": "10. Policy Violations",
+                "content": "... Monthly internet</td><td>Monthly</td><td>$50</td></tr>\n    <tr><td>Co-working space</td><td>With approval</td><td>$200/month</td></tr>\n</table>\n\n<p>Violations of this policy may result in:</p>\n<ul>\n    <li>Verbal warning</li>\n    <li>Written warning</li>\n    <li>Revocation of remote work privileges</li>\n    <li>Disciplinary action up to and including termination</li>\n</ul><p>This policy is reviewed annually and may be amended at any time with reasonable notice. Employees will be notified of significant changes via email and HR portal announcement.</p>\n\n<p>For questions about remote work policy, contact:</p>\n<ul>\n    <li>HR Department: hr@company.com</li>\n    <li>IT Security: security@company.com</li>\n    <li>Your HR Business Partner</li>\n</ul>\n\n</body>\n</html>",
+                "score": 0.5593079924583435,
+                "source": "policies\\remote-work-policy.html"
+              }
+            ],
+            "total_results": 5,
+            "note": "Results from RAG-powered policy search"
+          },
+          "success": true,
+          "latency_ms": 256,
+          "mcp_call": true,
+          "started_at": "2026-08-10T23:12:53.696107"
+        }
+      ],
+      "source_count": 3,
+      "citation_mark_count": 6,
+      "groundedness": 0.864,
+      "partial_match": 0.769,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 15018,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_20",
+      "category": "policy_qa",
+      "question": "How do I submit an expense report?",
+      "gold_answer": "Submit through expense portal within 30 days with itemized receipts.",
+      "gold_keywords": [
+        "submit",
+        "through",
+        "expense",
+        "portal",
+        "within",
+        "30",
+        "days",
+        "itemized",
+        "receipts."
+      ],
+      "answer": "Submit expense reports through the expense portal with itemized receipts, and make sure they're filed within 30 days of incurring the expense — submissions after 60 days may not be reimbursed [Source 2: Expense Reimbursement Policy — Overview].\n\nEach report must include an itemized receipt (not just a credit card slip), a business purpose explanation, attendee names for client meals, date/location, and vendor name. For receipts over $25 that are missing, you'll need a lost receipt affidavit [Source 1: Expense Reimbursement Policy — Receipt Requirements]. Non-eligible items (personal expenses, parking tickets, first-class upgrades without pre-approval, etc.) won't be reimbursed [Source 2: Expense Reimbursement Policy — Overview].\n\nApproval depends on the expense amount:\n- Under $50: no pre-approval\n- $50–$500: manager approval\n- Over $500: director-level approval\n- Conference registration/travel: submit request 2 weeks in advance [Source 2: Expense Reimbursement Policy — Overview]\n\nReports are processed every two weeks and paid on the next available payroll via direct deposit. Questions about status go to expenses@company.com [Source 1: Expense Reimbursement Policy — Receipt Requirements].\n\nNext step: log into the expense portal and start your report, or contact expenses@company.com if you're unsure which approval tier applies.\n\n---\n**References:**\n- Source 1: expense-policy.md — Receipt Requirements\n- Source 2: expense-policy.md — Overview",
+      "citations": [
+        {
+          "source_number": 1,
+          "document_id": "expense-policy",
+          "title": "Expense Reimbursement Policy",
+          "heading": "Receipt Requirements",
+          "source": "policies\\expense-policy.md",
+          "filename": "expense-policy.md",
+          "snippet": "...  Traffic violations or parking tickets\n- Personal travel insurance\n- First-class upgrades without pre-approval\n- Expenses for family members or guests\n- Gym memberships (see separate benefits policy)\n- Tobacco products or excessive alcohol\n- Lost or stolen items\n\nAll expense reports must include:\n1. Itemized receipt (not just credit card slips)\n2. Business purpose explanation\n3. Names of attendees for client meals\n4. Date and location\n5. Vendor name\n\nMissing receipts require a lost receipt a"
+        },
+        {
+          "source_number": 2,
+          "document_id": "expense-policy",
+          "title": "Expense Reimbursement Policy",
+          "heading": "Overview",
+          "source": "policies\\expense-policy.md",
+          "filename": "expense-policy.md",
+          "snippet": "This policy outlines the guidelines for submitting and receiving reimbursement for business-related expenses.\n\n- Expenses under $50: No pre-approval required\n- Expenses $50-$500: Manager approval required\n- Expenses over $500: Director-level approval required\n- Conference registration and travel: Submit request 2 weeks in advance\n\n- All expense reports must be submitted within 30 days of incurring the expense\n- Expenses submitted after 60 days may not be reimbursed\n- Submit through the expense p"
+        }
+      ],
+      "sources_used": [
+        "expense-policy",
+        "expense-policy",
+        "remote-work-policy",
+        "workplace-conduct-policy",
+        "equipment-policy"
+      ],
+      "tool_calls": [],
+      "source_count": 2,
+      "citation_mark_count": 5,
+      "groundedness": 0.944,
+      "partial_match": 1.0,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 9540,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    }
+  ]
+}

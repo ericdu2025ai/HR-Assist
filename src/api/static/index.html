@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Policy Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        :root {
+            --bg-0: #0a0e1a;
+            --bg-1: #0f1525;
+            --bg-2: #161d33;
+            --surface: rgba(22, 29, 51, 0.65);
+            --surface-hover: rgba(28, 36, 60, 0.8);
+            --border: rgba(99, 122, 188, 0.18);
+            --border-strong: rgba(99, 122, 188, 0.32);
+            --text-0: #f1f5fb;
+            --text-1: #b9c2d6;
+            --text-2: #7681a0;
+            --brand: #6366f1;
+            --brand-light: #818cf8;
+            --brand-glow: rgba(99, 102, 241, 0.45);
+            --accent: #22d3ee;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body { height: 100%; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-0);
+            color: var(--text-0);
+            overflow: hidden;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 15% 10%, rgba(99, 102, 241, 0.18) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 50% at 90% 90%, rgba(34, 211, 238, 0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 30% at 50% 50%, rgba(16, 185, 129, 0.05) 0%, transparent 70%);
+            z-index: -2;
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(99, 122, 188, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 122, 188, 0.04) 1px, transparent 1px);
+            background-size: 56px 56px;
+            z-index: -1;
+            mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 80%);
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(2%, -2%) scale(1.05); }
+        }
+
+        .app {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            height: 100vh;
+        }
+
+        /* ===== Sidebar ===== */
+        .sidebar {
+            background: linear-gradient(180deg, rgba(15, 21, 37, 0.85), rgba(10, 14, 26, 0.85));
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 24px 18px;
+            gap: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 4px;
+        }
+
+        .brand-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--brand), var(--accent));
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 8px 24px -8px var(--brand-glow);
+        }
+
+        .brand-text h1 {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .brand-text p {
+            font-size: 0.72rem;
+            color: var(--text-2);
+            margin-top: 2px;
+        }
+
+        .nav-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-2);
+            padding: 0 8px;
+            margin-bottom: 8px;
+        }
+
+        .nav-current {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(34, 211, 238, 0.08));
+            border: 1px solid var(--border-strong);
+            color: var(--text-0);
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        .nav-current svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+        /* ===== Main ===== */
+        .main {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 28px;
+            border-bottom: 1px solid var(--border);
+            background: rgba(10, 14, 26, 0.5);
+            backdrop-filter: blur(12px);
+            gap: 16px;
+        }
+
+        .topbar-left h2 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .topbar-left p {
+            font-size: 0.78rem;
+            color: var(--text-2);
+            margin-top: 2px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .employee-picker {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px 6px 12px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            font-size: 0.8rem;
+            color: var(--text-1);
+            transition: border-color 0.18s ease;
+        }
+
+        .employee-picker:focus-within {
+            border-color: var(--brand);
+        }
+
+        .employee-picker svg {
+            width: 14px;
+            height: 14px;
+            color: var(--text-2);
+            flex-shrink: 0;
+        }
+
+        .employee-picker select {
+            appearance: none;
+            background: transparent;
+            border: none;
+            color: var(--text-0);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 2px 22px 2px 0;
+            cursor: pointer;
+            outline: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%237681a0' stroke-width='2.5'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right center;
+        }
+
+        .employee-picker select option {
+            background: var(--bg-2);
+            color: var(--text-0);
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            font-size: 0.78rem;
+            color: var(--success);
+            font-weight: 500;
+            transition: all 0.18s ease;
+        }
+
+        .status.error {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.3);
+            color: var(--danger);
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 8px var(--success);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .status.error .status-dot { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* ===== Chat area ===== */
+        .chat {
+            flex: 1;
+            overflow-y: auto;
+            padding: 28px;
+            scroll-behavior: smooth;
+        }
+
+        .chat::-webkit-scrollbar { width: 8px; }
+        .chat::-webkit-scrollbar-track { background: transparent; }
+        .chat::-webkit-scrollbar-thumb {
+            background: var(--border-strong);
+            border-radius: 4px;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 48px 20px;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .welcome-mark {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--brand), var(--accent));
+            display: grid;
+            place-items: center;
+            box-shadow: 0 16px 48px -12px var(--brand-glow);
+        }
+
+        .welcome h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: var(--text-1);
+            font-size: 0.95rem;
+        }
+
+        /* Quick action row — compact chips, single row on desktop.
+           Each chip sends a pre-baked question the user can also click
+           to test the system without typing. */
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 24px;
+            max-width: 760px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .quick-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-1);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .quick-chip:hover {
+            border-color: var(--brand);
+            color: var(--brand-light);
+            background: rgba(99, 102, 241, 0.06);
+        }
+        .quick-chip-icon {
+            font-size: 0.95rem;
+            line-height: 1;
+        }
+
+        /* ===== Quick-dock (persistent chips in the bottom-left) ===== */
+        /* Always-visible row of common questions above the composer. The
+           user can prompt the agent one click without scrolling or
+           typing. The dock collapses to a small "Common" pill so it
+           doesn't permanently eat vertical space. */
+        .quick-dock {
+            flex-shrink: 0;
+            padding: 6px 28px 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: linear-gradient(180deg, transparent, var(--bg-0) 40%);
+        }
+        .quick-dock-stack {
+            display: flex;
+            flex: 1;
+            gap: 8px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
+            padding: 4px 2px 6px;
+            scroll-snap-type: x proximity;
+        }
+        .quick-dock-stack::-webkit-scrollbar { display: none; }
+        .quick-dock .chip {
+            flex-shrink: 0;
+            scroll-snap-align: start;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-1);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+        .quick-dock .chip:hover {
+            border-color: var(--brand);
+            color: var(--brand-light);
+            background: rgba(99, 102, 241, 0.06);
+            transform: translateY(-1px);
+        }
+        .quick-dock .chip-label {
+            font-size: 0.95rem;
+            line-height: 1;
+        }
+        .quick-dock .chip-toggle {
+            flex-shrink: 0;
+            align-self: center;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-2);
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+        .quick-dock .chip-toggle:hover {
+            color: var(--text-0);
+            border-color: var(--border-strong);
+        }
+        .quick-dock.collapsed .quick-dock-stack { display: none; }
+        .quick-dock.collapsed { padding-bottom: 8px; }
+        @media (max-width: 720px) {
+            .quick-dock { padding: 6px 16px 12px; }
+        }
+
+        /* ===== Messages ===== */
+        .msg {
+            display: flex;
+            gap: 14px;
+            max-width: 820px;
+            margin: 0 auto 24px;
+            animation: fadeUp 0.3s ease;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .msg.user { flex-direction: row-reverse; }
+
+        .msg-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .msg.user .msg-avatar {
+            background: linear-gradient(135deg, var(--brand), var(--brand-light));
+            color: white;
+        }
+
+        .msg.assistant .msg-avatar {
+            background: var(--bg-2);
+            border: 1px solid var(--border);
+            color: var(--accent);
+        }
+
+        .msg-body { flex: 1; min-width: 0; }
+
+        .msg-name {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-1);
+            margin-bottom: 6px;
+        }
+
+        .msg-bubble {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            color: var(--text-0);
+            font-size: 0.92rem;
+            line-height: 1.65;
+            word-break: break-word;
+        }
+
+        .msg.user .msg-bubble {
+            background: linear-gradient(135deg, var(--brand), var(--brand-dark, #4f46e5));
+            border-color: transparent;
+        }
+
+        .msg-bubble p { margin: 0; }
+        .msg-bubble p + p { margin-top: 10px; }
+
+        /* ===== Markdown rendering inside bubbles ===== */
+        .msg-bubble h1, .msg-bubble h2, .msg-bubble h3,
+        .msg-bubble h4, .msg-bubble h5, .msg-bubble h6 {
+            margin: 14px 0 6px;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+        .msg-bubble h1 { font-size: 1.15em; }
+        .msg-bubble h2 { font-size: 1.05em; }
+        .msg-bubble h3 { font-size: 0.98em; }
+        .msg-bubble h4, .msg-bubble h5, .msg-bubble h6 { font-size: 0.92em; }
+
+        .msg-bubble table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 10px 0;
+            font-size: 0.88em;
+        }
+        .msg-bubble th, .msg-bubble td {
+            padding: 7px 12px;
+            border: 1px solid var(--border-strong);
+            text-align: left;
+        }
+        .msg-bubble th {
+            background: rgba(99, 102, 241, 0.12);
+            font-weight: 600;
+            color: var(--text-0);
+        }
+        .msg-bubble tr:nth-child(even) td {
+            background: rgba(99, 102, 188, 0.06);
+        }
+
+        .msg-bubble code {
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 4px;
+            padding: 1px 5px;
+            font-size: 0.87em;
+            font-family: 'Fira Code', 'Courier New', monospace;
+        }
+        .msg-bubble pre {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .msg-bubble pre code {
+            background: none;
+            border: none;
+            padding: 0;
+            font-size: 0.85em;
+        }
+
+        .msg-bubble ul, .msg-bubble ol {
+            padding-left: 22px;
+            margin: 8px 0;
+        }
+        .msg-bubble li { margin: 3px 0; }
+
+        .msg-bubble strong { color: var(--text-0); font-weight: 600; }
+        .msg-bubble em { color: var(--text-1); }
+
+        .msg-bubble blockquote {
+            border-left: 3px solid var(--brand);
+            margin: 10px 0;
+            padding: 6px 14px;
+            background: rgba(99, 102, 241, 0.06);
+            border-radius: 0 6px 6px 0;
+            color: var(--text-1);
+        }
+
+        .msg-bubble a { color: var(--brand-light); text-decoration: underline; }
+        .msg-bubble hr { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+
+        .msg-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+            font-size: 0.76rem;
+        }
+
+        .meta-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            color: var(--brand-light);
+            font-weight: 500;
+        }
+
+        .meta-chip.cite {
+            background: rgba(34, 211, 238, 0.08);
+            border-color: rgba(34, 211, 238, 0.25);
+            color: var(--accent);
+        }
+
+        .meta-chip.tool {
+            background: rgba(245, 158, 11, 0.08);
+            border-color: rgba(245, 158, 11, 0.25);
+            color: var(--warning);
+        }
+
+        .chip-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            margin-left: 4px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            color: inherit;
+            font-size: 0.7rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        /* Tool chip is now clickable — hint it with a caret */
+        .meta-chip.tool.tool-chip-toggle { cursor: pointer; }
+        .meta-chip.tool.tool-chip-open { box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45); }
+
+        /* System-injected tool chips (orchestrator-issued, not LLM-issued):
+           distinguish them visually so evaluators can tell which tools the
+           model asked for vs. which the orchestrator pulled itself
+           (e.g. pre-loop policy retrieval, post-loop fallback). */
+        .meta-chip.tool.tool-chip-system {
+            background: rgba(56, 189, 248, 0.10);
+            border-color: rgba(56, 189, 248, 0.35);
+            color: #38bdf8;
+        }
+        .meta-chip.tool.tool-chip-system.tool-chip-open {
+            box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.55);
+        }
+
+        /* Mixed: same tool was called by both orchestrator and LLM. */
+        .meta-chip.tool.tool-chip-mixed {
+            background: rgba(168, 85, 247, 0.10);
+            border-color: rgba(168, 85, 247, 0.35);
+            color: #c084fc;
+        }
+        .meta-chip.tool.tool-chip-mixed.tool-chip-open {
+            box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.55);
+        }
+
+        .chip-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 4px;
+            padding: 1px 6px;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            line-height: 1;
+            text-transform: lowercase;
+        }
+        .chip-badge-sys {
+            background: rgba(56, 189, 248, 0.18);
+            color: #38bdf8;
+        }
+        .chip-badge-mixed {
+            background: rgba(168, 85, 247, 0.18);
+            color: #c084fc;
+        }
+        /* Expand panel rendered under a tool chip — arguments + result + latency.
+           Pure additive: closing it removes the panel and the original chip
+           is restored. No CSS dependency on the rest of the chat layout. */
+        .tool-detail {
+            margin: 8px 0 0 0;
+            padding: 10px 12px;
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            background: rgba(245, 158, 11, 0.04);
+            border-radius: 10px;
+            font-size: 0.78rem;
+            color: var(--text);
+            max-height: 360px;
+            overflow-y: auto;
+        }
+        .tool-detail-head {
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--warning);
+        }
+        .tool-detail-count {
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-left: 6px;
+        }
+        .tool-call-block {
+            margin: 8px 0;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .tool-call-block + .tool-call-block { margin-top: 8px; }
+        .tool-call-title {
+            font-weight: 600;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+        .tool-call-origin {
+            display: inline-flex;
+            align-items: center;
+            margin-left: 6px;
+            padding: 1px 6px;
+            border-radius: 999px;
+            font-size: 0.66rem;
+            font-weight: 700;
+            text-transform: lowercase;
+        }
+        .tool-call-origin-sys {
+            background: rgba(56, 189, 248, 0.18);
+            color: #38bdf8;
+        }
+        .tool-call-origin-llm {
+            background: rgba(245, 158, 11, 0.18);
+            color: var(--warning);
+        }
+        .tool-call-rag-role {
+            display: inline-flex;
+            align-items: center;
+            margin-left: 4px;
+            padding: 1px 6px;
+            border-radius: 999px;
+            font-size: 0.66rem;
+            font-weight: 600;
+            background: rgba(99, 102, 241, 0.18);
+            color: var(--brand-light);
+        }
+        .tool-call-note {
+            margin: 4px 0 6px 0;
+            color: var(--text-muted);
+            font-style: italic;
+            font-size: 0.76rem;
+        }
+        .tool-call-row {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+            margin-top: 4px;
+        }
+        .tool-call-label {
+            flex: 0 0 80px;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .tool-call-val { color: var(--text); }
+        .tool-call-fail { color: #f87171; }
+        .tool-call-json {
+            flex: 1;
+            margin: 0;
+            padding: 6px 8px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.25);
+            color: var(--text);
+            font-family: ui-monospace, "JetBrains Mono", "Fira Code", monospace;
+            font-size: 0.72rem;
+            line-height: 1.4;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        /* Reasoning trace panel — collapsed by default.
+           Renders only operational metadata (step name + key fields) so
+           no hidden chain-of-thought is exposed. See AI Architecture.pdf §4. */
+        .trace-panel {
+            margin-top: 10px;
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            background: rgba(99, 102, 241, 0.04);
+            border-radius: 10px;
+            font-size: 0.78rem;
+        }
+        .trace-panel > summary {
+            cursor: pointer;
+            padding: 8px 12px;
+            font-weight: 600;
+            color: var(--brand-light);
+            list-style: none;
+            user-select: none;
+        }
+        .trace-panel > summary::-webkit-details-marker { display: none; }
+        .trace-panel > summary::before {
+            content: '▸ ';
+            display: inline-block;
+            transition: transform 0.15s ease;
+        }
+        .trace-panel[open] > summary::before { content: '▾ '; }
+        .trace-count {
+            margin-left: 6px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+        .trace-list {
+            padding: 6px 12px 10px 12px;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+        .trace-step {
+            display: grid;
+            grid-template-columns: 24px 140px auto;
+            grid-column-gap: 8px;
+            padding: 4px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+        }
+        .trace-num { color: var(--text-muted); font-size: 0.72rem; }
+        .trace-name { color: var(--brand-light); font-weight: 600; font-size: 0.74rem; }
+        .trace-ts { color: var(--text-muted); font-size: 0.7rem; align-self: center; }
+        .trace-body {
+            grid-column: 1 / -1;
+            padding: 2px 0 4px 32px;
+            color: var(--text);
+            font-size: 0.74rem;
+            font-family: ui-monospace, "JetBrains Mono", "Fira Code", monospace;
+            word-break: break-word;
+        }
+        .trace-tool { color: var(--warning); font-weight: 600; }
+        .trace-args { color: var(--text); opacity: 0.9; }
+        .trace-lat { color: var(--text-muted); margin-left: 6px; }
+        .trace-fail { color: #f87171; margin-left: 6px; font-weight: 700; }
+        .trace-rag-role {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 1px 6px;
+            border-radius: 4px;
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .trace-note {
+            margin-top: 4px;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            font-style: italic;
+        }
+
+        /* ---- Trace origin grouping (LLM-issued vs system-injected) ----
+           The trace is shown to evaluators as proof that the agent did
+           the right thing without cheating. Group headers separate the
+           three sources of action so the narrative is unambiguous. */
+        .trace-group {
+            margin: 8px 0 2px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            font-family: inherit;
+        }
+        .trace-group-llm {
+            background: rgba(99, 102, 241, 0.12);
+            color: #a5b4fc;
+            border-left: 3px solid #6366f1;
+        }
+        .trace-group-system {
+            background: rgba(245, 158, 11, 0.10);
+            color: #fcd34d;
+            border-left: 3px solid #f59e0b;
+        }
+        .trace-group-short_circuit {
+            background: rgba(248, 113, 113, 0.10);
+            color: #fca5a5;
+            border-left: 3px solid #ef4444;
+        }
+        .trace-step.origin-system .trace-name { color: #fcd34d; }
+        .trace-step.origin-system .trace-body  { color: #fde68a; }
+        .trace-step.origin-short_circuit .trace-name { color: #fca5a5; }
+        .trace-step.origin-short_circuit .trace-body  { color: #fecaca; }
+        .trace-origin-tag {
+            display: inline-block;
+            margin-right: 6px;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            vertical-align: 1px;
+        }
+        .trace-origin-tag.llm {
+            background: rgba(99, 102, 241, 0.18);
+            color: #c7d2fe;
+        }
+        .trace-origin-tag.system {
+            background: rgba(245, 158, 11, 0.18);
+            color: #fde68a;
+        }
+        .trace-origin-tag.short_circuit {
+            background: rgba(239, 68, 68, 0.18);
+            color: #fecaca;
+        }
+        .trace-guard-detail {
+            grid-column: 1 / -1;
+            padding: 4px 0 6px 32px;
+            color: var(--text);
+            font-size: 0.72rem;
+            font-family: ui-monospace, "JetBrains Mono", "Fira Code", monospace;
+            opacity: 0.9;
+        }
+        .trace-guard-detail .label {
+            color: var(--text-muted);
+            margin-right: 4px;
+        }
+        .trace-guard-detail code {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+
+        .hint-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg, var(--brand), var(--brand-light));
+            color: white;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px -4px var(--brand-glow);
+            transition: transform 0.18s ease;
+        }
+
+        .hint-cta:hover { transform: translateY(-1px); }
+
+        .hint-cta.secondary {
+            background: transparent;
+            color: var(--text-0);
+            border: 1px solid var(--border-strong);
+            box-shadow: none;
+            margin-left: 8px;
+        }
+        .hint-cta.secondary:hover:not(:disabled) {
+            background: var(--surface-hover);
+            border-color: var(--brand);
+        }
+        .hint-cta:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .hint-cta .resend-icon {
+            display: inline-block;
+            transition: transform 0.4s ease;
+        }
+        .hint-cta.spinning .resend-icon {
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Floating Resend pill that appears anchored to the topbar
+           employee picker when the user picks an employee via the
+           dropdown while a pending query is awaiting resend. */
+        .resend-pill {
+            position: fixed;
+            top: 64px;
+            right: 220px;
+            z-index: 1050;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--brand), var(--brand-light));
+            color: white;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 8px 24px -8px var(--brand-glow);
+            animation: pill-in 0.22s ease-out;
+        }
+        .resend-pill:hover { transform: translateY(-1px); }
+        @keyframes pill-in {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .typing {
+            display: inline-flex;
+            gap: 4px;
+            padding: 4px 0;
+        }
+
+        .typing span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--text-2);
+            animation: bounce 1.4s ease-in-out infinite;
+        }
+
+        .typing span:nth-child(2) { animation-delay: 0.16s; }
+        .typing span:nth-child(3) { animation-delay: 0.32s; }
+
+        @keyframes bounce {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-6px); opacity: 1; }
+        }
+
+        /* ===== Input ===== */
+        .composer {
+            padding: 16px 28px 24px;
+            background: linear-gradient(180deg, transparent, var(--bg-0) 30%);
+        }
+
+        .composer-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 12px;
+            display: flex;
+            gap: 10px;
+            align-items: end;
+            transition: border-color 0.2s ease;
+        }
+
+        .composer-inner:focus-within {
+            border-color: var(--brand);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .composer textarea {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-0);
+            font-family: inherit;
+            font-size: 0.92rem;
+            resize: none;
+            max-height: 140px;
+            min-height: 24px;
+            line-height: 1.5;
+            padding: 4px 6px;
+        }
+
+        .composer textarea::placeholder { color: var(--text-2); }
+
+        .composer-actions { display: flex; gap: 6px; align-items: center; }
+
+        .send-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg, var(--brand), var(--brand-light));
+            color: white;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: all 0.18s ease;
+            box-shadow: 0 4px 12px -4px var(--brand-glow);
+        }
+
+        .send-btn:hover:not(:disabled) { transform: translateY(-1px); }
+        .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .composer-hint {
+            text-align: center;
+            font-size: 0.72rem;
+            color: var(--text-2);
+            margin-top: 10px;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 880px) {
+            .app { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+            .topbar { padding: 14px 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">HR</div>
+                <div class="brand-text">
+                    <h1>Policy Assistant</h1>
+                    <p>HR Automation</p>
+                </div>
+            </div>
+
+            <div>
+                <div class="nav-label">Current</div>
+                <div class="nav-current">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    Conversation
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <h2>Conversation</h2>
+                    <p>Powered by MCP protocol and RAG retrieval</p>
+                </div>
+                <div class="topbar-right">
+                    <label class="employee-picker" for="employee-select" title="Select employee identity (for profile/PTO/benefits queries)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <select id="employee-select">
+                            <option value="">No employee selected</option>
+                        </select>
+                    </label>
+                    <div class="status" id="status" style="cursor:pointer;" title="Click to view MCP tools">
+                        <span class="status-dot"></span>
+                        <span id="status-text">Connecting...</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="chat" id="chat">
+                <div class="welcome" id="welcome">
+                    <div class="welcome-mark">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+                    <h3>Hi, I'm your HR Assistant</h3>
+                    <p>I can help you look up employee info, PTO balances, benefits policies, or draft HR emails and tickets.</p>
+
+                    <div class="quick-actions" aria-label="Quick actions">
+                        <button class="quick-chip" data-prompt="How many PTO days do I have left this year?">
+                            <span class="quick-chip-icon" aria-hidden="true">🏖️</span> PTO balance
+                        </button>
+                        <button class="quick-chip" data-prompt="Show me details for employee EMP001">
+                            <span class="quick-chip-icon" aria-hidden="true">👤</span> My profile
+                        </button>
+                        <button class="quick-chip" data-prompt="What does my benefits plan include?">
+                            <span class="quick-chip-icon" aria-hidden="true">💼</span> Benefits
+                        </button>
+                        <button class="quick-chip" data-prompt="What is the process for applying for remote work?">
+                            <span class="quick-chip-icon" aria-hidden="true">🏠</span> Remote work
+                        </button>
+                        <button class="quick-chip" data-prompt="Draft a sick leave request email for 2 days">
+                            <span class="quick-chip-icon" aria-hidden="true">✉️</span> Draft sick leave email
+                        </button>
+                        <button class="quick-chip" data-prompt="How do I file an HR ticket for a workplace issue?">
+                            <span class="quick-chip-icon" aria-hidden="true">🎫</span> File HR ticket
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Persistent dock of common questions, docked above the
+                 composer. Same data-prompt plumbing as the welcome
+                 chips, so the existing click handler fires. The
+                 collapse toggle hangs on the right side of the dock. -->
+            <div class="quick-dock" id="quick-dock" aria-label="Common questions">
+                <div class="quick-dock-stack" role="toolbar" aria-label="Common questions">
+                    <button class="chip" data-prompt="How many PTO days do I have left this year?">
+                        <span class="chip-label" aria-hidden="true">🏖️</span> PTO balance
+                    </button>
+                    <button class="chip" data-prompt="Show me details for employee EMP001">
+                        <span class="chip-label" aria-hidden="true">👤</span> My profile
+                    </button>
+                    <button class="chip" data-prompt="What does my benefits plan include?">
+                        <span class="chip-label" aria-hidden="true">💼</span> Benefits
+                    </button>
+                    <button class="chip" data-prompt="What is the process for applying for remote work?">
+                        <span class="chip-label" aria-hidden="true">🏠</span> Remote work
+                    </button>
+                    <button class="chip" data-prompt="Draft a sick leave request email for 2 days">
+                        <span class="chip-label" aria-hidden="true">✉️</span> Draft sick leave email
+                    </button>
+                    <button class="chip" data-prompt="How do I file an HR ticket for a workplace issue?">
+                        <span class="chip-label" aria-hidden="true">🎫</span> File HR ticket
+                    </button>
+                    <button class="chip" data-prompt="Is the latest open enrollment still on?">
+                        <span class="chip-label" aria-hidden="true">📅</span> Open enrollment
+                    </button>
+                    <button class="chip" data-prompt="Check whether working from another country for 1 month is compliant">
+                        <span class="chip-label" aria-hidden="true">🛡️</span> Compliance check
+                    </button>
+                </div>
+                <button class="chip-toggle" id="quick-dock-toggle" type="button"
+                        aria-expanded="true" title="Hide common questions">
+                    <span id="quick-dock-toggle-label">Hide</span>
+                </button>
+            </div>
+
+            <div class="composer">
+                <div class="composer-inner">
+                    <textarea id="input" placeholder="Ask me anything about HR policies, PTO, benefits, or remote work..." rows="1"></textarea>
+                    <div class="composer-actions">
+                        <button class="send-btn" id="send" title="Send (Enter)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="composer-hint">Press Enter to send · Shift+Enter for new line</div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const chatEl = document.getElementById('chat');
+        const inputEl = document.getElementById('input');
+        const sendBtn = document.getElementById('send');
+        const statusEl = document.getElementById('status');
+        const statusTextEl = document.getElementById('status-text');
+        const welcomeEl = document.getElementById('welcome');
+        const employeeSelect = document.getElementById('employee-select');
+
+        const sessionId = 'sess-' + Math.random().toString(36).slice(2, 10);
+        // In-memory conversation history for this session
+        const conversationHistory = [];
+
+        // Persisted employee selection
+        const EMPLOYEE_KEY = 'hrqa.employee_id';
+        let selectedEmployeeId = sessionStorage.getItem(EMPLOYEE_KEY) || '';
+        let employeeMap = {};
+
+        // Pending resend: when the user asks a personal/compliance query
+        // without picking an employee, the client short-circuits with a
+        // "Select Employee" hint. We stash the original query here so
+        // the user can re-send it with one click after they pick
+        // (instead of having to retype the whole question).
+        let pendingResendQuery = '';
+        let resendInFlight = false;
+
+        // ---- Status indicator (real health probe) ----
+        // The chat UI status reflects MCP reachability (the user-facing
+        // "what works right now" answer), not just liveness. We probe
+        // both endpoints so the indicator degrades cleanly across the
+        // cold-start window:
+        //
+        //   - `/health` is the liveness probe (200 once the worker is
+        //     listening). It does NOT touch MCP, so it stays green even
+        //     while heavy init is running in the background.
+        //   - `/mcp/status` is the MCP reachability probe. It returns
+        //     `connected: true` + `tools_count: 8` once the MCP
+        //     subprocess is up.
+        //
+        // The old version of this code read `mcp_connected` from
+        // `/health` and got undefined, which fell through to the
+        // "Partially ready" label. See docs/CHALLENGES.md §31.
+        function setStatus(text, ok = true) {
+            statusTextEl.textContent = text;
+            statusEl.classList.toggle('error', !ok);
+        }
+
+        async function probeHealth() {
+            try {
+                const hr = await fetch('/health');
+                if (!hr.ok) throw new Error('HTTP ' + hr.status);
+                const h = await hr.json();
+                if (h.status !== 'healthy') {
+                    setStatus('Status error', false);
+                    return;
+                }
+            } catch (e) {
+                setStatus('Connection error', false);
+                return;
+            }
+
+            try {
+                const mr = await fetch('/mcp/status');
+                const m = await mr.json();
+                if (m.connected) {
+                    const tools = m.tools_count ? ` · ${m.tools_count} tools` : '';
+                    setStatus(`MCP connected${tools}`, true);
+                } else if (m.error) {
+                    setStatus(`Initializing… (${m.error})`, true);
+                } else {
+                    setStatus('Initializing…', true);
+                }
+            } catch (e) {
+                // MCP not yet bound — heavy init still running.
+                setStatus('Initializing…', true);
+            }
+        }
+
+        probeHealth();
+        setInterval(probeHealth, 30000);
+
+        // ---- MCP Tools modal ----
+        function showToolsModal(tools) {
+            const existing = document.getElementById('tools-modal');
+            if (existing) existing.remove();
+
+            const overlay = document.createElement('div');
+            overlay.id = 'tools-modal';
+            overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;';
+
+            const panel = document.createElement('div');
+            panel.style.cssText = 'background:var(--bg-2);border:1px solid var(--border);border-radius:16px;max-width:560px;width:100%;max-height:80vh;display:flex;flex-direction:column;overflow:hidden;';
+
+            const listHtml = tools.map(t =>
+                '<div style="padding:10px 16px;border-bottom:1px solid var(--border);">' +
+                    '<div style="font-size:0.85rem;font-weight:600;color:var(--brand-light);margin-bottom:2px;">' + escapeHtml(t.name) + '</div>' +
+                    '<div style="font-size:0.75rem;color:var(--text-2);">' + escapeHtml(t.description || 'No description') + '</div>' +
+                '</div>'
+            ).join('');
+
+            panel.innerHTML =
+                '<div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);">' +
+                    '<h3 style="font-size:1rem;font-weight:600;color:var(--text-0);">MCP Tools (' + tools.length + ')</h3>' +
+                    '<button style="background:transparent;border:none;color:var(--text-2);cursor:pointer;font-size:1.2rem;padding:4px 8px;border-radius:6px;">✕</button>' +
+                '</div>' +
+                '<div style="flex:1;overflow-y:auto;">' + listHtml + '</div>';
+
+            overlay.appendChild(panel);
+            document.body.appendChild(overlay);
+
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) overlay.remove();
+            });
+            panel.querySelector('button').addEventListener('click', () => overlay.remove());
+        }
+
+        // Wire up status chip click
+        document.getElementById('status').addEventListener('click', async () => {
+            try {
+                const r = await fetch('/mcp/status');
+                if (!r.ok) return;
+                const d = await r.json();
+                const tools = d.tools || [];
+                if (tools.length > 0) {
+                    showToolsModal(tools);
+                }
+            } catch (e) {
+                console.warn('Could not load MCP tools', e);
+            }
+        });
+
+        // ---- Employee picker ----
+        async function loadEmployees() {
+            try {
+                const r = await fetch('/employees');
+                if (!r.ok) return;
+                const data = await r.json();
+                const list = data.employees || [];
+                for (const emp of list) {
+                    employeeMap[emp.employee_id] = emp.name;
+                    const opt = document.createElement('option');
+                    opt.value = emp.employee_id;
+                    opt.textContent = `${emp.name} (${emp.employee_id})`;
+                    employeeSelect.appendChild(opt);
+                }
+                if (selectedEmployeeId && list.some(e => e.employee_id === selectedEmployeeId)) {
+                    employeeSelect.value = selectedEmployeeId;
+                } else {
+                    selectedEmployeeId = '';
+                    sessionStorage.removeItem(EMPLOYEE_KEY);
+                }
+            } catch (e) {
+                // Fall back to manual entry of EMP IDs
+                console.warn('Failed to load employee list', e);
+            }
+        }
+
+        employeeSelect.addEventListener('change', () => {
+            selectedEmployeeId = employeeSelect.value;
+            if (selectedEmployeeId) {
+                sessionStorage.setItem(EMPLOYEE_KEY, selectedEmployeeId);
+                // If the user just picked an employee while a Resend
+                // hint is waiting, enable the button + floating pill.
+                syncResendButtons();
+            } else {
+                sessionStorage.removeItem(EMPLOYEE_KEY);
+            }
+        });
+
+        loadEmployees();
+
+        // ---- Welcome / messages ----
+        let welcomeHidden = false;
+        function hideWelcome() {
+            if (!welcomeHidden && welcomeEl) {
+                welcomeEl.remove();
+                welcomeHidden = true;
+            }
+        }
+
+        inputEl.addEventListener('input', () => {
+            inputEl.style.height = 'auto';
+            inputEl.style.height = Math.min(inputEl.scrollHeight, 140) + 'px';
+        });
+
+        inputEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                send();
+            }
+        });
+
+        sendBtn.addEventListener('click', send);
+
+        document.querySelectorAll('[data-prompt]').forEach(el => {
+            el.addEventListener('click', () => {
+                let prompt = el.dataset.prompt;
+                // Replace placeholder employee IDs with the selected employee
+                if (selectedEmployeeId) {
+                    prompt = prompt.replace(/\bEMP\d{3}\b/gi, selectedEmployeeId);
+                }
+                inputEl.value = prompt;
+                inputEl.focus();
+                send();
+            });
+        });
+
+        function escapeHtml(s) {
+            return String(s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatContent(text) {
+            if (typeof marked !== 'undefined') {
+                // Render markdown to HTML (handles tables, lists, bold, etc.)
+                return marked.parse(text || '', { breaks: true, gfm: true });
+            }
+            // Fallback: escape HTML, preserve newlines
+            return escapeHtml(text).replace(/(?:\r\n|\r|\n)/g, '<br>');
+        }
+
+        function formatToolName(name) {
+            return String(name).replace(/_/g, ' ');
+        }
+
+        // Group citations by source file. Returns deduplicated entries
+        // preserving first-seen order. Each entry: { documentId, filename, section, count, snippets[] }
+        function groupCitations(citations) {
+            const seen = new Map();
+            const order = [];
+
+            for (const c of citations) {
+                const documentId = c.document_id || '';
+                const filename = c.filename || documentId || 'unknown';
+                // Use the primary heading (first section) as the section reference
+                const rawHeading = c.heading || '';
+                const section = rawHeading.split(' / ')[0].trim() || 'General';
+                const key = (filename + '|' + section).toLowerCase();
+
+                if (seen.has(key)) {
+                    const entry = seen.get(key);
+                    entry.count++;
+                    if (c.snippet && entry.snippets.length < 2) {
+                        entry.snippets.push(c.snippet);
+                    }
+                } else {
+                    const entry = {
+                        key,
+                        documentId: documentId,
+                        filename: filename,
+                        section: section,
+                        count: 1,
+                        snippets: c.snippet ? [c.snippet] : [],
+                    };
+                    seen.set(key, entry);
+                    order.push(entry);
+                }
+            }
+            return order;
+        }
+
+        // Group tool calls by tool name, preserve first-seen order.
+        // Group tool calls by tool name (preserves order of first appearance).
+        // Returns: [{ tool, count, calls: [original entry, ...] }, ...]
+        // Each original entry keeps `arguments`, `result`, `success`,
+        // `latency_ms`, `mcp_call` so the UI can expand it on click.
+        function groupToolCalls(toolCalls) {
+            const seen = new Map();
+            const order = [];
+
+            for (const tc of toolCalls) {
+                const name = tc.tool || 'unknown';
+                if (seen.has(name)) {
+                    const entry = seen.get(name);
+                    entry.count++;
+                    entry.calls.push(tc);
+                    const o = tc.origin || 'llm_issued';
+                    if (o === 'system_injected') {
+                        entry.system_injected_count =
+                            (entry.system_injected_count || 0) + 1;
+                    }
+                } else {
+                    const o = tc.origin || 'llm_issued';
+                    const entry = {
+                        tool: name,
+                        count: 1,
+                        calls: [tc],
+                        system_injected_count: o === 'system_injected' ? 1 : 0,
+                        origins: [o],
+                    };
+                    seen.set(name, entry);
+                    order.push(entry);
+                }
+            }
+            return order;
+        }
+
+        // Detects queries that need a specific employee identity to answer
+        // (own PTO, benefits, profile, payroll). Generic policy questions
+        // like "what is the PTO policy" are NOT intercepted.
+        function requiresEmployee(text) {
+            if (!text) return false;
+            // Explicit other-employee lookup → identity known via EMP ID
+            if (/\bEMP\d{3}\b/i.test(text)) return false;
+            const lowered = text.toLowerCase();
+            const personalKeywords = [
+                'my PTO', 'my vacation', 'my leave', 'my benefits',
+                'can i take', 'do i have', 'am i eligible', 'my balance',
+                'my sick', 'my personal', 'my annual',
+                'what is my', 'how many days do i', 'when can i',
+            ];
+            return personalKeywords.some(k => lowered.includes(k));
+        }
+
+        // Render a guided prompt asking the user to pick an employee.
+        // The trailing "Resend" button stays disabled until the user
+        // picks an employee from the dropdown or the picker overlay;
+        // once an employee is selected, the button enables so the user
+        // can re-fire the original query without retyping.
+        function appendEmployeeRequiredHint(query) {
+            hideWelcome();
+            const wrap = document.createElement('div');
+            wrap.className = 'msg assistant';
+            wrap.innerHTML =
+                '<div class="msg-avatar">AI</div>' +
+                '<div class="msg-body">' +
+                    '<div class="msg-name">HR Assistant</div>' +
+                    '<div class="msg-bubble">' +
+                        '<p>This question requires employee identity to look up personal data.</p>' +
+                        '<p style="margin-top:8px;color:var(--text-2);font-size:0.85rem;">Please select your employee in the top-right picker, then re-send your question.</p>' +
+                        '<button class="hint-cta" id="open-picker-hint">Select Employee</button>' +
+                        '<button class="hint-cta secondary" id="resend-hint" disabled title="Pick an employee first">' +
+                            '<span class="resend-icon">↻</span> Resend' +
+                        '</button>' +
+                    '</div>' +
+                '</div>';
+            chatEl.appendChild(wrap);
+            chatEl.scrollTop = chatEl.scrollHeight;
+
+            const pickerBtn = document.getElementById('open-picker-hint');
+            if (pickerBtn) {
+                pickerBtn.addEventListener('click', () => {
+                    // Native <select> dropdowns cannot be programmatically opened
+                    // by scripts in any modern browser. Instead, show our own
+                    // employee picker popover anchored to the topbar picker.
+                    openEmployeePicker();
+                });
+            }
+            const resendBtn = document.getElementById('resend-hint');
+            if (resendBtn) {
+                resendBtn.addEventListener('click', () => resendPendingQuery());
+            }
+            // Stash the query in module scope so the change handler
+            // below can hand it to the resend function.
+            pendingResendQuery = query || '';
+            syncResendButtons();
+        }
+
+        // Enable / disable every Resend button in the chat depending on
+        // whether an employee is now selected. Called whenever the user
+        // picks an employee via the topbar dropdown OR the overlay.
+        function syncResendButtons() {
+            const enabled = Boolean(selectedEmployeeId) && Boolean(pendingResendQuery);
+            document.querySelectorAll('.resend-hint, #resend-hint').forEach(btn => {
+                btn.disabled = !enabled;
+                btn.title = enabled
+                    ? 'Resend as ' + (employeeMap[selectedEmployeeId] || selectedEmployeeId)
+                    : 'Pick an employee first';
+            });
+            // Animate the floating pill if we still have a pending query.
+            updateResendPill();
+        }
+
+        const REMOVE_PILL_DELAY_MS = 6000;
+        let resendPillTimer = null;
+
+        function updateResendPill() {
+            const existing = document.getElementById('resend-pill');
+            if (!pendingResendQuery) {
+                if (existing) existing.remove();
+                return;
+            }
+            if (existing) return;
+
+            const pill = document.createElement('button');
+            pill.id = 'resend-pill';
+            pill.className = 'resend-pill';
+            pill.title = 'Resend your last question';
+            pill.innerHTML = '<span class="resend-icon">↻</span> Resend last question';
+            pill.addEventListener('click', () => resendPendingQuery());
+            document.body.appendChild(pill);
+
+            // Auto-dismiss the pill if the user takes no action.
+            if (resendPillTimer) clearTimeout(resendPillTimer);
+            resendPillTimer = setTimeout(() => {
+                const p = document.getElementById('resend-pill');
+                if (p) p.remove();
+            }, REMOVE_PILL_DELAY_MS);
+        }
+
+        // Re-fire the original query with the now-selected employee.
+        // We bypass the `send()` flow (no extra user bubble needed) and
+        // call the backend directly, then append the result under the
+        // existing hint bubble.
+        async function resendPendingQuery() {
+            if (resendInFlight) return;
+            if (!pendingResendQuery) return;
+            if (!selectedEmployeeId) {
+                // Race: user clicked faster than the select change.
+                openEmployeePicker();
+                return;
+            }
+            const text = pendingResendQuery;
+            // Clear pending state so subsequent unrelated messages do
+            // not accidentally re-fire.
+            pendingResendQuery = '';
+            const pill = document.getElementById('resend-pill');
+            if (pill) pill.remove();
+            syncResendButtons();
+
+            // Drop the user message into the chat (so the conversation
+            // history stays coherent) and dispatch through `send()` so
+            // the regular flow handles typing indicator, history, etc.
+            inputEl.value = text;
+            const btn = document.querySelector('#resend-hint');
+            if (btn) {
+                btn.classList.add('spinning');
+                btn.disabled = true;
+            }
+            resendInFlight = true;
+            try {
+                await send();
+            } finally {
+                resendInFlight = false;
+                const btn2 = document.querySelector('#resend-hint');
+                if (btn2) {
+                    btn2.classList.remove('spinning');
+                    btn2.disabled = true;
+                }
+            }
+        }
+
+        // Attach a Resend CTA to the most recent assistant bubble —
+        // used when the backend short-circuits via the server-side
+        // safety net (the client-side filter didn't catch it).
+        function appendResendCtaToLastBubble() {
+            const bubbles = chatEl.querySelectorAll('.msg.assistant .msg-bubble');
+            const last = bubbles[bubbles.length - 1];
+            if (!last) return;
+            // Avoid duplicating the CTA if it's already there.
+            if (last.querySelector('#resend-hint')) return;
+            const cta = document.createElement('div');
+            cta.style.marginTop = '12px';
+            cta.innerHTML =
+                '<button class="hint-cta secondary" id="resend-hint" disabled title="Pick an employee first">' +
+                    '<span class="resend-icon">↻</span> Resend' +
+                '</button>';
+            last.appendChild(cta);
+            const btn = cta.querySelector('#resend-hint');
+            btn.addEventListener('click', () => resendPendingQuery());
+            syncResendButtons();
+        }
+
+        // Custom employee picker overlay. Native <select> dropdowns are
+        // intentionally protected against programmatic opening; this gives
+        // users a real clickable list without relying on browser quirks.
+        function openEmployeePicker() {
+            // Make sure the employee list has been fetched at least once.
+            if (employeeSelect.options.length <= 1) {
+                loadEmployees().then(() => {
+                    if (employeeSelect.options.length > 1) {
+                        openEmployeePicker();
+                    }
+                });
+                return;
+            }
+
+            // Remove any existing overlay.
+            const existing = document.getElementById('emp-picker-overlay');
+            if (existing) existing.remove();
+
+            const overlay = document.createElement('div');
+            overlay.id = 'emp-picker-overlay';
+            overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1100;display:flex;align-items:flex-start;justify-content:flex-end;padding:18px;';
+
+            const panel = document.createElement('div');
+            panel.style.cssText = 'background:var(--bg-2);border:1px solid var(--border-strong);border-radius:14px;width:340px;max-height:70vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 16px 48px -16px var(--brand-glow);margin-top:8px;';
+
+            const items = Array.from(employeeSelect.options)
+                .filter(o => o.value)
+                .map(o => ({
+                    id: o.value,
+                    name: o.textContent
+                }));
+
+            const header =
+                '<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border);">' +
+                    '<div style="font-size:0.92rem;font-weight:600;color:var(--text-0);">Select Employee</div>' +
+                    '<button id="emp-picker-close" style="background:transparent;border:none;color:var(--text-2);cursor:pointer;font-size:1.1rem;padding:4px 8px;border-radius:6px;">✕</button>' +
+                '</div>';
+
+            const list =
+                '<div style="flex:1;overflow-y:auto;padding:6px;">' +
+                items.map(e =>
+                    '<button data-emp-id="' + escapeHtml(e.id) + '" class="emp-picker-item" style="' +
+                    'display:flex;align-items:center;gap:10px;width:100%;text-align:left;' +
+                    'background:' + (e.id === selectedEmployeeId ? 'rgba(99,102,241,0.18)' : 'transparent') + ';' +
+                    'border:1px solid ' + (e.id === selectedEmployeeId ? 'var(--brand)' : 'transparent') + ';' +
+                    'color:var(--text-0);padding:10px 12px;margin:2px 0;border-radius:10px;cursor:pointer;font-family:inherit;font-size:0.85rem;' +
+                    'transition:background 0.15s ease;">' +
+                        '<span style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:white;font-size:0.72rem;font-weight:700;flex-shrink:0;">' +
+                            escapeHtml(e.id.replace('EMP', '')) +
+                        '</span>' +
+                        '<span style="flex:1;">' + escapeHtml(e.name) + '</span>' +
+                    '</button>'
+                ).join('') +
+                '</div>';
+
+            const footer =
+                '<div style="padding:10px 16px;border-top:1px solid var(--border);font-size:0.72rem;color:var(--text-2);">' +
+                    (items.length + ' employees · click one to select') +
+                '</div>';
+
+            panel.innerHTML = header + list + footer;
+            overlay.appendChild(panel);
+            document.body.appendChild(overlay);
+
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) overlay.remove();
+            });
+            document.getElementById('emp-picker-close').addEventListener('click', () => overlay.remove());
+
+            panel.querySelectorAll('.emp-picker-item').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.empId;
+                    employeeSelect.value = id;
+                    employeeSelect.dispatchEvent(new Event('change'));
+                    overlay.remove();
+                });
+                btn.addEventListener('mouseenter', () => {
+                    if (btn.dataset.empId !== selectedEmployeeId) {
+                        btn.style.background = 'var(--surface-hover)';
+                    }
+                });
+                btn.addEventListener('mouseleave', () => {
+                    if (btn.dataset.empId !== selectedEmployeeId) {
+                        btn.style.background = 'transparent';
+                    }
+                });
+            });
+        }
+
+        // Open a policy document in the viewer modal, optionally focused on a section.
+        async function openPolicyViewer(filename, title, opts) {
+            opts = opts || {};
+            try {
+                let data;
+                if (opts.documentId && opts.section) {
+                    const params = new URLSearchParams({
+                        document_id: opts.documentId,
+                        section: opts.section,
+                    });
+                    const resp = await fetch('/policy/section?' + params.toString());
+                    if (!resp.ok) {
+                        // Fallback to plain policy view
+                        const fb = await fetch('/policy/' + encodeURIComponent(filename));
+                        if (!fb.ok) return;
+                        data = await fb.json();
+                        showPolicyModal(data.title, data.content, data.html, null);
+                        return;
+                    }
+                    data = await resp.json();
+                    showPolicyModal(
+                        data.title + ' — ' + opts.section,
+                        data.section_content,
+                        data.full_html,
+                        { highlight: opts.section, fullDocument: data }
+                    );
+                } else {
+                    const resp = await fetch('/policy/' + encodeURIComponent(filename));
+                    if (!resp.ok) return;
+                    data = await resp.json();
+                    showPolicyModal(data.title, data.content, data.html, null);
+                }
+            } catch (e) {
+                console.error('Failed to load policy:', e);
+            }
+        }
+
+        // Policy viewer modal
+        // opts.highlight: string to highlight in the rendered HTML
+        // opts.fullDocument: when present, show the full document with a "back to section" link
+        function showPolicyModal(title, rawContent, htmlContent, opts) {
+            opts = opts || {};
+            // Remove existing modal
+            const existing = document.getElementById('policy-modal');
+            if (existing) existing.remove();
+
+            const overlay = document.createElement('div');
+            overlay.id = 'policy-modal';
+            overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;';
+
+            const panel = document.createElement('div');
+            panel.style.cssText = 'background:var(--bg-2);border:1px solid var(--border);border-radius:16px;max-width:760px;width:100%;max-height:85vh;display:flex;flex-direction:column;overflow:hidden;';
+
+            const subtitle = opts.highlight
+                ? '<div style="font-size:0.78rem;color:var(--brand-light);margin-top:4px;">Section: ' + escapeHtml(opts.highlight) + '</div>'
+                : '';
+            const fullDocLink = opts.fullDocument
+                ? '<button id="modal-show-full" style="background:transparent;border:1px solid var(--border);color:var(--text-1);padding:4px 10px;border-radius:6px;cursor:pointer;font-size:0.75rem;font-family:inherit;">View full document</button>'
+                : '';
+
+            panel.innerHTML =
+                '<div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);gap:10px;">' +
+                    '<div>' +
+                        '<h3 id="modal-title" style="font-size:1rem;font-weight:600;color:var(--text-0);margin:0;">' + escapeHtml(title) + '</h3>' +
+                        subtitle +
+                    '</div>' +
+                    '<div style="display:flex;gap:8px;align-items:center;">' +
+                        fullDocLink +
+                        '<button id="modal-close" style="background:transparent;border:none;color:var(--text-2);cursor:pointer;font-size:1.2rem;padding:4px 8px;border-radius:6px;">✕</button>' +
+                    '</div>' +
+                '</div>' +
+                '<div id="modal-content" style="flex:1;overflow-y:auto;padding:20px;font-size:0.9rem;line-height:1.7;color:var(--text-1);"></div>';
+
+            overlay.appendChild(panel);
+            document.body.appendChild(overlay);
+
+            const contentEl = document.getElementById('modal-content');
+            if (opts.fullDocument) {
+                // Show the full document HTML so the user can scroll to the section.
+                contentEl.innerHTML = opts.fullDocument.full_html;
+                // Highlight the section heading and scroll to it.
+                if (opts.highlight) {
+                    const headingHtml = '<mark class="section-highlight" style="background:rgba(99,102,241,0.25);color:inherit;padding:2px 6px;border-radius:4px;border-bottom:2px solid var(--brand);">' + escapeHtml(opts.highlight) + '</mark>';
+                    // Best-effort: scan heading elements and wrap the matching text.
+                    const headings = contentEl.querySelectorAll('h1,h2,h3,h4,h5,h6');
+                    let highlighted = false;
+                    const target = opts.highlight.toLowerCase();
+                    for (const h of headings) {
+                        const text = h.textContent.trim().toLowerCase();
+                        if (text === target || (target.length > 4 && text.includes(target))) {
+                            h.innerHTML = headingHtml;
+                            h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            highlighted = true;
+                            break;
+                        }
+                    }
+                    if (!highlighted) {
+                        // No heading matched; just scroll to top.
+                        contentEl.scrollTop = 0;
+                    }
+                }
+            } else {
+                contentEl.innerHTML = htmlContent;
+            }
+
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) overlay.remove();
+            });
+            document.getElementById('modal-close').addEventListener('click', () => overlay.remove());
+
+            if (opts.fullDocument) {
+                const fullBtn = document.getElementById('modal-show-full');
+                if (fullBtn) {
+                    fullBtn.addEventListener('click', () => {
+                        contentEl.innerHTML = opts.fullDocument.full_html;
+                        fullBtn.remove();
+                    });
+                }
+            }
+        }
+
+        function appendMessage(role, content, meta) {
+            hideWelcome();
+            const wrap = document.createElement('div');
+            wrap.className = 'msg ' + role;
+
+            const avatarText = role === 'user' ? (selectedEmployeeId ? selectedEmployeeId : 'Me') : 'AI';
+            const name = role === 'user' ? (selectedEmployeeId ? `${employeeMap[selectedEmployeeId] || selectedEmployeeId} (${selectedEmployeeId})` : 'You') : 'HR Assistant';
+
+            let metaHtml = '';
+            // Stash grouped tool calls on the wrapper so the click handler
+            // can recover the per-call detail (arguments/result). We do
+            // this *before* building the HTML so the chip toggle below
+            // can read it from wrap._meta.toolGrouped.
+            const _groupedTools = (meta && meta.toolCalls && meta.toolCalls.length > 0)
+                ? groupToolCalls(meta.toolCalls) : [];
+            if (meta) {
+                if (meta.citations && meta.citations.length > 0) {
+                    const grouped = groupCitations(meta.citations);
+                    metaHtml += '<div class="msg-meta">' +
+                        grouped.map(g =>
+                            '<span class="meta-chip cite" style="cursor:pointer;" title="Click to open: ' + escapeHtml(g.filename) + ' — ' + escapeHtml(g.section) + '" data-filename="' + escapeHtml(g.filename) + '" data-document-id="' + escapeHtml(g.documentId) + '" data-section="' + escapeHtml(g.section) + '">' +
+                            '📄 ' + escapeHtml(g.filename) + ' <span style="opacity:0.7;">— ' + escapeHtml(g.section) + '</span>' +
+                            (g.count > 1 ? ' <span class="chip-count">×' + g.count + '</span>' : '') +
+                            '</span>'
+                        ).join('') +
+                        '</div>';
+                }
+                if (meta.toolCalls && meta.toolCalls.length > 0) {
+                    const grouped = groupToolCalls(meta.toolCalls);
+                    metaHtml += '<div class="msg-meta">' +
+                        grouped.map((g, gi) => {
+                            // If every invocation in this group was
+                            // system-injected (orchestrator policy priming
+                            // or fallback), flag it so evaluators can tell
+                            // at a glance which tools the model asked for
+                            // vs. which the orchestrator pulled itself.
+                            const pureSysInj = g.system_injected_count === g.count;
+                            const partialSysInj = g.system_injected_count > 0 && !pureSysInj;
+                            const cls = 'meta-chip tool tool-chip-toggle'
+                                + (pureSysInj ? ' tool-chip-system' : '')
+                                + (partialSysInj ? ' tool-chip-mixed' : '');
+                            const badge = pureSysInj
+                                ? ' <span class="chip-badge chip-badge-sys" title="Orchestrator-injected; not called by the LLM">sys</span>'
+                                : (partialSysInj
+                                    ? ' <span class="chip-badge chip-badge-mixed" title="Mix: some calls came from the orchestrator, some from the LLM">sys+llm</span>'
+                                    : '');
+                            const titleAttr = pureSysInj
+                                ? escapeHtml(g.tool) + ' (orchestrator policy retrieval)'
+                                : escapeHtml(g.tool);
+                            return '<span class="' + cls + '" data-tool-index="' + gi + '" title="' + titleAttr + '">⚡ ' +
+                                escapeHtml(formatToolName(g.tool)) +
+                                (g.count > 1 ? ' <span class="chip-count">×' + g.count + '</span>' : '') +
+                                badge +
+                                '</span>';
+                        }).join('') +
+                        '</div>';
+                }
+            }
+
+            wrap.innerHTML =
+                '<div class="msg-avatar">' + avatarText + '</div>' +
+                '<div class="msg-body">' +
+                    '<div class="msg-name">' + name + '</div>' +
+                    '<div class="msg-bubble">' + content + '</div>' +
+                    metaHtml +
+                '</div>';
+
+            // Stash for the click handler — see tool-chip-toggle block below.
+            wrap._meta = Object.assign({}, meta || {}, { toolGrouped: _groupedTools });
+
+            chatEl.appendChild(wrap);
+            chatEl.scrollTop = chatEl.scrollHeight;
+
+            // Wire up clickable citation chips — clicking opens the
+            // referenced section of the policy document.
+            wrap.querySelectorAll('.meta-chip.cite').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    const filename = chip.dataset.filename || '';
+                    const documentId = chip.dataset.documentId || '';
+                    const section = chip.dataset.section || '';
+                    openPolicyViewer(filename, section || filename, {
+                        documentId: documentId,
+                        section: section,
+                    });
+                });
+            });
+
+            // Wire up tool chips — clicking toggles an expand panel that
+            // shows the tool name, JSON arguments, and JSON result for
+            // every invocation of that tool. Pure additive: closing it
+            // restores the chip to its original appearance.
+            const toolGrouped = (wrap._meta && wrap._meta.toolGrouped) || [];
+            wrap.querySelectorAll('.tool-chip-toggle').forEach(chip => {
+                chip.addEventListener('click', (ev) => {
+                    ev.stopPropagation();
+                    const idx = parseInt(chip.dataset.toolIndex || '-1', 10);
+                    if (idx < 0 || !toolGrouped[idx]) return;
+                    const existing = chip.parentElement.querySelector('.tool-detail[data-for="' + idx + '"]');
+                    if (existing) {
+                        existing.remove();
+                        chip.classList.remove('tool-chip-open');
+                        return;
+                    }
+                    const detail = document.createElement('div');
+                    detail.className = 'tool-detail';
+                    detail.dataset.for = String(idx);
+                    const calls = toolGrouped[idx].calls || [];
+                    let html = '<div class="tool-detail-head">' +
+                        escapeHtml(toolGrouped[idx].tool) +
+                        ' <span class="tool-detail-count">' + calls.length + ' call' + (calls.length === 1 ? '' : 's') + '</span>' +
+                        '</div>';
+                    calls.forEach((call, ci) => {
+                        const origin = call.origin || 'llm_issued';
+                        const ragRole = call.rag_role || '';
+                        const originBadge = (origin === 'system_injected')
+                            ? ' <span class="tool-call-origin tool-call-origin-sys">sys</span>'
+                            : ' <span class="tool-call-origin tool-call-origin-llm">llm</span>';
+                        const ragBadge = ragRole
+                            ? ' <span class="tool-call-rag-role">' + escapeHtml(ragRole) + '</span>'
+                            : '';
+                        html += '<div class="tool-call-block">' +
+                            '<div class="tool-call-title">call #' + (ci + 1) +
+                                originBadge + ragBadge +
+                            '</div>' +
+                            (call.note ? '<div class="tool-call-note">' +
+                                escapeHtml(call.note) + '</div>' : '') +
+                            '<div class="tool-call-row"><span class="tool-call-label">arguments</span>' +
+                                '<pre class="tool-call-json">' + escapeHtml(JSON.stringify(call.arguments || {}, null, 2)) + '</pre></div>' +
+                            '<div class="tool-call-row"><span class="tool-call-label">result</span>' +
+                                '<pre class="tool-call-json">' + escapeHtml(JSON.stringify(call.result ?? null, null, 2)) + '</pre></div>' +
+                            (call.latency_ms != null ? '<div class="tool-call-row"><span class="tool-call-label">latency</span>' +
+                                '<span class="tool-call-val">' + call.latency_ms + ' ms</span></div>' : '') +
+                            (call.success === false ? '<div class="tool-call-row"><span class="tool-call-label tool-call-fail">success</span>' +
+                                '<span class="tool-call-val tool-call-fail">false</span></div>' : '') +
+                            '</div>';
+                    });
+                    detail.innerHTML = html;
+                    chip.parentElement.appendChild(detail);
+                    chip.classList.add('tool-chip-open');
+                });
+            });
+
+            // Render the reasoning trace (operational only — no LLM CoT).
+            // Collapsed by default; the user can expand it to inspect each
+            // step of the agent loop (RAG retrieval, MCP calls, tool guard,
+            // synthesis). See AI Architecture.pdf §4.
+            // Guard against `meta` being undefined — appendMessage is also
+            // called from user-side and error paths without a meta object.
+            if (meta && meta.trace && meta.trace.length > 0) {
+                const tracePanel = document.createElement('details');
+                tracePanel.className = 'trace-panel';
+                tracePanel.innerHTML =
+                    '<summary>Reasoning trace <span class="trace-count">' + meta.trace.length + ' steps</span></summary>' +
+                    '<div class="trace-list">' + renderTraceList(meta.trace) + '</div>';
+                wrap.querySelector('.msg-body').appendChild(tracePanel);
+            }
+        }
+
+        // Renders the orchestrator trace as an operational log.
+        // Each step shows the step name + a compact summary of the fields
+        // that matter for that step. Hidden CoT is never present in the
+        // payload so we don't have to filter it.
+        // Renders the orchestrator trace as an operational log, grouped
+        // by who is responsible for each step so the evaluator can read
+        // the agent's decision narrative at a glance:
+        //   - LLM-driven:        tool_executed (origin=llm_issued), llm_iteration,
+        //                       rag_llm_override, synthesis
+        //   - system-injected:   tool_executed (origin=system_injected),
+        //                       tool_guard_executed, rag_final
+        //   - short-circuit:     final_answer_forced, synthesis_short_circuit
+        // Each step is tagged with its origin (llm / system / short_circuit)
+        // and gets a colored left border so the source is unambiguous.
+        function renderTraceList(trace) {
+            const groups = [
+                {
+                    id: 'llm',
+                    label: '🤖 LLM-driven steps',
+                    cssClass: 'trace-group-llm',
+                },
+                {
+                    id: 'system',
+                    label: '🛡️ System guardrails',
+                    cssClass: 'trace-group-system',
+                },
+                {
+                    id: 'short_circuit',
+                    label: '⛔ Short-circuit',
+                    cssClass: 'trace-group-short_circuit',
+                },
+            ];
+
+            function classifyOrigin(step) {
+                const explicit = step && step.origin;
+                if (explicit === 'system_injected') return 'system';
+                if (explicit === 'llm_short_circuit') return 'short_circuit';
+                if (explicit === 'llm_issued') return 'llm';
+                // Fallback for traces that pre-date the origin field.
+                const n = (step && step.step) || '';
+                if (n === 'tool_guard_executed') return 'system';
+                if (n === 'final_answer_forced' || n === 'synthesis_short_circuit') {
+                    return 'short_circuit';
+                }
+                return 'llm';
+            }
+
+            function buildBody(step) {
+                const name = step.step || 'unknown';
+                switch (name) {
+                    case 'start':
+                        return 'query="' + escapeHtml(step.input || '') + '" employee=' +
+                            escapeHtml(step.employee_id || '(none)');
+                    case 'mcp_connection':
+                        return 'connected=' + (step.connected ? 'true' : 'false') +
+                            ' url=' + escapeHtml(step.url || '');
+                    case 'rag_pre_loop':
+                    case 'rag_final':
+                        return 'chunks_retrieved=' +
+                            (step.chunks_retrieved != null ? step.chunks_retrieved : '?');
+                    case 'llm_iteration':
+                        return 'iter=' + (step.iteration != null ? step.iteration : '?') +
+                            ' tool_choice=' + escapeHtml(step.tool_choice || 'auto') +
+                            ' had_tool_calls=' + (step.had_tool_calls ? 'true' : 'false');
+                    case 'tool_executed':
+                        return '<span class="trace-tool">' + escapeHtml(step.tool || '') + '</span>' +
+                            ' <span class="trace-args">' +
+                            escapeHtml(JSON.stringify(step.arguments || {})) + '</span>' +
+                            (step.latency_ms != null ?
+                                ' <span class="trace-lat">' + step.latency_ms + ' ms</span>' : '') +
+                            (step.success === false ? ' <span class="trace-fail">failed</span>' : '') +
+                            (step.rag_role ?
+                                ' <span class="trace-rag-role">' + escapeHtml(step.rag_role) + '</span>' : '') +
+                            (step.note ?
+                                '<div class="trace-note">' + escapeHtml(step.note) + '</div>' : '');
+                    case 'tool_call_noise_dropped':
+                        return escapeHtml(step.reason || '');
+                    case 'tool_guard_executed': {
+                        const req = step.required_by_policy || [];
+                        const called = step.called_by_llm || [];
+                        const missing = step.missing || [];
+                        const injected = step.injected || [];
+                        let main;
+                        if (step.summary_only) {
+                            main = '<span class="trace-tool">no injection needed</span>';
+                        } else {
+                            main = '<span class="trace-tool">' +
+                                escapeHtml(step.tool || '?') + '</span>' +
+                                ' <span class="trace-args">' +
+                                escapeHtml(JSON.stringify(step.arguments || {})) + '</span>' +
+                                (step.latency_ms != null ?
+                                    ' <span class="trace-lat">' + step.latency_ms + ' ms</span>' : '');
+                        }
+                        const detailRows = [];
+                        if (req.length) {
+                            detailRows.push(
+                                '<span class="label">required by policy:</span>' +
+                                req.map(t => '<code>' + escapeHtml(t) + '</code>').join(' ')
+                            );
+                        }
+                        if (called.length) {
+                            detailRows.push(
+                                '<span class="label">LLM called:</span>' +
+                                called.map(t => '<code>' + escapeHtml(t) + '</code>').join(' ')
+                            );
+                        }
+                        if (missing.length) {
+                            detailRows.push(
+                                '<span class="label">missing:</span>' +
+                                missing.map(t => '<code>' + escapeHtml(t) + '</code>').join(' ')
+                            );
+                        }
+                        if (injected.length) {
+                            detailRows.push(
+                                '<span class="label">injected:</span>' +
+                                injected.map(t => '<code>' + escapeHtml(t) + '</code>').join(' ')
+                            );
+                        }
+                        if (step.guard_reason) {
+                            detailRows.push(
+                                '<span class="label">why:</span>' +
+                                escapeHtml(step.guard_reason)
+                            );
+                        }
+                        return main + (detailRows.length ?
+                            '<div class="trace-guard-detail">' + detailRows.join(' · ') + '</div>' : '');
+                    }
+                    case 'rag_llm_override':
+                        return 'reason=' + escapeHtml(step.reason || '');
+                    case 'final_answer_forced':
+                    case 'synthesis_short_circuit':
+                        return escapeHtml(step.reason || step.detail || '');
+                    case 'synthesis': {
+                        const modelPart = step.model ? 'model=' + escapeHtml(step.model) : '';
+                        const latPart = step.latency_ms != null ? step.latency_ms + ' ms' : '';
+                        return [modelPart, latPart].filter(Boolean).join(' ');
+                    }
+                    case 'messages_initialized':
+                        return 'history_messages=' +
+                            (step.history_messages != null ? step.history_messages : 0);
+                    default:
+                        return escapeHtml(JSON.stringify(step));
+                }
+            }
+
+            // Bucket steps by group, preserving original order.
+            const buckets = { llm: [], system: [], short_circuit: [] };
+            trace.forEach((step, i) => {
+                const g = classifyOrigin(step);
+                buckets[g].push({ step, idx: i });
+            });
+
+            // Emit group headers + steps in declared order.
+            let html = '';
+            groups.forEach(g => {
+                if (!buckets[g.id].length) return;
+                html += '<div class="trace-group ' + g.cssClass + '">' + g.label + '</div>';
+                buckets[g.id].forEach(({ step, idx }) => {
+                    const name = step.step || 'unknown';
+                    const ts = step.timestamp ?
+                        '<span class="trace-ts">' + escapeHtml(step.timestamp) + '</span>' : '';
+                    const body = buildBody(step);
+                    const originTag = '<span class="trace-origin-tag ' + g.id + '">' +
+                        g.id.replace('_', ' ').toUpperCase() + '</span>';
+                    html += '<div class="trace-step origin-' + g.id + '">' +
+                        '<span class="trace-num">' + (idx + 1) + '</span>' +
+                        '<span class="trace-name">' + originTag +
+                        escapeHtml(name) + '</span>' + ts +
+                        '<div class="trace-body">' + body + '</div>' +
+                        '</div>';
+                });
+            });
+            return html;
+        }
+
+        function appendTyping() {
+            hideWelcome();
+            const wrap = document.createElement('div');
+            wrap.className = 'msg assistant';
+            wrap.id = 'typing-indicator';
+            wrap.innerHTML =
+                '<div class="msg-avatar">AI</div>' +
+                '<div class="msg-body">' +
+                    '<div class="msg-name">HR Assistant</div>' +
+                    '<div class="msg-bubble"><div class="typing"><span></span><span></span><span></span></div></div>' +
+                '</div>';
+            chatEl.appendChild(wrap);
+            chatEl.scrollTop = chatEl.scrollHeight;
+        }
+
+        function removeTyping() {
+            const t = document.getElementById('typing-indicator');
+            if (t) t.remove();
+        }
+
+        async function send() {
+            const text = inputEl.value.trim();
+            if (!text) return;
+
+            // Identity-required query without a selected employee → guide
+            // the user to pick one instead of wasting a round-trip on the
+            // backend (which can only return policy text without the ID).
+            if (!selectedEmployeeId && requiresEmployee(text)) {
+                appendMessage('user', formatContent(text));
+                inputEl.value = '';
+                inputEl.style.height = 'auto';
+                appendEmployeeRequiredHint(text);
+                inputEl.focus();
+                return;
+            }
+
+            // Sending a normal (non-shortcircuit) message clears any
+            // pending resend — the user moved on with a new query.
+            pendingResendQuery = '';
+            appendMessage('user', formatContent(text));
+            inputEl.value = '';
+            inputEl.style.height = 'auto';
+            sendBtn.disabled = true;
+            setStatus('Thinking...', true);
+            appendTyping();
+
+            // Snapshot history BEFORE sending so the request reflects the
+            // current turn's prior context only.
+            const historySnapshot = conversationHistory.slice();
+
+            try {
+                const resp = await fetch('/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: text,
+                        employee_id: selectedEmployeeId || null,
+                        history: historySnapshot
+                    })
+                });
+
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+
+                const data = await resp.json();
+                removeTyping();
+
+                const answer = data.answer || data.message || data.response || '（无响应内容）';
+                const meta = {
+                    citations: data.citations || [],
+                    toolCalls: data.tool_calls || data.toolCalls || [],
+                    trace: data.trace || [],
+                    metadata: data.metadata || {},
+                };
+                appendMessage('assistant', formatContent(answer), meta);
+
+                // Server-side safety net: if the backend short-circuited
+                // (client-side ``requiresEmployee`` missed it), surface
+                // the same Resend affordance the local path uses.
+                if (data.metadata && data.metadata.short_circuit && data.metadata.last_query) {
+                    pendingResendQuery = data.metadata.last_query;
+                    appendResendCtaToLastBubble();
+                }
+
+                // Record this exchange in memory for the next turn.
+                conversationHistory.push({ role: 'user', content: text });
+                conversationHistory.push({ role: 'assistant', content: answer });
+
+                probeHealth();
+            } catch (err) {
+                removeTyping();
+                appendMessage('assistant', '<em>Sorry, request failed: ' + escapeHtml(err.message) + '</em>');
+                setStatus('Connection error', false);
+            } finally {
+                sendBtn.disabled = false;
+                inputEl.focus();
+            }
+        }
+
+        inputEl.focus();
+    </script>
+</body>
+</html>

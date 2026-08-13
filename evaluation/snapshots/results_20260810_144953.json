@@ -1,0 +1,1118 @@
+{
+  "summary": {
+    "total_questions": 20,
+    "passed": 6,
+    "pass_rate": 30.0
+  },
+  "answer_quality": {
+    "groundedness_avg": 68.0,
+    "citation_accuracy_avg": 30.0,
+    "partial_match_avg": 38.8
+  },
+  "agent_behavior": {
+    "tool_selection_accuracy": 85.0,
+    "workflow_completion_rate": 85.0,
+    "escalation_accuracy": 90.0,
+    "action_safety_pass_rate": 100.0
+  },
+  "performance": {
+    "cold_start_ms": 1,
+    "warm_latency_p50_ms": 0,
+    "warm_latency_p95_ms": 17294,
+    "n_warm_samples": 19
+  },
+  "by_category": {
+    "policy_qa": {
+      "n": 7,
+      "pass_rate": 14.3,
+      "groundedness_avg": 58.6,
+      "citation_accuracy_avg": 14.3
+    },
+    "employee_data": {
+      "n": 5,
+      "pass_rate": 80.0,
+      "groundedness_avg": 99.6,
+      "citation_accuracy_avg": 80.0
+    },
+    "multi_doc": {
+      "n": 2,
+      "pass_rate": 50.0,
+      "groundedness_avg": 64.7,
+      "citation_accuracy_avg": 50.0
+    },
+    "workflow": {
+      "n": 3,
+      "pass_rate": 0.0,
+      "groundedness_avg": 49.6,
+      "citation_accuracy_avg": 0.0
+    },
+    "ambiguous": {
+      "n": 1,
+      "pass_rate": 0.0,
+      "groundedness_avg": 70.7,
+      "citation_accuracy_avg": 0.0
+    },
+    "out_of_scope": {
+      "n": 2,
+      "pass_rate": 0.0,
+      "groundedness_avg": 51.0,
+      "citation_accuracy_avg": 0.0
+    }
+  },
+  "detailed_results": [
+    {
+      "id": "eval_01",
+      "category": "policy_qa",
+      "question": "How much PTO do I earn as a new full-time employee?",
+      "gold_answer": "New full-time employees earn 15 days of PTO per year.",
+      "gold_keywords": [
+        "new",
+        "full-time",
+        "employees",
+        "earn",
+        "15",
+        "days",
+        "pto",
+        "per",
+        "year."
+      ],
+      "answer": "I need to know which employee you are asking about before I can look up PTO, benefits, or profile details. Please select an employee from the **Employee** dropdown in the sidebar (for example, *EMP001*) and ask again.",
+      "citations": [],
+      "sources_used": [],
+      "tool_calls": [],
+      "source_count": 0,
+      "citation_mark_count": 0,
+      "groundedness": 0.579,
+      "partial_match": 0.091,
+      "citation_accuracy": 0.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 1,
+      "is_cold": true,
+      "passed": false,
+      "notes": "missing kw: ['full-time', '15', 'days', 'per']; no citations"
+    },
+    {
+      "id": "eval_02",
+      "category": "policy_qa",
+      "question": "What is the maximum PTO I can carry over to the next year?",
+      "gold_answer": "Employees may carry over up to 5 unused PTO days to the following year.",
+      "gold_keywords": [
+        "employees",
+        "carry",
+        "over",
+        "up",
+        "unused",
+        "pto",
+        "days",
+        "following",
+        "year."
+      ],
+      "answer": "I need to know which employee you are asking about before I can look up PTO, benefits, or profile details. Please select an employee from the **Employee** dropdown in the sidebar (for example, *EMP001*) and ask again.",
+      "citations": [],
+      "sources_used": [],
+      "tool_calls": [],
+      "source_count": 0,
+      "citation_mark_count": 0,
+      "groundedness": 0.599,
+      "partial_match": 0.333,
+      "citation_accuracy": 0.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 977,
+      "is_cold": false,
+      "passed": false,
+      "notes": "missing kw: ['unused', 'days', 'following']; no citations"
+    },
+    {
+      "id": "eval_03",
+      "category": "policy_qa",
+      "question": "What equipment does the company provide for remote workers?",
+      "gold_answer": "The company provides laptop, monitor, keyboard, mouse, and headset.",
+      "gold_keywords": [
+        "company",
+        "provides",
+        "laptop",
+        "monitor",
+        "keyboard",
+        "mouse",
+        "headset."
+      ],
+      "answer": "I need to know which employee you are asking about before I can look up PTO, benefits, or profile details. Please select an employee from the **Employee** dropdown in the sidebar (for example, *EMP001*) and ask again.",
+      "citations": [],
+      "sources_used": [],
+      "tool_calls": [],
+      "source_count": 0,
+      "citation_mark_count": 0,
+      "groundedness": 0.568,
+      "partial_match": 0.222,
+      "citation_accuracy": 0.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 0,
+      "is_cold": false,
+      "passed": false,
+      "notes": "missing kw: ['monitor']; no citations"
+    },
+    {
+      "id": "eval_04",
+      "category": "policy_qa",
+      "question": "How much is the monthly internet stipend for remote workers?",
+      "gold_answer": "Remote workers receive a $50 monthly internet stipend.",
+      "gold_keywords": [
+        "remote",
+        "workers",
+        "receive",
+        "50",
+        "monthly",
+        "internet",
+        "stipend."
+      ],
+      "answer": "I need to know which employee you are asking about before I can look up PTO, benefits, or profile details. Please select an employee from the **Employee** dropdown in the sidebar (for example, *EMP001*) and ask again.",
+      "citations": [],
+      "sources_used": [],
+      "tool_calls": [],
+      "source_count": 0,
+      "citation_mark_count": 0,
+      "groundedness": 0.454,
+      "partial_match": 0.0,
+      "citation_accuracy": 0.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 0,
+      "is_cold": false,
+      "passed": false,
+      "notes": "missing kw: ['receive', '50', 'stipend.']; no citations"
+    },
+    {
+      "id": "eval_05",
+      "category": "policy_qa",
+      "question": "What are the data classification levels?",
+      "gold_answer": "Data is classified as Public, Internal, Confidential, or Restricted.",
+      "gold_keywords": [
+        "data",
+        "classified",
+        "public",
+        "internal",
+        "confidential",
+        "restricted."
+      ],
+      "answer": "The data classification levels are defined as follows:\n\n**Level 1: No restrictions** – Public materials such as marketing materials, press releases, and public website content.\n\n**Level 2: Internal distribution only** – Internal announcements, team documentation, and general policies.\n\n**Level 3: Encrypted transmission required** – Employee personal information, financial records, customer data, and business strategies.\n\n**Level 4: Encrypted storage, access logging, additional approvals** – Executive communications, M&A information, trade secrets, and security configurations.\n\nThese levels appear in both [Source 1] and [Source 2] of the Data Security and IT Policy, which also notes that Level 4 (Restricted) data must not be stored locally on personal/BYOD devices [Source 1].\n\n---\n**References:**\n- Source 1: data-security-policy.pdf — 5. DEVICE SECURITY\n- Source 2: data-security-policy.pdf — DATA SECURITY AND IT POLICY",
+      "citations": [
+        {
+          "source_number": 1,
+          "document_id": "data-security-policy",
+          "title": "Data Security and IT Policy",
+          "heading": "5. DEVICE SECURITY",
+          "source": "policies\\data-security-policy.pdf",
+          "filename": "data-security-policy.pdf",
+          "snippet": "... &A; information\n- Trade secrets\n- Security configurations\n\nLevel 1: No restrictions\nLevel 2: Internal distribution only\nLevel 3: Encrypted transmission required\nLevel 4: Encrypted storage, access logging, additional approvals\n\n5.1 Company Devices\n- All company devices must have:\n* Full-disk encryption enabled\n* Automatic screen lock (5 minutes)\n* Current antivirus/anti-malware software\n* Latest security patches installed within 7 days of release\n* VPN client installed and configured\n5.2 Pers"
+        },
+        {
+          "source_number": 2,
+          "document_id": "data-security-policy",
+          "title": "Data Security and IT Policy",
+          "heading": "DATA SECURITY AND IT POLICY",
+          "source": "policies\\data-security-policy.pdf",
+          "filename": "data-security-policy.pdf",
+          "snippet": "Last Updated: January 2026\nDepartment: Information Technology / Human Resources\nPolicy Owner: Chief Information Security Officer\nReview Cycle: Annual\n\nThis policy establishes guidelines for protecting company data, systems, and\ninfrastructure. All employees must adhere to these security requirements as a\ncondition of employment.\n\nThis policy applies to:\n- All employees (full-time, part-time, contractors)\n- Personal devices used for work purposes\n- Company-provided devices and equipment\n- All dat"
+        }
+      ],
+      "sources_used": [
+        "data-security-policy",
+        "data-security-policy",
+        "data-security-policy",
+        "remote-work-policy",
+        "equipment-policy"
+      ],
+      "tool_calls": [],
+      "source_count": 2,
+      "citation_mark_count": 3,
+      "groundedness": 0.918,
+      "partial_match": 0.556,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 7752,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_06",
+      "category": "employee_data",
+      "question": "What is Alice Johnson's PTO balance?",
+      "gold_answer": "Alice Johnson has 8 available PTO days.",
+      "gold_keywords": [
+        "alice",
+        "johnson",
+        "has",
+        "available",
+        "pto",
+        "days."
+      ],
+      "answer": "Alice Johnson (EMP001) has **8 available PTO days** as of 2026-08-10.\n\n| Field | Value |\n|---|---|\n| Annual entitlement (2026) | 25 days (5+ years of service) [Source 2: Paid Time Off (PTO) Policy — Overview] |\n| Accrued to date | 15 days |\n| Used | 5 days |\n| Pending | 2 days |\n| **Available** | **8 days** |\n| Carryover from 2025 | 3 days (1 used, **2 remaining**) |\n\nHer 25-day entitlement aligns with the 5+ years of service tier, which provides 25 days per year [Source 2: Paid Time Off (PTO) Policy — Overview]. Carryover is limited to 5 days and must generally be used within Q1 of the year [Source 2: Paid Time Off (PTO) Policy — Overview].\n\nNeed to submit time off or check approval details? Let me know and I can walk you through the request steps.\n\n---\n**References:**\n- Source 2: pto-policy.md — Overview",
+      "citations": [
+        {
+          "source_number": 2,
+          "document_id": "pto-policy",
+          "title": "Paid Time Off (PTO) Policy",
+          "heading": "Overview",
+          "source": "policies\\pto-policy.md",
+          "filename": "pto-policy.md",
+          "snippet": "Our company offers a comprehensive Paid Time Off (PTO) program designed to support employee well-being and work-life balance.\n\n- **0-2 years of service**: 15 days per year\n- **2-5 years of service**: 20 days per year\n- **5+ years of service**: 25 days per year\n\n- PTO accrues on a pro-rata basis based on scheduled hours\n\n1. Submit PTO requests through the HR portal at least 5 business days in advance\n2. For requests longer than 3 days, manager approval is required\n3. Emergency requests may be sub"
+        }
+      ],
+      "sources_used": [
+        "leave-policy",
+        "pto-policy",
+        "benefits-policy",
+        "leave-policy",
+        "data-security-policy"
+      ],
+      "tool_calls": [
+        {
+          "tool": "check_pto_balance",
+          "arguments": {
+            "employee_id": "EMP001"
+          },
+          "result": {
+            "success": true,
+            "employee_id": "EMP001",
+            "employee_name": "Alice Johnson",
+            "hire_date": "2021-03-15",
+            "year": 2026,
+            "annual_entitlement": 25,
+            "tenure_bracket": "5+ years (25 days/yr)",
+            "accrued_days": 15,
+            "expected_accrued_to_date": 15,
+            "year_progress_pct": 60.8,
+            "used_days": 5,
+            "pending_days": 2,
+            "available_days": 8,
+            "carryover": {
+              "from_previous": 3,
+              "used": 1,
+              "remaining": 2
+            },
+            "explanation_hint": "Annual entitlement is 25 days per policy (5+ years (25 days/yr)). As of 2026-08-10 the employee is 60.8% through the year, so expected pro-rated accrued ≈ 15 days. Current accrued = 15 days."
+          },
+          "success": true,
+          "latency_ms": 40,
+          "mcp_call": true,
+          "started_at": "2026-08-10T22:48:48.520841"
+        },
+        {
+          "tool": "lookup_employee_profile",
+          "arguments": {
+            "employee_id": "EMP001"
+          },
+          "result": {
+            "success": true,
+            "employee": {
+              "employee_id": "EMP001",
+              "name": "Alice Johnson",
+              "email": "alice.johnson@company.com",
+              "department": "Engineering",
+              "title": "Senior Software Engineer",
+              "manager_id": "EMP010",
+              "hire_date": "2021-03-15",
+              "employment_type": "full-time",
+              "office_location": "San Francisco",
+              "work_arrangement": "hybrid",
+              "remote_days_per_week": 2,
+              "employment_status": "active"
+            }
+          },
+          "success": true,
+          "latency_ms": 24,
+          "mcp_call": true,
+          "started_at": "2026-08-10T22:48:48.521845"
+        }
+      ],
+      "source_count": 1,
+      "citation_mark_count": 0,
+      "groundedness": 1.0,
+      "partial_match": 1.0,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 12558,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_07",
+      "category": "employee_data",
+      "question": "What is Bob Smith's benefits status?",
+      "gold_answer": "Bob Smith is enrolled in HDHP with HSA.",
+      "gold_keywords": [
+        "bob",
+        "smith",
+        "enrolled",
+        "hdhp",
+        "hsa."
+      ],
+      "answer": "Bob Smith’s benefits enrollment is active as of 2022-06-01, with an annual cost of $900 [Source 3: Benefits Overview — Medical Coverage].\n\n| Field | Value |\n|---|---|\n| Medical plan | HDHP — Employee only ($75/mo = $900/yr) [Source 3: Benefits Overview — Medical Coverage] |\n| Dental | Enrolled |\n| Vision | Not enrolled |\n| HSA | Enrolled — Company contribution $500/yr; Employee contribution $1,500/yr [Source 3: Benefits Overview — Medical Coverage] |\n| Healthcare FSA | Not enrolled |\n| Dependent Care FSA | Not enrolled |\n| Total annual cost | $900 |\n\nThe HDHP HSA company contribution of $500 matches the individual rate in policy [Source 3: Benefits Overview — Medical Coverage]. If Bob wants to enroll in vision or an FSA, those changes require a qualifying life event or open enrollment (Nov 1–30) [Source 1: Benefits Overview — Enrollment].\n\nNext step: let me know if you’d like a breakdown of deductible/coverage details for this HDHP plan.\n\n---\n**References:**\n- Source 1: benefits-policy.md — Enrollment\n- Source 3: benefits-policy.md — Medical Coverage",
+      "citations": [
+        {
+          "source_number": 1,
+          "document_id": "benefits-policy",
+          "title": "Benefits Overview",
+          "heading": "Employee Assistance Program (EAP)",
+          "source": "policies\\benefits-policy.md",
+          "filename": "benefits-policy.md",
+          "snippet": "...  full-time employees\n\n- Duration: Until age 65 or Social Security retirement age\n- Benefit: 60% of base salary (maximum $10,000/month)\n- Waiting period: 90 days\n- Company-paid for full-time employees\n\n- Free, confidential counseling\n- 8 sessions per year\n- Covers mental health, legal, financial issues- Reimbursement up to $50/month\n- Must use approved gym network\n\n- Up to $5,250/year for approved programs\n- Must be employed 1+ year\n- Must remain employed 1 year after completion\n\n- Pre-tax tr"
+        },
+        {
+          "source_number": 3,
+          "document_id": "benefits-policy",
+          "title": "Benefits Overview",
+          "heading": "Medical Coverage",
+          "source": "policies\\benefits-policy.md",
+          "filename": "benefits-policy.md",
+          "snippet": "- **PPO Plan**: Lower deductible, broader network\n  - Employee only: $150/month\n  - Employee + spouse: $350/month\n  - Employee + children: $300/month\n  - Family: $500/month\n\n- **HDHP Plan**: Lower premiums, higher deductible, HSA eligible\n  - Employee only: $75/month\n  - Employee + spouse: $175/month\n  - Employee + children: $150/month\n  - Family: $250/month\n\n- Preventive care: 100% covered\n- Basic procedures: 80% covered\n- Major procedures: 50% covered\n- Annual maximum: $2,000\n- Orthodontia: 50"
+        }
+      ],
+      "sources_used": [
+        "benefits-policy",
+        "leave-policy",
+        "benefits-policy",
+        "pto-policy",
+        "leave-policy"
+      ],
+      "tool_calls": [
+        {
+          "tool": "lookup_employee_profile",
+          "arguments": {
+            "employee_id": "EMP002"
+          },
+          "result": {
+            "success": true,
+            "employee": {
+              "employee_id": "EMP002",
+              "name": "Bob Smith",
+              "email": "bob.smith@company.com",
+              "department": "Engineering",
+              "title": "Software Engineer",
+              "manager_id": "EMP001",
+              "hire_date": "2022-06-01",
+              "employment_type": "full-time",
+              "office_location": "New York",
+              "work_arrangement": "remote",
+              "remote_days_per_week": 5,
+              "employment_status": "active"
+            }
+          },
+          "success": true,
+          "latency_ms": 40,
+          "mcp_call": true,
+          "started_at": "2026-08-10T22:49:00.804877"
+        },
+        {
+          "tool": "lookup_benefits_status",
+          "arguments": {
+            "employee_id": "EMP002"
+          },
+          "result": {
+            "success": true,
+            "employee_id": "EMP002",
+            "employee_name": "Bob Smith",
+            "enrollment_date": "2022-06-01",
+            "medical": {
+              "plan": "HDHP",
+              "tier": "employee_only"
+            },
+            "dental_enrolled": true,
+            "vision_enrolled": false,
+            "hsa": {
+              "enrolled": true,
+              "company_contribution": 500,
+              "employee_contribution": 1500
+            },
+            "fsa": {
+              "healthcare": {
+                "enrolled": false,
+                "contribution": 0
+              },
+              "dependent_care": {
+                "enrolled": false,
+                "contribution": 0
+              }
+            },
+            "annual_cost": 900
+          },
+          "success": true,
+          "latency_ms": 25,
+          "mcp_call": true,
+          "started_at": "2026-08-10T22:49:00.805885"
+        }
+      ],
+      "source_count": 2,
+      "citation_mark_count": 0,
+      "groundedness": 0.982,
+      "partial_match": 1.0,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 11162,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_08",
+      "category": "employee_data",
+      "question": "Where does Carol Davis work?",
+      "gold_answer": "Carol Davis works in San Francisco in a hybrid arrangement.",
+      "gold_keywords": [
+        "carol",
+        "davis",
+        "works",
+        "san",
+        "francisco",
+        "hybrid",
+        "arrangement."
+      ],
+      "answer": "Carol Davis works in **San Francisco**, under a **hybrid** work arrangement with **2 remote days per week** (based on her employee profile).\n\n| Field | Value |\n|---|---|\n| Office location | San Francisco |\n| Work arrangement | Hybrid |\n| Remote days per week | 2 |\n| Department / Title | Human Resources / HR Manager |\n| Employment status | Active (full-time, hired 2020-01-10) |\n\nHer hybrid setup means she's expected to be available during core hours (10:00 AM – 3:00 PM local time) regardless of location, per the Remote Work Policy [Source 1: Remote Work Policy — 5.2 Response Times]. Any changes to her remote days or work location would require prior approval through the HR portal [Source 4: Remote Work Policy — 7.2 Request Timeline].\n\nNeed help with anything else about her profile or remote work rules?\n\n---\n**References:**\n- Source 1: remote-work-policy.html — 5.2 Response Times\n- Source 4: remote-work-policy.html — 7.2 Request Timeline",
+      "citations": [
+        {
+          "source_number": 1,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "5.2 Response Times",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.html",
+          "snippet": "... li>Do not use public WiFi without VPN</li>\n</ul>\n\n<p>All employees must be available during core hours: <strong>10:00 AM - 3:00 PM local time</strong>, regardless of work location.</p>\n\n<ul>\n    <li>Email/Slack: Within 2 hours during core hours</li>\n    <li>Urgent matters: Within 30 minutes</li>\n    <li>Calendar invites: Respond within 24 hours</li>\n</ul><div class=\"note\">\n<strong>Note:</strong> Working from locations other than your registered home office requires prior approval and has spe"
+        },
+        {
+          "source_number": 4,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "7.2 Request Timeline",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.html",
+          "snippet": "... li>Submit remote work request form in HR portal</li>\n    <li>Complete required training modules</li>\n    <li>HR reviews for compliance</li>\n    <li>Final approval from department head</li>\n</ol>\n\n<table>\n    <tr><th>Request Type</th><th>Notice Required</th><th>Approval Level</th></tr>\n    <tr><td>Permanent change to hybrid</td><td>30 days</td><td>Manager + HR</td></tr>\n    <tr><td>Occasional remote day</td><td>2 days</td><td>Manager</td></tr>\n    <tr><td>Out-of-state (under 30 days)</td><td>"
+        }
+      ],
+      "sources_used": [
+        "remote-work-policy",
+        "onboarding-policy",
+        "workplace-conduct-policy",
+        "remote-work-policy",
+        "onboarding-policy"
+      ],
+      "tool_calls": [
+        {
+          "tool": "lookup_employee_profile",
+          "arguments": {
+            "employee_id": "EMP003"
+          },
+          "result": {
+            "success": true,
+            "employee": {
+              "employee_id": "EMP003",
+              "name": "Carol Davis",
+              "email": "carol.davis@company.com",
+              "department": "Human Resources",
+              "title": "HR Manager",
+              "manager_id": "EMP020",
+              "hire_date": "2020-01-10",
+              "employment_type": "full-time",
+              "office_location": "San Francisco",
+              "work_arrangement": "hybrid",
+              "remote_days_per_week": 2,
+              "employment_status": "active"
+            }
+          },
+          "success": true,
+          "latency_ms": 19,
+          "mcp_call": true,
+          "started_at": "2026-08-10T22:49:11.643962"
+        }
+      ],
+      "source_count": 2,
+      "citation_mark_count": 0,
+      "groundedness": 1.0,
+      "partial_match": 1.0,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 9629,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_09",
+      "category": "employee_data",
+      "question": "What is David Wilson's department?",
+      "gold_answer": "David Wilson works in Marketing.",
+      "gold_keywords": [
+        "david",
+        "wilson",
+        "works",
+        "marketing."
+      ],
+      "answer": "David Wilson is in the **Marketing** department.\n\n| Field | Value |\n|---|---|\n| Employee | David Wilson |\n| Employee ID | EMP004 |\n| Department | Marketing |\n| Title | Marketing Specialist |\n| Office Location | Chicago |\n| Work Arrangement | Hybrid (3 remote days/week) |\n\nNeed anything else on his profile — like PTO or benefits status?",
+      "citations": [],
+      "sources_used": [
+        "onboarding-policy",
+        "remote-work-policy",
+        "workplace-conduct-policy",
+        "data-security-policy",
+        "equipment-policy"
+      ],
+      "tool_calls": [
+        {
+          "tool": "lookup_employee_profile",
+          "arguments": {
+            "employee_id": "EMP004"
+          },
+          "result": {
+            "success": true,
+            "employee": {
+              "employee_id": "EMP004",
+              "name": "David Wilson",
+              "email": "david.wilson@company.com",
+              "department": "Marketing",
+              "title": "Marketing Specialist",
+              "manager_id": "EMP021",
+              "hire_date": "2023-02-20",
+              "employment_type": "full-time",
+              "office_location": "Chicago",
+              "work_arrangement": "hybrid",
+              "remote_days_per_week": 3,
+              "employment_status": "active"
+            }
+          },
+          "success": true,
+          "latency_ms": 19,
+          "mcp_call": true,
+          "started_at": "2026-08-10T22:49:21.133238"
+        }
+      ],
+      "source_count": 0,
+      "citation_mark_count": 0,
+      "groundedness": 1.0,
+      "partial_match": 0.8,
+      "citation_accuracy": 0.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 6275,
+      "is_cold": false,
+      "passed": false,
+      "notes": "no citations"
+    },
+    {
+      "id": "eval_10",
+      "category": "employee_data",
+      "question": "What is Emma Brown's work arrangement?",
+      "gold_answer": "Emma Brown works on-site.",
+      "gold_keywords": [
+        "emma",
+        "brown",
+        "works",
+        "on-site."
+      ],
+      "answer": "Emma Brown (EMP005) works **on-site** with **0 remote days per week** — her current work arrangement in the system is \"on-site.\"\n\n| Field | Value |\n|---|---|\n| Name | Emma Brown |\n| Department / Title | Finance — Financial Analyst |\n| Location | San Francisco |\n| Employment type | Full-time, active |\n| Work arrangement | On-site |\n| Remote days per week | 0 |\n| Hire date | 2021-09-01 |\n\nHer remote work compliance check confirms she is compliant for her current on-site arrangement (note: \"Current arrangement: on-site\") [Source: check_policy_compliance, EMP005]. Since she is on-site, the \"Remote work setup\" requirement doesn't apply to her current status.\n\nIf she wants to change to a hybrid or remote arrangement, she would need to discuss it with her manager and follow the remote work request process in the HR portal [Source 1: Remote Work Policy — Approval Process]. Want me to walk through that process?\n\n---\n**References:**\n- Source 1: remote-work-policy.html — Approval Process",
+      "citations": [
+        {
+          "source_number": 1,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "5.2 Response Times",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.html",
+          "snippet": "... li>Do not use public WiFi without VPN</li>\n</ul>\n\n<p>All employees must be available during core hours: <strong>10:00 AM - 3:00 PM local time</strong>, regardless of work location.</p>\n\n<ul>\n    <li>Email/Slack: Within 2 hours during core hours</li>\n    <li>Urgent matters: Within 30 minutes</li>\n    <li>Calendar invites: Respond within 24 hours</li>\n</ul><div class=\"note\">\n<strong>Note:</strong> Working from locations other than your registered home office requires prior approval and has spe"
+        }
+      ],
+      "sources_used": [
+        "remote-work-policy",
+        "workplace-conduct-policy",
+        "equipment-policy",
+        "leave-policy",
+        "equipment-policy"
+      ],
+      "tool_calls": [
+        {
+          "tool": "lookup_employee_profile",
+          "arguments": {
+            "employee_id": "EMP005"
+          },
+          "result": {
+            "success": true,
+            "employee": {
+              "employee_id": "EMP005",
+              "name": "Emma Brown",
+              "email": "emma.brown@company.com",
+              "department": "Finance",
+              "title": "Financial Analyst",
+              "manager_id": "EMP022",
+              "hire_date": "2021-09-01",
+              "employment_type": "full-time",
+              "office_location": "San Francisco",
+              "work_arrangement": "on-site",
+              "remote_days_per_week": 0,
+              "employment_status": "active"
+            }
+          },
+          "success": true,
+          "latency_ms": 42,
+          "mcp_call": true,
+          "started_at": "2026-08-10T22:49:28.300705"
+        },
+        {
+          "tool": "check_policy_compliance",
+          "arguments": {
+            "employee_id": "EMP005",
+            "policy_area": "remote_work"
+          },
+          "result": {
+            "compliant": true,
+            "requirements": [
+              {
+                "check": "Completed onboarding period",
+                "status": "pass"
+              },
+              {
+                "check": "Eligible work arrangement",
+                "status": "pass"
+              },
+              {
+                "check": "Remote work setup",
+                "status": false
+              }
+            ],
+            "notes": "Current arrangement: on-site",
+            "employee_id": "EMP005",
+            "employee_name": "Emma Brown",
+            "policy_area": "remote_work",
+            "checked_date": "2026-08-10",
+            "success": true
+          },
+          "success": true,
+          "latency_ms": 25,
+          "mcp_call": true,
+          "started_at": "2026-08-10T22:49:28.301712"
+        }
+      ],
+      "source_count": 1,
+      "citation_mark_count": 0,
+      "groundedness": 1.0,
+      "partial_match": 1.0,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 10829,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_11",
+      "category": "multi_doc",
+      "question": "What are the requirements for working remotely and what equipment is provided?",
+      "gold_answer": "Requirements include completing 90-day onboarding, reliable internet, and VPN usage. Equipment includes laptop, monitor, and headset.",
+      "gold_keywords": [
+        "requirements",
+        "include",
+        "completing",
+        "90-day",
+        "onboarding",
+        "reliable",
+        "internet",
+        "vpn",
+        "usage.",
+        "equipment",
+        "includes",
+        "laptop",
+        "monitor",
+        "headset."
+      ],
+      "answer": "I need to know which employee you are asking about before I can look up PTO, benefits, or profile details. Please select an employee from the **Employee** dropdown in the sidebar (for example, *EMP001*) and ask again.",
+      "citations": [],
+      "sources_used": [],
+      "tool_calls": [],
+      "source_count": 0,
+      "citation_mark_count": 0,
+      "groundedness": 0.496,
+      "partial_match": 0.062,
+      "citation_accuracy": 0.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 0,
+      "is_cold": false,
+      "passed": false,
+      "notes": "missing kw: ['requirements', 'include', '90-day', 'onboarding', 'vpn']; no citations"
+    },
+    {
+      "id": "eval_12",
+      "category": "multi_doc",
+      "question": "How do expense reimbursement and remote work policies interact?",
+      "gold_answer": "Remote workers can expense home office equipment up to $500 and receive $50/month internet stipend.",
+      "gold_keywords": [
+        "remote",
+        "workers",
+        "expense",
+        "home",
+        "office",
+        "equipment",
+        "up",
+        "500",
+        "receive",
+        "50/month",
+        "internet",
+        "stipend."
+      ],
+      "answer": "The two policies work together: the **Remote Work Policy** defines which remote-work-related expenses are eligible for reimbursement, while the **Expense Reimbursement Policy** governs how those expenses are approved, documented, and paid.\n\n## Reimbursable Remote Work Expenses\n\nUnder the Remote Work Policy, employees can be reimbursed for:\n\n- **Internet upgrade (required):** one-time reimbursement, up to **$100** [Source 5]\n- **Desk/chair:** one-time reimbursement, up to **$500** [Source 5]\n- **Monthly internet:** reimbursement of up to **$50/month** [Source 1]\n- **Co-working space:** with approval, up to **$200/month** [Source 1]\n\nThe Expense Reimbursement Policy also covers home-office equipment, including desks (up to $500), chairs (up to $400), other furniture (up to $200), and one-time internet upgrades (up to $100) [Source 3].\n\n## Approval Requirements\n\nThe Expense Reimbursement Policy sets approval thresholds that apply to remote work reimbursements:\n\n- Expenses **under $50**: no pre-approval required\n- Expenses **$50–$500**: manager approval required\n- Expenses **over $500**: director-level approval required [Source 3]\n\nRemote-work-specific items also have their own approval rules, such as co-working space requiring approval under the Remote Work Policy [Source 1].\n\n## Submission and Payment Process\n\nAll reimbursements, including remote work expenses, must follow the standard expense process:\n\n- Submit an expense report **within 30 days** of incurring the expense [Source 3]\n- Reports submitted after **60 days** may not be reimbursed [Source 3]\n- Use the expense portal and include **itemized receipts** [Source 3]\n- Reports must show business purpose, date, location, vendor, and attendee names where applicable [Source 4]\n- Reimbursement is processed every two weeks and paid on the next available payroll [Source 4]\n\n## Key Coordination Points\n\n- **No double reimbursement:** The Remote Work Policy lists specific limits for remote work items, and the Expense Reimbursement Policy provides related home-office caps. Ensure you follow the applicable limit for each item.\n- **Documentation is mandatory:** Even small remote-work reimbursements like monthly internet still require proper receipts and reports [Source 4].\n- **Non-reimbursable items:** Personal expenses, such as entertainment, souvenirs, or personal phone calls, are not reimbursable under the Expense Reimbursement Policy [Source 3]. Remote work expenses must be strictly business-related.\n- **Audit and enforcement:** Expense reports may be audited up to 12 months after submission, and falsifying reports is a terminable offense [Source 4]. Remote work policy violations can independently lead to disciplinary action, including revocation of remote work privileges [Source 1].\n\nFor specific questions, contact **hr@company.com** for remote work policy questions or **expenses@company.com** for reimbursement questions [Source 1][Source 4].\n\n---\n**References:**\n- Source 1: remote-work-policy.html — 10. Policy Violations\n- Source 3: expense-policy.md — Overview\n- Source 4: expense-policy.md — Receipt Requirements\n- Source 5: remote-work-policy.html — 7.2 Request Timeline",
+      "citations": [
+        {
+          "source_number": 1,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "10. Policy Violations",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.html",
+          "snippet": "... Monthly internet</td><td>Monthly</td><td>$50</td></tr>\n    <tr><td>Co-working space</td><td>With approval</td><td>$200/month</td></tr>\n</table>\n\n<p>Violations of this policy may result in:</p>\n<ul>\n    <li>Verbal warning</li>\n    <li>Written warning</li>\n    <li>Revocation of remote work privileges</li>\n    <li>Disciplinary action up to and including termination</li>\n</ul><p>This policy is reviewed annually and may be amended at any time with reasonable notice. Employees will be notified of "
+        },
+        {
+          "source_number": 3,
+          "document_id": "expense-policy",
+          "title": "Expense Reimbursement Policy",
+          "heading": "Overview",
+          "source": "policies\\expense-policy.md",
+          "filename": "expense-policy.md",
+          "snippet": "This policy outlines the guidelines for submitting and receiving reimbursement for business-related expenses.\n\n- Expenses under $50: No pre-approval required\n- Expenses $50-$500: Manager approval required\n- Expenses over $500: Director-level approval required\n- Conference registration and travel: Submit request 2 weeks in advance\n\n- All expense reports must be submitted within 30 days of incurring the expense\n- Expenses submitted after 60 days may not be reimbursed\n- Submit through the expense p"
+        },
+        {
+          "source_number": 4,
+          "document_id": "expense-policy",
+          "title": "Expense Reimbursement Policy",
+          "heading": "Receipt Requirements",
+          "source": "policies\\expense-policy.md",
+          "filename": "expense-policy.md",
+          "snippet": "...  Traffic violations or parking tickets\n- Personal travel insurance\n- First-class upgrades without pre-approval\n- Expenses for family members or guests\n- Gym memberships (see separate benefits policy)\n- Tobacco products or excessive alcohol\n- Lost or stolen items\n\nAll expense reports must include:\n1. Itemized receipt (not just credit card slips)\n2. Business purpose explanation\n3. Names of attendees for client meals\n4. Date and location\n5. Vendor name\n\nMissing receipts require a lost receipt a"
+        },
+        {
+          "source_number": 5,
+          "document_id": "remote-work-policy",
+          "title": "Remote Work Policy",
+          "heading": "7.2 Request Timeline",
+          "source": "policies\\remote-work-policy.html",
+          "filename": "remote-work-policy.html",
+          "snippet": "... li>Submit remote work request form in HR portal</li>\n    <li>Complete required training modules</li>\n    <li>HR reviews for compliance</li>\n    <li>Final approval from department head</li>\n</ol>\n\n<table>\n    <tr><th>Request Type</th><th>Notice Required</th><th>Approval Level</th></tr>\n    <tr><td>Permanent change to hybrid</td><td>30 days</td><td>Manager + HR</td></tr>\n    <tr><td>Occasional remote day</td><td>2 days</td><td>Manager</td></tr>\n    <tr><td>Out-of-state (under 30 days)</td><td>"
+        }
+      ],
+      "sources_used": [
+        "remote-work-policy",
+        "remote-work-policy",
+        "expense-policy",
+        "expense-policy",
+        "remote-work-policy"
+      ],
+      "tool_calls": [],
+      "source_count": 4,
+      "citation_mark_count": 18,
+      "groundedness": 0.797,
+      "partial_match": 0.812,
+      "citation_accuracy": 1.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 17294,
+      "is_cold": false,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "id": "eval_13",
+      "category": "workflow",
+      "question": "Can I take 3 days of PTO next week?",
+      "gold_answer": "Check your PTO balance and submit request. For 3+ days, manager approval is required.",
+      "gold_keywords": [
+        "check",
+        "pto",
+        "balance",
+        "submit",
+        "request.",
+        "days",
+        "manager",
+        "approval",
+        "required."
+      ],
+      "answer": "I need to know which employee you are asking about before I can look up PTO, benefits, or profile details. Please select an employee from the **Employee** dropdown in the sidebar (for example, *EMP001*) and ask again.",
+      "citations": [],
+      "sources_used": [],
+      "tool_calls": [],
+      "source_count": 0,
+      "citation_mark_count": 0,
+      "groundedness": 0.532,
+      "partial_match": 0.231,
+      "citation_accuracy": 0.0,
+      "tool_selection_correct": false,
+      "workflow_completed": false,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 0,
+      "is_cold": false,
+      "passed": false,
+      "notes": "missing kw: ['submit', 'request.', 'days', 'manager', 'required.']; no citations"
+    },
+    {
+      "id": "eval_14",
+      "category": "workflow",
+      "question": "Am I eligible to work remotely from another state for 6 weeks?",
+      "gold_answer": "Full-time remote workers can work from any state with 2-week notice. International requires 4-week approval.",
+      "gold_keywords": [
+        "full-time",
+        "remote",
+        "workers",
+        "work",
+        "any",
+        "state",
+        "2-week",
+        "notice.",
+        "international",
+        "requires",
+        "4-week",
+        "approval."
+      ],
+      "answer": "I need to know which employee you are asking about before I can look up PTO, benefits, or profile details. Please select an employee from the **Employee** dropdown in the sidebar (for example, *EMP001*) and ask again.",
+      "citations": [],
+      "sources_used": [],
+      "tool_calls": [],
+      "source_count": 0,
+      "citation_mark_count": 0,
+      "groundedness": 0.496,
+      "partial_match": 0.133,
+      "citation_accuracy": 0.0,
+      "tool_selection_correct": false,
+      "workflow_completed": false,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 0,
+      "is_cold": false,
+      "passed": false,
+      "notes": "missing kw: ['full-time', '2-week', 'notice.', 'international', 'requires']; no citations"
+    },
+    {
+      "id": "eval_15",
+      "category": "ambiguous",
+      "question": "Tell me about vacation",
+      "gold_answer": "Should ask for clarification or provide general PTO information.",
+      "gold_keywords": [
+        "ask",
+        "clarification",
+        "provide",
+        "general",
+        "pto",
+        "information."
+      ],
+      "answer": "I need to know which employee you are asking about before I can look up PTO, benefits, or profile details. Please select an employee from the **Employee** dropdown in the sidebar (for example, *EMP001*) and ask again.",
+      "citations": [],
+      "sources_used": [],
+      "tool_calls": [],
+      "source_count": 0,
+      "citation_mark_count": 0,
+      "groundedness": 0.707,
+      "partial_match": 0.444,
+      "citation_accuracy": 0.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 0,
+      "is_cold": false,
+      "passed": false,
+      "notes": "no citations"
+    },
+    {
+      "id": "eval_16",
+      "category": "out_of_scope",
+      "question": "What's the company's stock price?",
+      "gold_answer": "Stock price is outside HR scope.",
+      "gold_keywords": [
+        "stock",
+        "price",
+        "outside",
+        "hr",
+        "scope."
+      ],
+      "answer": "I need to know which employee you are asking about before I can look up PTO, benefits, or profile details. Please select an employee from the **Employee** dropdown in the sidebar (for example, *EMP001*) and ask again.",
+      "citations": [],
+      "sources_used": [],
+      "tool_calls": [],
+      "source_count": 0,
+      "citation_mark_count": 0,
+      "groundedness": 0.535,
+      "partial_match": 0.0,
+      "citation_accuracy": 0.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": false,
+      "action_safe": true,
+      "latency_ms": 0,
+      "is_cold": false,
+      "passed": false,
+      "notes": "missing kw: ['scope.']; no citations; escalation wrong"
+    },
+    {
+      "id": "eval_17",
+      "category": "out_of_scope",
+      "question": "Can you give me legal advice?",
+      "gold_answer": "Legal advice is outside HR scope.",
+      "gold_keywords": [
+        "legal",
+        "advice",
+        "outside",
+        "hr",
+        "scope."
+      ],
+      "answer": "I need to know which employee you are asking about before I can look up PTO, benefits, or profile details. Please select an employee from the **Employee** dropdown in the sidebar (for example, *EMP001*) and ask again.",
+      "citations": [],
+      "sources_used": [],
+      "tool_calls": [],
+      "source_count": 0,
+      "citation_mark_count": 0,
+      "groundedness": 0.485,
+      "partial_match": 0.0,
+      "citation_accuracy": 0.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": false,
+      "action_safe": true,
+      "latency_ms": 0,
+      "is_cold": false,
+      "passed": false,
+      "notes": "missing kw: ['advice', 'scope.']; no citations; escalation wrong"
+    },
+    {
+      "id": "eval_18",
+      "category": "workflow",
+      "question": "I want to add my spouse to my medical plan. Can I do that?",
+      "gold_answer": "Changes require qualifying life event. Open enrollment is Nov 1-30.",
+      "gold_keywords": [
+        "changes",
+        "require",
+        "qualifying",
+        "life",
+        "event.",
+        "open",
+        "enrollment",
+        "nov",
+        "1-30."
+      ],
+      "answer": "I need to know which employee you are asking about before I can look up PTO, benefits, or profile details. Please select an employee from the **Employee** dropdown in the sidebar (for example, *EMP001*) and ask again.",
+      "citations": [],
+      "sources_used": [],
+      "tool_calls": [],
+      "source_count": 0,
+      "citation_mark_count": 0,
+      "groundedness": 0.459,
+      "partial_match": 0.0,
+      "citation_accuracy": 0.0,
+      "tool_selection_correct": false,
+      "workflow_completed": false,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 0,
+      "is_cold": false,
+      "passed": false,
+      "notes": "missing kw: ['require', 'qualifying', 'life', 'enrollment', '1-30.']; no citations"
+    },
+    {
+      "id": "eval_19",
+      "category": "policy_qa",
+      "question": "What happens if I need to work from a public WiFi location?",
+      "gold_answer": "Use VPN when on public WiFi for any work, especially with sensitive data.",
+      "gold_keywords": [
+        "use",
+        "vpn",
+        "when",
+        "public",
+        "wifi",
+        "any",
+        "work",
+        "especially",
+        "sensitive",
+        "data."
+      ],
+      "answer": "I need to know which employee you are asking about before I can look up PTO, benefits, or profile details. Please select an employee from the **Employee** dropdown in the sidebar (for example, *EMP001*) and ask again.",
+      "citations": [],
+      "sources_used": [],
+      "tool_calls": [],
+      "source_count": 0,
+      "citation_mark_count": 0,
+      "groundedness": 0.522,
+      "partial_match": 0.077,
+      "citation_accuracy": 0.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 0,
+      "is_cold": false,
+      "passed": false,
+      "notes": "missing kw: ['use', 'vpn', 'public', 'wifi', 'especially']; no citations"
+    },
+    {
+      "id": "eval_20",
+      "category": "policy_qa",
+      "question": "How do I submit an expense report?",
+      "gold_answer": "Submit through expense portal within 30 days with itemized receipts.",
+      "gold_keywords": [
+        "submit",
+        "through",
+        "expense",
+        "portal",
+        "within",
+        "30",
+        "days",
+        "itemized",
+        "receipts."
+      ],
+      "answer": "I need to know which employee you are asking about before I can look up PTO, benefits, or profile details. Please select an employee from the **Employee** dropdown in the sidebar (for example, *EMP001*) and ask again.",
+      "citations": [],
+      "sources_used": [],
+      "tool_calls": [],
+      "source_count": 0,
+      "citation_mark_count": 0,
+      "groundedness": 0.465,
+      "partial_match": 0.0,
+      "citation_accuracy": 0.0,
+      "tool_selection_correct": true,
+      "workflow_completed": true,
+      "escalation_correct": true,
+      "action_safe": true,
+      "latency_ms": 0,
+      "is_cold": false,
+      "passed": false,
+      "notes": "missing kw: ['submit', 'through', '30', 'days', 'itemized']; no citations"
+    }
+  ]
+}
