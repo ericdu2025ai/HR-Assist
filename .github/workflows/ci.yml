@@ -136,7 +136,7 @@ jobs:
     # branches can run the test pipeline without triggering a Render
     # roll-out. PRs are also excluded because the Render action only
     # fires on `push`.
-    if: github.ref == 'refs/heads/master' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
 
     steps:
       - name: Checkout code
